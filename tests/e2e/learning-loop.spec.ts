@@ -253,3 +253,47 @@ test.describe("TCF writing practice", () => {
     await expect(page.getByTestId("writing-history")).toContainText("A1 non atteint");
   });
 });
+
+test.describe("account basics", () => {
+  test.use({ storageState: { cookies: [], origins: [] } });
+
+  test("the privacy page is public and linked from every page", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("link", { name: "Privacy" }).click();
+    await expect(page.getByRole("heading", { name: "Privacy", level: 1 })).toBeVisible();
+    await expect(page.getByText("Nothing you write is ever sent to Gemini.")).toBeVisible();
+  });
+
+  test("a guest sees planning progress, can export their data, and can delete it", async ({ page }) => {
+    await page.goto("/");
+    await page.getByTestId("guest-start").click();
+    await page.getByLabel("Name").fill("Noé");
+    await page.getByLabel("Native and working languages").fill("English");
+    await page.getByLabel("French experience").fill("Beginner");
+    await page.getByRole("button", { name: "Create my profile" }).click();
+    await expect(page.getByRole("heading", { name: "Bonjour, Noé" })).toBeVisible();
+
+    // Slow the planning call down so the progress status is observable (the mock plans instantly).
+    await page.route("**/api/sessions/plan", async (route) => {
+      await new Promise((r) => setTimeout(r, 1500));
+      await route.continue();
+    });
+    await page.getByRole("button", { name: "Start today's session" }).click();
+    await expect(page.getByTestId("planning-status")).toContainText("Choosing what to practice");
+    await expect(page).toHaveURL(/\/session\//);
+
+    await page.getByTestId("account-link").click();
+    await expect(page.getByRole("heading", { name: "Your account" })).toBeVisible();
+    const exported = await page.request.get("/api/account/export");
+    expect(exported.headers()["content-disposition"]).toContain("attachment");
+    const data = await exported.json();
+    expect(data.profile.displayName).toBe("Noé");
+    expect(data.sessions).toHaveLength(1);
+
+    await expect(page.getByTestId("delete-account")).toBeDisabled();
+    await page.getByLabel(/I understand this permanently deletes/).check();
+    await page.getByTestId("delete-account").click();
+    await expect(page.getByTestId("guest-start")).toBeVisible();
+    expect((await page.request.get("/api/profile")).status()).toBe(401);
+  });
+});

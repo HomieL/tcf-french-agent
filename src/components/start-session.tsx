@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 const LENGTHS = [15, 30, 45] as const;
 
@@ -10,6 +10,18 @@ export function StartSession({ defaultMinutes, replace = false, compact = false 
   const [minutes, setMinutes] = useState(defaultMinutes);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [elapsed, setElapsed] = useState(0);
+
+  // Planning can take ~20 s when fresh exercises are generated, so show what is happening and for how long.
+  useEffect(() => {
+    if (!busy) return;
+    const started = Date.now();
+    const t = setInterval(() => setElapsed(Math.floor((Date.now() - started) / 1000)), 1000);
+    return () => {
+      clearInterval(t);
+      setElapsed(0);
+    };
+  }, [busy]);
 
   async function start() {
     setBusy(true);
@@ -50,7 +62,15 @@ export function StartSession({ defaultMinutes, replace = false, compact = false 
           {busy ? "Planning your session…" : replace ? "Plan a new session" : "Start today's session"}
         </button>
       </div>
-      {busy && <p className="text-xs text-muted">Choosing exercises from your mistakes and weakest concepts…</p>}
+      {busy && (
+        <div className="space-y-1" role="status" aria-live="polite" data-testid="planning-status">
+          <p className="text-sm">
+            {elapsed < 3 ? "Choosing what to practice from your reviews and weakest concepts…" : "Writing fresh exercises for you…"}
+            <span className="ml-2 tabular-nums text-muted">{elapsed}s</span>
+          </p>
+          <p className="text-xs text-muted">This can take up to about 20 seconds. If new exercises take too long, you get ones from the built-in bank.</p>
+        </div>
+      )}
       {error && (
         <p className="text-sm text-bad" role="alert">
           {error}

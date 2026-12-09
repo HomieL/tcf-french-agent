@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Geist, Geist_Mono } from "next/font/google";
 import { connection } from "next/server";
 
@@ -29,6 +30,11 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           account={user ? { name: user.name, isGuest: user.isGuest } : null}
         />
         <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-8">{children}</main>
+        <footer className="mx-auto w-full max-w-3xl px-4 pb-6 text-xs text-muted">
+          <Link href="/privacy" className="hover:text-text">
+            Privacy
+          </Link>
+        </footer>
       </body>
     </html>
   );

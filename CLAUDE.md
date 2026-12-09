@@ -20,6 +20,10 @@ AI providers: grading (analysis + writing rubric, i.e. everything that carries l
 (default `claude-haiku-5-5`); with `GEMINI_API_KEY`, exercise generation is routed to Gemini's free tier via
 `RoutedProvider` (`llm/index.ts`), which strips `recentErrors` because they quote learner text. Never send
 learner-written content to Gemini: its free tier lets Google train on and human-review inputs.
+Account basics: /account (JSON export of all learner data; deletion via Better Auth `deleteUser` + `deleteLearnerData`,
+which anonymizes model_runs instead of deleting them so spend caps cannot be reset), /privacy (must stay in sync
+with what the code sends where), planning progress status, and server-error capture in `app_errors` (from
+`handle()` 5xx and `src/instrumentation.ts` onRequestError; no headers or bodies stored; read with `npm run errors`).
 Not yet: audio (listening/speaking), full 60-minute section mode, weekly reports, fixed eval set, deployment itself.
 
 ## Layout

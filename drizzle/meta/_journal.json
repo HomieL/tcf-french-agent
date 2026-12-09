@@ -29,6 +29,13 @@
       "when": 1796796588689,
       "tag": "0003_tcf_writing",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796843755055,
+      "tag": "0004_app_errors",
+      "breakpoints": true
     }
   ]
 }

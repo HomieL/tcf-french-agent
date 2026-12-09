@@ -1,8 +1,10 @@
-import { eq } from "drizzle-orm";
+import { eq, inArray } from "drizzle-orm";
 
-import type { Db } from "@/lib/db/client";
+import type { Db, Tx } from "@/lib/db/client";
 import {
   attempts,
+  authUsers,
+  errorOccurrences,
   exercises,
   learnerErrors,
   learnerProfiles,
@@ -10,11 +12,32 @@ import {
   masteryStates,
   modelRuns,
   reviewItems,
+  reviewLogs,
   writingAssessments,
 } from "@/lib/db/schema";
 
 /** Every learner table keyed by user id. Child rows (occurrences, review logs) hang off these by id. */
 const LEARNER_TABLES = [learnerProfiles, lessonSessions, exercises, attempts, learnerErrors, masteryStates, reviewItems, writingAssessments] as const;
+
+/** What a deleted user's model-run telemetry is re-keyed to: kept for spend caps and latency stats. */
+export const DELETED_USER_ID = "deleted-user";
+
+/**
+ * Delete everything a learner wrote or the app learned about them. Children go before parents;
+ * cascades remove error occurrences and review logs. Model runs are not deleted but anonymized:
+ * they hold no learner text, and deleting them would let someone reset the global spend cap.
+ */
+export async function deleteLearnerData(tx: Tx, userId: string, opts: { keepModelRuns?: boolean } = {}): Promise<void> {
+  await tx.delete(writingAssessments).where(eq(writingAssessments.userId, userId));
+  await tx.delete(reviewItems).where(eq(reviewItems.userId, userId));
+  await tx.delete(learnerErrors).where(eq(learnerErrors.userId, userId));
+  await tx.delete(masteryStates).where(eq(masteryStates.userId, userId));
+  await tx.delete(attempts).where(eq(attempts.userId, userId));
+  await tx.delete(exercises).where(eq(exercises.userId, userId));
+  await tx.delete(lessonSessions).where(eq(lessonSessions.userId, userId));
+  await tx.delete(learnerProfiles).where(eq(learnerProfiles.userId, userId));
+  if (!opts.keepModelRuns) await tx.update(modelRuns).set({ userId: DELETED_USER_ID }).where(eq(modelRuns.userId, userId));
+}
 
 export type TransferOutcome = "moved" | "discarded" | "nothing_to_move";
 
@@ -34,15 +57,7 @@ export async function transferLearnerData(db: Db, fromUserId: string, toUserId: 
 
     const [existing] = await tx.select({ id: learnerProfiles.userId }).from(learnerProfiles).where(eq(learnerProfiles.userId, toUserId));
     if (existing) {
-      // Children before parents; cascades remove occurrences and review logs.
-      await tx.delete(writingAssessments).where(eq(writingAssessments.userId, fromUserId));
-      await tx.delete(reviewItems).where(eq(reviewItems.userId, fromUserId));
-      await tx.delete(learnerErrors).where(eq(learnerErrors.userId, fromUserId));
-      await tx.delete(masteryStates).where(eq(masteryStates.userId, fromUserId));
-      await tx.delete(attempts).where(eq(attempts.userId, fromUserId));
-      await tx.delete(exercises).where(eq(exercises.userId, fromUserId));
-      await tx.delete(lessonSessions).where(eq(lessonSessions.userId, fromUserId));
-      await tx.delete(learnerProfiles).where(eq(learnerProfiles.userId, fromUserId));
+      await deleteLearnerData(tx, fromUserId, { keepModelRuns: true });
       return "discarded";
     }
 
@@ -51,4 +66,35 @@ export async function transferLearnerData(db: Db, fromUserId: string, toUserId: 
     }
     return "moved";
   });
+}
+
+/**
+ * Everything stored about a learner, as plain JSON (design doc: learners can export their history).
+ * Auth secrets (password hashes, OAuth tokens, sessions) are never included.
+ */
+export async function exportLearnerData(db: Db, userId: string) {
+  const [user] = await db
+    .select({ id: authUsers.id, name: authUsers.name, email: authUsers.email, isGuest: authUsers.isAnonymous, createdAt: authUsers.createdAt })
+    .from(authUsers)
+    .where(eq(authUsers.id, userId));
+  const errors = await db.select().from(learnerErrors).where(eq(learnerErrors.userId, userId));
+  const reviews = await db.select().from(reviewItems).where(eq(reviewItems.userId, userId));
+  const errorIds = errors.map((e) => e.id);
+  const reviewIds = reviews.map((r) => r.id);
+  return {
+    exportedAt: new Date().toISOString(),
+    format: "tcf-coach-export-v1",
+    account: user ? { ...user, isGuest: Boolean(user.isGuest), email: user.isGuest ? null : user.email } : null,
+    profile: (await db.select().from(learnerProfiles).where(eq(learnerProfiles.userId, userId)))[0] ?? null,
+    sessions: await db.select().from(lessonSessions).where(eq(lessonSessions.userId, userId)),
+    exercises: await db.select().from(exercises).where(eq(exercises.userId, userId)),
+    attempts: await db.select().from(attempts).where(eq(attempts.userId, userId)),
+    errors,
+    errorOccurrences: errorIds.length ? await db.select().from(errorOccurrences).where(inArray(errorOccurrences.errorId, errorIds)) : [],
+    mastery: await db.select().from(masteryStates).where(eq(masteryStates.userId, userId)),
+    reviews,
+    reviewLogs: reviewIds.length ? await db.select().from(reviewLogs).where(inArray(reviewLogs.reviewItemId, reviewIds)) : [],
+    writingAssessments: await db.select().from(writingAssessments).where(eq(writingAssessments.userId, userId)),
+    modelRuns: await db.select().from(modelRuns).where(eq(modelRuns.userId, userId)),
+  };
 }

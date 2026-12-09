@@ -58,7 +58,11 @@ export function Nav({
               Guest · Save progress
             </Link>
           )}
-          {account && !account.isGuest && <span className="text-muted">{account.name}</span>}
+          {account && (
+            <Link href="/account" className="text-muted hover:text-text" data-testid="account-link">
+              {account.isGuest ? "Account" : account.name}
+            </Link>
+          )}
           {account && <SignOutButton />}
           {!account && pathname !== "/sign-in" && (
             <Link href="/sign-in" className="text-muted hover:text-text">
