@@ -39,5 +39,7 @@ instead of failing. Guest creation is rate-limited per IP.
 ## Status
 
 Phase 1 (text-only MVP) is implemented, plus the public-launch groundwork above (auth, guests, spend caps,
-landing page, hosted Postgres). Audio, the official TCF rule store, weekly reports, and the fixed evaluation set
-are not built yet. No usage or accuracy metrics have been measured.
+landing page, hosted Postgres) and **TCF writing practice**: tasks 1–3 checked against the official word ranges,
+with a rubric score range and an NCLC range from the IRCC table. Exam facts live in a provenance-tracked official
+rule store (`src/lib/content/official-rules.ts`). Audio, a timed full-section mode, weekly reports, and the fixed
+evaluation set are not built yet. No usage or accuracy metrics have been measured.

@@ -12,6 +12,7 @@ const PURPOSE_LABEL: Record<string, string> = {
   generate_exercises: "Exercise generation",
   analyze_response: "Response analysis",
   analyze_review: "Review analysis",
+  assess_writing: "TCF writing assessment",
 };
 
 function Stat({ label, value }: { label: string; value: string | number }) {

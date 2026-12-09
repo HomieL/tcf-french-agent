@@ -75,6 +75,9 @@ export function Landing() {
             <span className="text-good">●</span> Writing &amp; reading practice with AI feedback
           </li>
           <li>
+            <span className="text-good">●</span> TCF-format writing tasks 1–3 with official word ranges and an NCLC range estimate
+          </li>
+          <li>
             <span className="text-good">●</span> Error library and spaced reviews
           </li>
           <li>
