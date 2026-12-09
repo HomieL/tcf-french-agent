@@ -122,6 +122,20 @@ describe("account deletion through Better Auth", () => {
     expect(await auth.api.getSession({ headers })).toBeNull();
   });
 
+  it("a Google/GitHub-only account (no password) can delete with a fresh session", async () => {
+    const auth = buildAuth(db);
+    const signUp = await auth.api.signUpEmail({ body: { name: "Ana", email: "ana@example.com", password: "correct-horse-1" }, returnHeaders: true });
+    const headers = new Headers({ cookie: cookieFrom(signUp.headers) });
+    const userId = (await auth.api.getSession({ headers }))!.user.id;
+    // Remove the password credential so the account looks like a social-only sign-in.
+    await db.delete(authAccounts).where(eq(authAccounts.userId, userId));
+    await fullLearner(userId);
+
+    await auth.api.deleteUser({ body: {}, headers });
+    expect(await db.select().from(authUsers).where(eq(authUsers.id, userId))).toHaveLength(0);
+    expect((await counts(userId)).profiles).toBe(0);
+  });
+
   it("a guest with a fresh session can delete without a password", async () => {
     const auth = buildAuth(db);
     const guest = await auth.api.signInAnonymous({ returnHeaders: true });

@@ -5,7 +5,8 @@ import { useState } from "react";
 
 import { authClient } from "@/lib/auth-client";
 
-export function DeleteAccount({ isGuest }: { isGuest: boolean }) {
+export function DeleteAccount({ isGuest, hasPassword }: { isGuest: boolean; hasPassword: boolean }) {
+  const needsPassword = !isGuest && hasPassword;
   const router = useRouter();
   const [confirmed, setConfirmed] = useState(false);
   const [password, setPassword] = useState("");
@@ -15,7 +16,7 @@ export function DeleteAccount({ isGuest }: { isGuest: boolean }) {
   async function remove() {
     setBusy(true);
     setError(null);
-    const { error: err } = await authClient.deleteUser(isGuest ? {} : { password });
+    const { error: err } = await authClient.deleteUser(needsPassword ? { password } : {});
     if (err) {
       setError(
         err.code === "SESSION_EXPIRED"
@@ -37,7 +38,7 @@ export function DeleteAccount({ isGuest }: { isGuest: boolean }) {
         <input type="checkbox" className="mt-1" checked={confirmed} onChange={(e) => setConfirmed(e.target.checked)} />
         <span>I understand this permanently deletes my profile, practice history, error library and reviews. It cannot be undone.</span>
       </label>
-      {!isGuest && (
+      {needsPassword && (
         <label className="block space-y-1 text-sm">
           <span>Password</span>
           <input className="input" type="password" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="current-password" />
@@ -52,7 +53,7 @@ export function DeleteAccount({ isGuest }: { isGuest: boolean }) {
         type="button"
         className="btn border border-bad bg-bad-soft text-bad hover:opacity-90"
         onClick={remove}
-        disabled={busy || !confirmed || (!isGuest && password.length === 0)}
+        disabled={busy || !confirmed || (needsPassword && password.length === 0)}
         data-testid="delete-account"
       >
         {busy ? "Deleting…" : isGuest ? "Delete my guest data" : "Delete my account"}
