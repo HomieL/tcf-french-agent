@@ -1,5 +1,7 @@
-import { handle } from "@/lib/api";
+import { getProvider } from "@/lib/llm";
 
+/** Public liveness probe (no session required). */
 export async function GET() {
-  return handle(async ({ provider }) => ({ ok: true, provider: provider.name, model: provider.model }));
+  const provider = getProvider();
+  return Response.json({ ok: true, provider: provider.name, model: provider.model });
 }

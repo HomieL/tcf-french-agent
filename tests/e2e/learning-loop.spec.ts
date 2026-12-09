@@ -163,11 +163,45 @@ test.describe.serial("learning loop in the browser", () => {
     await page.goto("/");
     await expect(page.getByRole("button", { name: "Start today's session" })).toBeVisible();
   });
+
+  test("layout works on a phone-width screen", async ({ page }: { page: Page }) => {
+    await page.setViewportSize({ width: 375, height: 800 });
+    await page.goto("/progress");
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(overflow).toBeLessThanOrEqual(0);
+  });
+
+  test("a guest can save progress by creating an account", async ({ page }) => {
+    await page.goto("/");
+    await page.getByTestId("save-progress").click();
+    await expect(page.getByRole("heading", { name: "Save your progress" })).toBeVisible();
+    await expect(page.getByText("Your guest progress will be saved to your new account.")).toBeVisible();
+    await page.getByLabel("Name").fill("Camille");
+    await page.getByLabel("Email").fill(`camille-${Date.now()}@example.com`);
+    await page.getByLabel("Password").fill("correct-horse-1");
+    await page.getByRole("button", { name: "Create account" }).last().click();
+    await expect(page.getByRole("heading", { name: "Bonjour, Camille" })).toBeVisible();
+    await expect(page.getByTestId("save-progress")).toHaveCount(0);
+    await page.goto("/errors?status=all");
+    await expect(page.getByTestId("error-row").first()).toBeVisible();
+  });
 });
 
-test("layout works on a phone-width screen", async ({ page }: { page: Page }) => {
-  await page.setViewportSize({ width: 375, height: 800 });
-  await page.goto("/progress");
-  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
-  expect(overflow).toBeLessThanOrEqual(0);
+test.describe("signed-out visitor", () => {
+  test.use({ storageState: { cookies: [], origins: [] } });
+
+  test("sees the landing page and can start as a guest without signing up", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("remembers what you got wrong");
+    await expect(page.getByRole("link", { name: "Today" })).toHaveCount(0);
+    await page.getByTestId("guest-start").click();
+    await expect(page).toHaveURL(/\/onboarding$/);
+    await expect(page.getByTestId("save-progress")).toBeVisible();
+  });
+
+  test("is sent to the landing page from app pages", async ({ page }) => {
+    await page.goto("/progress");
+    await expect(page).toHaveURL(/\/$/);
+    await expect(page.getByTestId("guest-start")).toBeVisible();
+  });
 });

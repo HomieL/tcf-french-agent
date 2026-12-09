@@ -3,11 +3,13 @@
 // Run against a server using a throwaway PGLITE_DIR: it creates a profile and practice data.
 const BASE = process.argv[2] ?? "http://localhost:3100";
 let failures = 0;
+let cookie = "";
+const withCookie = (headers = {}) => (cookie ? { ...headers, cookie } : headers);
 
 async function call(method, path, body) {
   const res = await fetch(BASE + path, {
     method,
-    headers: body ? { "content-type": "application/json" } : {},
+    headers: withCookie(body ? { "content-type": "application/json" } : {}),
     body: body ? JSON.stringify(body) : undefined,
   });
   const text = await res.text();
@@ -41,12 +43,21 @@ const health = await call("GET", "/api/health");
 check("health", health.status === 200 && health.json.ok, health.json);
 console.log(`      provider: ${health.json.provider} (${health.json.model})`);
 
+// Auth: signed-out visitors see the landing page and cannot reach learner APIs.
+check("signed-out API → 401", (await call("GET", "/api/profile")).status === 401);
+const landing = await fetch(`${BASE}/`);
+check("signed-out home renders the landing page", landing.status === 200 && (await landing.text()).includes("guest-start"));
+const guest = await fetch(`${BASE}/api/auth/sign-in/anonymous`, { method: "POST", headers: { origin: BASE, "content-type": "application/json" }, body: "{}" });
+cookie = guest.headers.getSetCookie().map((c) => c.split(";")[0]).join("; ");
+check("guest session created", guest.status === 200 && cookie.length > 0, await guest.text().catch(() => ""));
+
+
 check("plan requires onboarding", (await call("POST", "/api/sessions/plan", { minutes: 15 })).status === 400);
-check("dashboard redirects to onboarding", (await fetch(`${BASE}/`, { redirect: "manual" })).status === 307);
+check("dashboard redirects to onboarding", (await fetch(`${BASE}/`, { redirect: "manual", headers: withCookie() })).status === 307);
 
 const bad = await call("PUT", "/api/profile", { displayName: "" });
 check("invalid profile rejected with field errors", bad.status === 400 && bad.json.details?.fieldErrors, bad.json);
-const badJson = await fetch(`${BASE}/api/profile`, { method: "PUT", body: "{not json" });
+const badJson = await fetch(`${BASE}/api/profile`, { method: "PUT", body: "{not json", headers: withCookie() });
 check("malformed JSON rejected", badJson.status === 400);
 
 const profile = await call("PUT", "/api/profile", {
@@ -145,10 +156,10 @@ check("unknown session → 404", (await call("GET", `/api/sessions/${crypto.rand
 check("unknown review → 404", (await call("POST", `/api/reviews/${crypto.randomUUID()}/complete`, { response: "x" })).status === 404);
 
 for (const page of ["/", "/onboarding", "/errors", "/errors?status=all", "/progress", "/reviews", `/session/${session.id}`]) {
-  const r = await fetch(BASE + page);
+  const r = await fetch(BASE + page, { headers: withCookie() });
   check(`page ${page} renders`, r.status === 200);
 }
-check("unknown session page → 404", (await fetch(`${BASE}/session/${crypto.randomUUID()}`)).status === 404);
+check("unknown session page → 404", (await fetch(`${BASE}/session/${crypto.randomUUID()}`, { headers: withCookie() })).status === 404);
 
 console.log(failures ? `\n${failures} check(s) failed` : "\nAll smoke checks passed");
 process.exit(failures ? 1 : 0);

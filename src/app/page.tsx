@@ -4,28 +4,32 @@ import { connection } from "next/server";
 
 import { RangeBar } from "@/components/range-bar";
 import { StartSession } from "@/components/start-session";
-import { USER_ID } from "@/lib/api";
+import { Landing } from "@/components/landing";
 import { getDb } from "@/lib/db/client";
 import { listErrors } from "@/lib/services/error-library";
 import { getProfile } from "@/lib/services/profile";
 import { getProgress } from "@/lib/services/progress";
 import { listDueReviews } from "@/lib/services/reviews";
 import { getActiveSession, getSessionView, localDate } from "@/lib/services/sessions";
+import { currentUser } from "@/lib/session";
 
 const SKILL_LABEL = { listening: "Listening", speaking: "Speaking", reading: "Reading", writing: "Writing" } as const;
 
 export default async function Home() {
   await connection();
+  const user = await currentUser();
+  if (!user) return <Landing />;
+  const userId = user.id;
   const db = await getDb();
-  const profile = await getProfile(db, USER_ID);
+  const profile = await getProfile(db, userId);
   if (!profile) redirect("/onboarding");
 
   const now = new Date();
-  const active = await getActiveSession(db, USER_ID, now);
-  const activeView = active ? await getSessionView(db, USER_ID, active.id) : null;
-  const due = await listDueReviews(db, USER_ID, now, 1);
-  const progress = await getProgress(db, USER_ID, now);
-  const recurring = (await listErrors(db, USER_ID, { status: "active" })).slice(0, 3);
+  const active = await getActiveSession(db, userId, now);
+  const activeView = active ? await getSessionView(db, userId, active.id) : null;
+  const due = await listDueReviews(db, userId, now, 1);
+  const progress = await getProgress(db, userId, now);
+  const recurring = (await listErrors(db, userId, { status: "active" })).slice(0, 3);
 
   const daysToExam = profile.examDate
     ? Math.round((new Date(`${profile.examDate}T00:00:00`).getTime() - new Date(`${localDate(now)}T00:00:00`).getTime()) / 86_400_000)

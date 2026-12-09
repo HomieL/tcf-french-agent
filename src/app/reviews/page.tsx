@@ -1,6 +1,11 @@
-import { ReviewQueue } from "@/components/review-queue";
+import { connection } from "next/server";
 
-export default function ReviewsPage() {
+import { ReviewQueue } from "@/components/review-queue";
+import { requireUser } from "@/lib/session";
+
+export default async function ReviewsPage() {
+  await connection();
+  await requireUser();
   return (
     <div className="space-y-6">
       <div>

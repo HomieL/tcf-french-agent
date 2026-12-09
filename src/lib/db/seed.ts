@@ -1,11 +1,11 @@
 import { sql } from "drizzle-orm";
-import type { PgliteDatabase } from "drizzle-orm/pglite";
+import type { Db } from "./client";
 
 import { KNOWLEDGE_POINTS, KNOWLEDGE_POINT_PROVENANCE } from "@/lib/content/knowledge-points";
 import { knowledgePoints } from "./schema";
 
 /** Idempotent upsert of reference content (curated knowledge points). */
-export async function seedReferenceData(db: PgliteDatabase<Record<string, unknown>>): Promise<void> {
+export async function seedReferenceData(db: Db): Promise<void> {
   await db
     .insert(knowledgePoints)
     .values(

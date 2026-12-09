@@ -3,5 +3,5 @@ import { planSession } from "@/lib/services/sessions";
 
 export async function POST(req: Request) {
   const body = await readJson(req).catch(() => undefined);
-  return handle(({ db, provider, userId }) => planSession(db, provider, userId, body));
+  return handle(req, async ({ db, userId, aiProvider }) => planSession(db, await aiProvider(), userId, body));
 }
