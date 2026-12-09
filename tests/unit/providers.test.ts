@@ -64,6 +64,8 @@ describe("GeminiGenerator", () => {
     expect(calls[0].model).toBe("gemini-x");
     expect(config.responseMimeType).toBe("application/json");
     expect(config.responseJsonSchema).toMatchObject({ type: "object" });
+    expect(config.thinkingConfig).toEqual({ thinkingLevel: "LOW" });
+    expect(config.abortSignal).toBeInstanceOf(AbortSignal);
   });
 
   it("rejects invalid JSON, schema mismatches and truncated output", async () => {
@@ -78,6 +80,20 @@ describe("GeminiGenerator", () => {
     await expect(run(ok("", FinishReason.SAFETY))).rejects.toBeInstanceOf(LlmRefusalError);
     await expect(run({ ...ok(""), promptFeedback: { blockReason: "SAFETY" } })).rejects.toBeInstanceOf(LlmRefusalError);
     await expect(run(new ApiError({ message: "quota", status: 429 }))).rejects.toThrow(/Gemini API error 429/);
+  });
+});
+
+describe("GeminiGenerator timeout", () => {
+  it("aborts a hung free-tier call at the timeout instead of blocking the session", async () => {
+    const client = {
+      models: {
+        generateContent: (p: { config: { abortSignal: AbortSignal } }) =>
+          new Promise((_, reject) => p.config.abortSignal.addEventListener("abort", () => reject(p.config.abortSignal.reason))),
+      },
+    } as unknown as GoogleGenAI;
+    const t0 = Date.now();
+    await expect(new GeminiGenerator({ apiKey: "k", client, timeoutMs: 50 }).generateExercises(genReq)).rejects.toThrow(/timed out after 50 ms/);
+    expect(Date.now() - t0).toBeLessThan(2000);
   });
 });
 

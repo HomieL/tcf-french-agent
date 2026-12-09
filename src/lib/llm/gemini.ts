@@ -1,4 +1,4 @@
-import { ApiError, FinishReason, GoogleGenAI } from "@google/genai";
+import { ApiError, FinishReason, GoogleGenAI, ThinkingLevel } from "@google/genai";
 import { z } from "zod";
 
 import { GENERATE_SYSTEM, buildGeneratePrompt } from "./prompts";
@@ -17,10 +17,19 @@ export class GeminiGenerator implements ExerciseGenerator {
   readonly name = "gemini" as const;
   readonly model: string;
   private readonly client: GoogleGenAI;
+  private readonly timeoutMs: number;
+  private readonly thinkingLevel: ThinkingLevel;
 
-  constructor(opts: { apiKey: string; model?: string; client?: GoogleGenAI }) {
+  /**
+   * The free tier is often slow or overloaded (503s after a minute were observed), so each call is
+   * capped: past the timeout the request is aborted and the session falls back to the seed bank.
+   * Practice items need little reasoning, so thinking defaults to LOW (MINIMAL is rejected by 3.8-flash).
+   */
+  constructor(opts: { apiKey: string; model?: string; client?: GoogleGenAI; timeoutMs?: number; thinkingLevel?: ThinkingLevel }) {
     this.client = opts.client ?? new GoogleGenAI({ apiKey: opts.apiKey });
-    this.model = opts.model ?? "gemini-3.8-flash";
+    this.model = opts.model ?? "gemini-3.6-flash";
+    this.timeoutMs = opts.timeoutMs ?? 20_000;
+    this.thinkingLevel = opts.thinkingLevel ?? ThinkingLevel.LOW;
   }
 
   async generateExercises(req: GenerateRequest): Promise<LlmCallResult<GenerationOutput>> {
@@ -33,9 +42,14 @@ export class GeminiGenerator implements ExerciseGenerator {
           systemInstruction: GENERATE_SYSTEM,
           responseMimeType: "application/json",
           responseJsonSchema: z.toJSONSchema(GenerationOutputSchema),
+          thinkingConfig: { thinkingLevel: this.thinkingLevel },
+          abortSignal: AbortSignal.timeout(this.timeoutMs),
         },
       });
     } catch (err) {
+      if (err instanceof Error && (err.name === "TimeoutError" || err.name === "AbortError")) {
+        throw new Error(`Gemini timed out after ${this.timeoutMs} ms`);
+      }
       if (err instanceof ApiError) throw new Error(`Gemini API error ${err.status}: ${err.message}`);
       throw err;
     }

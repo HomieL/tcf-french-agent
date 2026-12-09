@@ -1,4 +1,6 @@
 import { AnthropicProvider } from "./anthropic";
+import type { ThinkingLevel } from "@google/genai";
+
 import { GeminiGenerator } from "./gemini";
 import { MockProvider } from "./mock";
 import type { AnalysisTools, AnalyzeRequest, ExerciseGenerator, GenerateRequest, LlmProvider } from "./provider";
@@ -69,7 +71,12 @@ export function getProvider(): LlmProvider {
   const geminiKey = process.env.GEMINI_API_KEY;
   cached =
     geminiKey && forced !== "mock"
-      ? new RoutedProvider(primary, new GeminiGenerator({ apiKey: geminiKey, model: process.env.GEMINI_MODEL || undefined }))
+      ? new RoutedProvider(primary, new GeminiGenerator({
+          apiKey: geminiKey,
+          model: process.env.GEMINI_MODEL || undefined,
+          timeoutMs: Number(process.env.GEMINI_TIMEOUT_MS) || undefined,
+          thinkingLevel: (process.env.GEMINI_THINKING_LEVEL as ThinkingLevel) || undefined,
+        }))
       : primary;
   return cached;
 }
