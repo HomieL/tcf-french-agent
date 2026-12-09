@@ -29,7 +29,8 @@ npm run typecheck && npm run lint
 
 1. Create a Neon Postgres database and copy its pooled connection string.
 2. Import the repo in Vercel and set environment variables: `DATABASE_URL`, `BETTER_AUTH_SECRET`,
-   `BETTER_AUTH_URL` (the production URL), `ANTHROPIC_API_KEY`, and optionally the Google/GitHub OAuth pairs
+   `BETTER_AUTH_URL` (the production URL), `ANTHROPIC_API_KEY`, optionally `GEMINI_API_KEY` (exercise generation
+   only; learner writing is never sent to Gemini), and optionally the Google/GitHub OAuth pairs
    and the spend caps (`GUEST_DAILY_USD`, `USER_DAILY_USD`, `GLOBAL_DAILY_USD`).
 3. Deploy. `vercel.json` runs `npm run db:migrate` before each build, pins functions to `pdx1` (Oregon, next to
    the Neon database in us-west-2), and deploys only `main`: other branches have no database configured yet.

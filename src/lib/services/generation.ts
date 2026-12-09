@@ -6,6 +6,7 @@ import { ALL_BANK } from "@/lib/content/exercise-bank";
 import type { ExerciseContent, ExerciseType } from "@/lib/domain/exercise";
 import { summarize } from "@/lib/domain/mastery";
 import { normalizeAnswer } from "@/lib/domain/text";
+import { generatorOf } from "@/lib/llm";
 import type { LlmProvider } from "@/lib/llm/provider";
 import { PROMPT_VERSIONS } from "@/lib/llm/prompts";
 import { generatedToContent } from "@/lib/llm/schemas";
@@ -73,7 +74,7 @@ export async function prepareExercises(
         const content = generatedToContent(g);
         if (!(opts.types as string[]).includes(content.type)) throw new Error(`type ${content.type} not requested`);
         const key = normalizeAnswer(content.prompt);
-        if (seen.has(key) && provider.name !== "mock") throw new Error("duplicate prompt");
+        if (seen.has(key) && generatorOf(provider).name !== "mock") throw new Error("duplicate prompt");
         seen.add(key);
         out.push({
           conceptKey: kp.key,
@@ -81,7 +82,7 @@ export async function prepareExercises(
           cefrLevel: g.cefr_level,
           difficulty: Math.min(1, Math.max(0, g.difficulty)),
           // Mock "generation" only re-serves bank items: never label them as model-generated.
-          sourceType: provider.name === "mock" ? "bank" : "generated",
+          sourceType: generatorOf(provider).name === "mock" ? "bank" : "generated",
           bankId: null,
           modelRunId: run.runId,
           promptVersion: PROMPT_VERSIONS.generate,

@@ -98,7 +98,8 @@ export function Landing() {
       <footer className="space-y-1 border-t border-line pt-6 text-xs text-muted">
         <p>
           Independent practice tool. Not affiliated with or endorsed by France Éducation international, the publisher of the TCF. Practice material is
-          original or AI-generated and labeled as such; no real exam content is used.
+          original or AI-generated and labeled as such; no real exam content is used. Practice exercises may be generated with Google
+          Gemini; your own writing is evaluated with Anthropic&apos;s Claude and is never sent to Gemini.
         </p>
       </footer>
     </div>
