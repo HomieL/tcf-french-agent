@@ -59,6 +59,9 @@ const globalForDb = globalThis as unknown as { __tcfDb?: Promise<Db> };
 export function getDb(): Promise<Db> {
   if (!globalForDb.__tcfDb) {
     const url = process.env.DATABASE_URL;
+    // Serverless file systems are read-only and per-instance: an embedded database there would
+    // fail or silently lose data, so a missing DATABASE_URL on Vercel is a configuration error.
+    if (!url && process.env.VERCEL) return Promise.reject(new Error("DATABASE_URL must be set on Vercel"));
     const dir = process.env.PGLITE_DIR || path.join(process.cwd(), "data", "pglite");
     globalForDb.__tcfDb = (url ? Promise.resolve(createPgDb(url)) : createDb(dir)).catch((err) => {
       globalForDb.__tcfDb = undefined;
