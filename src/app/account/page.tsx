@@ -2,11 +2,20 @@ import Link from "next/link";
 import { connection } from "next/server";
 
 import { DeleteAccount } from "@/components/account-actions";
+import { and, eq } from "drizzle-orm";
+
+import { getDb } from "@/lib/db/client";
+import { authAccounts } from "@/lib/db/schema";
 import { requireUser } from "@/lib/session";
 
 export default async function AccountPage() {
   await connection();
   const user = await requireUser();
+  // Google/GitHub-only accounts have no password: they confirm deletion with a fresh session instead.
+  const [credential] = await (await getDb())
+    .select({ id: authAccounts.id })
+    .from(authAccounts)
+    .where(and(eq(authAccounts.userId, user.id), eq(authAccounts.providerId, "credential")));
   return (
     <div className="space-y-6">
       <div>
@@ -48,7 +57,7 @@ export default async function AccountPage() {
           </Link>
           .
         </p>
-        <DeleteAccount isGuest={user.isGuest} />
+        <DeleteAccount isGuest={user.isGuest} hasPassword={Boolean(credential)} />
       </section>
     </div>
   );
