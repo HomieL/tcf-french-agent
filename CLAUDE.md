@@ -8,13 +8,20 @@ Full design: `docs/design.md`. Read it before making architectural decisions.
 Phase 1 (text-only MVP) implemented: onboarding, deterministic planner, adaptive sessions (drill / reading /
 writing / reflection), attempt pipeline state machine, Claude tool-calling analysis with validated proposals,
 error library with dedupe, Beta-Bernoulli mastery, FSRS reviews, progress + model telemetry.
-Not yet: audio (listening/speaking), TCF rule store (Layer 1), weekly reports, fixed eval set, auth.
+Public-launch groundwork: Better Auth (email, optional Google/GitHub, anonymous guests whose data moves to
+the account on sign-up), per-request users, daily spend caps on Claude calls, landing page, hosted Postgres
+via `DATABASE_URL` (Neon), Vercel build config.
+Not yet: audio (listening/speaking), TCF rule store (Layer 1), weekly reports, fixed eval set, deployment itself.
 
 ## Layout
 
 - `src/lib/domain/` pure logic (planner, mastery, FSRS, validation, attempt state machine). No I/O.
 - `src/lib/llm/` provider interface, Claude provider, mock provider, prompts (versioned), schemas + proposal validation.
-- `src/lib/services/` orchestration over the db (PGlite via Drizzle). API routes in `src/app/api/` are thin wrappers.
+- `src/lib/services/` orchestration over the db (PGlite locally, Postgres when `DATABASE_URL` is set; Drizzle).
+  API routes in `src/app/api/` are thin wrappers over `handle(req, …)`, which requires a session.
+- Auth: `src/lib/auth.ts` (server), `src/lib/auth-client.ts` (browser), `src/lib/session.ts` (`requireUser` for pages).
+  Only routes that call the model ask for `aiProvider()`, which applies the spend budget (`services/budget.ts`).
+- On Windows, run vitest from an uppercase `C:\` path: a lowercase `c:\` cwd loads vitest twice and every suite fails.
 - Tests: `npm test` (vitest unit + integration on in-memory Postgres), `npm run test:e2e` (Playwright, mock provider),
   `npm run smoke -- <url>` (HTTP walkthrough against a throwaway server).
 - Schema change: edit `src/lib/db/schema.ts`, then `npm run db:generate`.

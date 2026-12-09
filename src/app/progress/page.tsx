@@ -2,7 +2,7 @@ import { redirect } from "next/navigation";
 import { connection } from "next/server";
 
 import { RangeBar } from "@/components/range-bar";
-import { USER_ID } from "@/lib/api";
+import { requireUser } from "@/lib/session";
 import { getDb } from "@/lib/db/client";
 import { getProfile } from "@/lib/services/profile";
 import { getProgress } from "@/lib/services/progress";
@@ -27,10 +27,11 @@ const ms = (v: number | null) => (v === null ? "—" : v < 1000 ? `${v} ms` : `$
 
 export default async function ProgressPage() {
   await connection();
+  const user = await requireUser();
   const db = await getDb();
-  const profile = await getProfile(db, USER_ID);
+  const profile = await getProfile(db, user.id);
   if (!profile) redirect("/onboarding");
-  const p = await getProgress(db, USER_ID);
+  const p = await getProgress(db, user.id);
   const accuracy = p.activity.attempts ? `${Math.round((p.activity.correct / p.activity.attempts) * 100)}%` : "—";
 
   return (

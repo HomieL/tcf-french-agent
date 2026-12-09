@@ -1,13 +1,14 @@
 import { connection } from "next/server";
 
 import { OnboardingForm } from "@/components/onboarding-form";
-import { USER_ID } from "@/lib/api";
+import { requireUser } from "@/lib/session";
 import { getDb } from "@/lib/db/client";
 import { getProfile, type ProfileInput } from "@/lib/services/profile";
 
 export default async function OnboardingPage() {
   await connection();
-  const profile = await getProfile(await getDb(), USER_ID);
+  const user = await requireUser();
+  const profile = await getProfile(await getDb(), user.id);
   return (
     <div className="space-y-6">
       <div>

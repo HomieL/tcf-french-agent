@@ -1,6 +1,6 @@
 # Adaptive TCF Canada French Learning Agent
 
-A personal learning system that keeps a persistent learner model, plans adaptive daily French sessions,
+A learning system that keeps a persistent learner model, plans adaptive daily French sessions,
 tracks recurring errors, schedules spaced reviews, and prepares for the TCF Canada exam.
 Design: [docs/design.md](docs/design.md).
 
@@ -8,22 +8,36 @@ Design: [docs/design.md](docs/design.md).
 
 ```bash
 npm install
-cp .env.example .env.local   # add ANTHROPIC_API_KEY for real AI feedback (optional)
+cp .env.example .env.local   # set BETTER_AUTH_SECRET; add ANTHROPIC_API_KEY for real AI feedback (optional)
 npm run dev                  # http://localhost:3000
 ```
 
-Without a key the app runs in **Mock AI mode**: exercises come from the seed bank and feedback is rule-based.
-Data lives in `data/pglite` (`npm run db:reset` to start over).
+Visitors land on a public page and can **try it as a guest** (no sign-up) or create an account. A guest who
+signs up keeps their practice history. Without an Anthropic key the app runs in **Mock AI mode**: exercises
+come from the seed bank and feedback is rule-based. Local data lives in `data/pglite` (`npm run db:reset` to
+start over).
 
 ## Test it
 
 ```bash
-npm test            # unit + integration (in-memory Postgres, mock model)
-npm run test:e2e    # browser tests (Playwright)
+npm test            # unit + integration (in-memory Postgres, mock model, real Better Auth)
+npm run test:e2e    # browser tests (Playwright); first time: npx playwright install chromium
 npm run typecheck && npm run lint
 ```
 
+## Deploy (Vercel + Neon)
+
+1. Create a Neon Postgres database and copy its pooled connection string.
+2. Import the repo in Vercel and set environment variables: `DATABASE_URL`, `BETTER_AUTH_SECRET`,
+   `BETTER_AUTH_URL` (the production URL), `ANTHROPIC_API_KEY`, and optionally the Google/GitHub OAuth pairs
+   and the spend caps (`GUEST_DAILY_USD`, `USER_DAILY_USD`, `GLOBAL_DAILY_USD`).
+3. Deploy. `vercel.json` runs `npm run db:migrate` before each build.
+
+Real model calls are capped per user and globally per day; past a cap, requests fall back to mock feedback
+instead of failing. Guest creation is rate-limited per IP.
+
 ## Status
 
-Phase 1 (text-only MVP) is implemented. Audio, the official TCF rule store, weekly reports, and the fixed
-evaluation set are not built yet. No usage or accuracy metrics have been measured.
+Phase 1 (text-only MVP) is implemented, plus the public-launch groundwork above (auth, guests, spend caps,
+landing page, hosted Postgres). Audio, the official TCF rule store, weekly reports, and the fixed evaluation set
+are not built yet. No usage or accuracy metrics have been measured.

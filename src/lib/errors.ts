@@ -13,3 +13,6 @@ export class BadRequestError extends Error {
     super(message);
   }
 }
+export class UnauthorizedError extends Error {
+  readonly status = 401;
+}

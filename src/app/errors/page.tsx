@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { connection } from "next/server";
 
-import { USER_ID } from "@/lib/api";
+import { requireUser } from "@/lib/session";
 import { getDb } from "@/lib/db/client";
 import { listErrors } from "@/lib/services/error-library";
 
@@ -20,9 +20,10 @@ function when(d: Date | null) {
 
 export default async function ErrorsPage({ searchParams }: PageProps<"/errors">) {
   await connection();
+  const user = await requireUser();
   const sp = await searchParams;
   const filter = typeof sp.status === "string" && ["active", "mastered", "all"].includes(sp.status) ? sp.status : "active";
-  const errors = await listErrors(await getDb(), USER_ID, filter === "all" ? {} : { status: filter });
+  const errors = await listErrors(await getDb(), user.id, filter === "all" ? {} : { status: filter });
 
   return (
     <div className="space-y-6">
