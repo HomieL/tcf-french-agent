@@ -16,6 +16,10 @@ FEI exam structure + IRCC NCLC table, with source URL and verification date), ta
 official word-range checks (« A1 non atteint » short-circuits with no model call), a validated rubric estimate
 (`llm/writing-assessment.ts`: score range out of 20, min width 3, evidence must be verbatim), NCLC from the IRCC
 table only, and language errors through the normal attempt pipeline.
+AI providers: grading (analysis + writing rubric, i.e. everything that carries learner text) runs on Claude
+(default `claude-haiku-5-5`); with `GEMINI_API_KEY`, exercise generation is routed to Gemini's free tier via
+`RoutedProvider` (`llm/index.ts`), which strips `recentErrors` because they quote learner text. Never send
+learner-written content to Gemini: its free tier lets Google train on and human-review inputs.
 Not yet: audio (listening/speaking), full 60-minute section mode, weekly reports, fixed eval set, deployment itself.
 
 ## Layout
@@ -57,6 +61,6 @@ any number must come from real, reproducible measurements recorded in this repo.
 ## Stack
 
 Next.js 16 + React 19 + TypeScript, Postgres via PGlite (embedded; swap driver for hosted Postgres), Drizzle,
-ts-fsrs, Zod, Anthropic SDK (`claude-opus-5`), Vitest + Playwright.
+ts-fsrs, Zod, Anthropic SDK (`claude-haiku-5-5` for grading), Google GenAI SDK (Gemini, exercise generation only), Vitest + Playwright.
 
 @AGENTS.md

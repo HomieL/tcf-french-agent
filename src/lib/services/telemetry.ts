@@ -2,7 +2,7 @@ import { eq } from "drizzle-orm";
 
 import type { Tx } from "@/lib/db/client";
 import { modelRuns } from "@/lib/db/schema";
-import { estimateCostUsd } from "@/lib/llm";
+import { estimateCostUsd, generatorOf } from "@/lib/llm";
 import { LlmInvalidOutputError, LlmRefusalError, type LlmCallResult, type LlmProvider } from "@/lib/llm/provider";
 
 export type ModelPurpose = "generate_exercises" | "analyze_response" | "analyze_review" | "assess_writing";
@@ -22,6 +22,8 @@ export async function runModel<T>(
   clock: () => number = () => performance.now(),
 ): Promise<ModelRunOutcome<T>> {
   const runId = crypto.randomUUID();
+  // Generation may be routed to another provider; record who actually served each call.
+  const served = opts.purpose === "generate_exercises" ? generatorOf(opts.provider) : { name: opts.provider.name, model: opts.provider.model };
   const started = clock();
   try {
     const result = await call();
@@ -30,7 +32,7 @@ export async function runModel<T>(
       id: runId,
       userId: opts.userId,
       purpose: opts.purpose,
-      provider: opts.provider.name,
+      provider: result.provider ?? served.name,
       model: result.model,
       promptVersion: opts.promptVersion,
       status: "ok",
@@ -49,14 +51,14 @@ export async function runModel<T>(
       id: runId,
       userId: opts.userId,
       purpose: opts.purpose,
-      provider: opts.provider.name,
-      model: opts.provider.model,
+      provider: served.name,
+      model: served.model,
       promptVersion: opts.promptVersion,
       status,
       latencyMs: Math.round(clock() - started),
       inputTokens: usage.inputTokens,
       outputTokens: usage.outputTokens,
-      costUsd: estimateCostUsd(opts.provider.model, usage.inputTokens, usage.outputTokens),
+      costUsd: estimateCostUsd(served.model, usage.inputTokens, usage.outputTokens),
       errorMessage: error.message.slice(0, 500),
     });
     return { ok: false, runId, error, status };

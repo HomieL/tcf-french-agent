@@ -121,18 +121,25 @@ export class AnthropicProvider implements LlmProvider {
 
   constructor(opts: AnthropicProviderOptions = {}) {
     this.client = opts.client ?? new Anthropic();
-    this.model = opts.model ?? "claude-opus-5";
+    this.model = opts.model ?? "claude-haiku-5-5";
     this.generateEffort = opts.generateEffort ?? "low";
     this.analyzeEffort = opts.analyzeEffort ?? "medium";
     this.maxAnalysisTurns = opts.maxAnalysisTurns ?? 6;
+  }
+
+  /**
+   * Server-side refusal fallbacks re-run a declined request on another model. Claude Haiku 5.5 has no
+   * server-side fallback, so the parameters are sent only to models that support them.
+   */
+  private fallbackParams(): { betas?: string[]; fallbacks?: "default" } {
+    return this.model.startsWith("claude-haiku") ? {} : { betas: [FALLBACK_BETA], fallbacks: "default" };
   }
 
   async generateExercises(req: GenerateRequest): Promise<LlmCallResult<GenerationOutput>> {
     const msg = await this.client.beta.messages.parse({
       model: this.model,
       max_tokens: 16000,
-      betas: [FALLBACK_BETA],
-      fallbacks: "default",
+      ...this.fallbackParams(),
       thinking: { type: "adaptive" },
       output_config: { effort: this.generateEffort, format: betaZodOutputFormat(GenerationOutputSchema) },
       system: GENERATE_SYSTEM,
@@ -153,8 +160,7 @@ export class AnthropicProvider implements LlmProvider {
       const msg = await this.client.beta.messages.create({
         model: this.model,
         max_tokens: 16000,
-        betas: [FALLBACK_BETA],
-        fallbacks: "default",
+        ...this.fallbackParams(),
         thinking: { type: "adaptive" },
         output_config: { effort: this.analyzeEffort },
         cache_control: { type: "ephemeral" },
@@ -207,8 +213,7 @@ export class AnthropicProvider implements LlmProvider {
     const msg = await this.client.beta.messages.parse({
       model: this.model,
       max_tokens: 16000,
-      betas: [FALLBACK_BETA],
-      fallbacks: "default",
+      ...this.fallbackParams(),
       thinking: { type: "adaptive" },
       output_config: { effort: this.analyzeEffort, format: betaZodOutputFormat(RawWritingAssessmentSchema) },
       system: ASSESS_WRITING_SYSTEM,

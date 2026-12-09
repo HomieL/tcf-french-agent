@@ -216,7 +216,7 @@ describe("AnthropicProvider", () => {
       getLearnerErrors: async (c) => (seen.push(`errors:${c}`), []),
       lookupGrammarRule: async (c) => (seen.push(`rule:${c}`), { found: false }),
     };
-    const out = await new AnthropicProvider({ client }).analyzeResponse(analyzeReq, tools);
+    const out = await new AnthropicProvider({ client, model: "claude-opus-5" }).analyzeResponse(analyzeReq, tools);
 
     expect(out.output).toEqual(validEval);
     expect(out.toolCalls).toEqual(["lookup_grammar_rule", "get_learner_errors", "submit_evaluation", "submit_evaluation"]);

@@ -56,16 +56,29 @@ export interface LlmUsage {
   outputTokens: number;
 }
 
+export type ProviderName = "anthropic" | "mock" | "gemini";
+
 export interface LlmCallResult<T> {
   output: T;
   model: string;
   usage: LlmUsage;
   toolCalls: string[];
+  /** Who actually served the call, when it differs from the provider object (routed generation). */
+  provider?: ProviderName;
+}
+
+/** Anything that can generate exercises. Generation never sees learner-written text. */
+export interface ExerciseGenerator {
+  readonly name: ProviderName;
+  readonly model: string;
+  generateExercises(req: GenerateRequest): Promise<LlmCallResult<GenerationOutput>>;
 }
 
 export interface LlmProvider {
   readonly name: "anthropic" | "mock";
   readonly model: string;
+  /** Set when exercise generation is routed to a different provider than analysis. */
+  readonly generator?: { name: ProviderName; model: string };
   generateExercises(req: GenerateRequest): Promise<LlmCallResult<GenerationOutput>>;
   analyzeResponse(req: AnalyzeRequest, tools: AnalysisTools): Promise<LlmCallResult<RawEvaluation>>;
   /** Rubric estimate for a TCF writing task (a proposal; see validateWritingAssessment). */

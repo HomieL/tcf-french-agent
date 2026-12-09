@@ -18,6 +18,7 @@
   "dependencies": {
     "@anthropic-ai/sdk": "^0.128.0",
     "@electric-sql/pglite": "^0.5.8",
+    "@google/genai": "^3.8.0",
     "better-auth": "^1.7.30",
     "drizzle-orm": "^0.45.3",
     "next": "16.3.6",
