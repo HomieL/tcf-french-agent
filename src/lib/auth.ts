@@ -5,7 +5,7 @@ import { anonymous } from "better-auth/plugins";
 
 import { getDb, type Db } from "@/lib/db/client";
 import { authAccounts, authRateLimits, authSessions, authUsers, authVerifications } from "@/lib/db/schema";
-import { transferLearnerData } from "@/lib/services/accounts";
+import { deleteLearnerData, transferLearnerData } from "@/lib/services/accounts";
 
 function socialProviders() {
   const providers: Record<string, { clientId: string; clientSecret: string }> = {};
@@ -38,6 +38,16 @@ export function buildAuth(db: Db) {
       },
     }),
     emailAndPassword: { enabled: true, minPasswordLength: 8 },
+    user: {
+      // Learners can delete their account (design doc privacy rule). Email users confirm with their
+      // password; guests, who have none, need a fresh session.
+      deleteUser: {
+        enabled: true,
+        beforeDelete: async (user) => {
+          await db.transaction((tx) => deleteLearnerData(tx, user.id));
+        },
+      },
+    },
     socialProviders: socialProviders(),
     session: { expiresIn: 60 * 60 * 24 * 30, updateAge: 60 * 60 * 24 },
     rateLimit: {

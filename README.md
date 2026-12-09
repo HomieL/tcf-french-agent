@@ -35,6 +35,9 @@ npm run typecheck && npm run lint
 3. Deploy. `vercel.json` runs `npm run db:migrate` before each build, pins functions to `pdx1` (Oregon, next to
    the Neon database in us-west-2), and deploys only `main`: other branches have no database configured yet.
 
+Server errors are recorded in the `app_errors` table (no request headers or bodies). To review production errors:
+`DATABASE_URL=... npm run errors -- 24` (last 24 hours, grouped by route and message).
+
 Real model calls are capped per user and globally per day; past a cap, requests fall back to mock feedback
 instead of failing. Guest creation is rate-limited per IP.
 

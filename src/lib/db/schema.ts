@@ -350,3 +350,22 @@ export const writingAssessments = pgTable(
   },
   (t) => [index("writing_assessments_user_idx").on(t.userId, t.createdAt), uniqueIndex("writing_assessments_exercise_idx").on(t.exerciseId)],
 );
+
+/**
+ * Server errors (5xx API responses and uncaught render/route errors), for monitoring without a
+ * third-party service. Never stores request headers or bodies, so no cookies or learner text.
+ */
+export const appErrors = pgTable(
+  "app_errors",
+  {
+    id: text("id").primaryKey(),
+    source: text("source").notNull(),
+    route: text("route").notNull(),
+    method: text("method"),
+    message: text("message").notNull(),
+    digest: text("digest"),
+    stack: text("stack"),
+    createdAt: ts("created_at").notNull().defaultNow(),
+  },
+  (t) => [index("app_errors_created_idx").on(t.createdAt)],
+);

@@ -1,0 +1,83 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+
+export const metadata: Metadata = { title: "Privacy · TCF Coach" };
+
+const UPDATED = "2026-12-09";
+
+function Section({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <section className="space-y-2">
+      <h2 className="font-semibold">{title}</h2>
+      <div className="space-y-2 text-sm leading-relaxed text-muted">{children}</div>
+    </section>
+  );
+}
+
+/** Public privacy page. Every statement here must match what the code does; update both together. */
+export default function PrivacyPage() {
+  return (
+    <div className="space-y-8">
+      <div>
+        <h1 className="text-2xl font-semibold tracking-tight">Privacy</h1>
+        <p className="text-sm text-muted">Last updated {UPDATED}</p>
+      </div>
+
+      <Section title="What we store">
+        <p>
+          <strong className="text-text">Account:</strong> your name, email address, and a hashed password (or the identity returned by Google or
+          GitHub if you sign in with them). Guests get an anonymous account tied to a cookie in their browser; no email is collected.
+        </p>
+        <p>
+          <strong className="text-text">Learning data:</strong> your profile answers (exam date, study time, languages, self-ratings), the
+          exercises you were given, everything you write or answer, the errors found in your answers, your mastery estimates, review schedule,
+          and writing assessments.
+        </p>
+        <p>
+          <strong className="text-text">AI usage records:</strong> for each AI request, its purpose, model, token counts, latency, cost, and
+          whether it failed. These records do not contain your writing.
+        </p>
+        <p>There is no advertising and no third-party analytics.</p>
+      </Section>
+
+      <Section title="Which services see what">
+        <p>
+          <strong className="text-text">Anthropic (Claude)</strong> evaluates your answers and writing, so your text is sent to Anthropic&apos;s API
+          for that purpose.
+        </p>
+        <p>
+          <strong className="text-text">Google (Gemini)</strong> may be used to generate practice exercises. Those requests contain only grammar
+          topics, difficulty, and the app&apos;s own earlier prompts. <strong className="text-text">Nothing you write is ever sent to Gemini.</strong>{" "}
+          Google may use exercise-generation requests to improve its products.
+        </p>
+        <p>
+          <strong className="text-text">Vercel</strong> hosts the website and <strong className="text-text">Neon</strong> hosts the database (United
+          States, Oregon).
+        </p>
+      </Section>
+
+      <Section title="How long it is kept, and how to delete it">
+        <p>
+          Your data is kept until you delete it. On your{" "}
+          <Link href="/account" className="underline">
+            account page
+          </Link>{" "}
+          you can download everything stored about you as one file, or delete your account. Deletion removes your profile and all learning data
+          immediately; AI usage records are kept without your identity so spending limits keep working.
+        </p>
+        <p>Sign-in sessions expire after 30 days.</p>
+      </Section>
+
+      <Section title="Questions">
+        <p>
+          TCF Coach is an independent student project, not affiliated with France Éducation international. For questions or requests, open an
+          issue on{" "}
+          <a href="https://github.com/HomieL/tcf-french-agent/issues" className="underline" target="_blank" rel="noreferrer">
+            GitHub
+          </a>
+          .
+        </p>
+      </Section>
+    </div>
+  );
+}

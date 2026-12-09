@@ -4,6 +4,7 @@ import { BadRequestError, ConflictError, NotFoundError, UnauthorizedError } from
 import { getProvider, type LlmProvider } from "@/lib/llm";
 import { MockProvider } from "@/lib/llm/mock";
 import { checkBudget } from "@/lib/services/budget";
+import { recordAppError } from "@/lib/services/error-log";
 
 export async function readJson(req: Request): Promise<unknown> {
   try {
@@ -58,6 +59,8 @@ export async function handle(req: Request, fn: (ctx: HandlerContext) => Promise<
       return Response.json({ error: err.message }, { status: err.status });
     }
     console.error(err);
+    const db = await getDb().catch(() => null);
+    if (db) await recordAppError(db, { source: "api", route: new URL(req.url).pathname, method: req.method, error: err });
     return Response.json({ error: "Internal error" }, { status: 500 });
   }
 }
