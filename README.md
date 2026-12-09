@@ -31,7 +31,8 @@ npm run typecheck && npm run lint
 2. Import the repo in Vercel and set environment variables: `DATABASE_URL`, `BETTER_AUTH_SECRET`,
    `BETTER_AUTH_URL` (the production URL), `ANTHROPIC_API_KEY`, and optionally the Google/GitHub OAuth pairs
    and the spend caps (`GUEST_DAILY_USD`, `USER_DAILY_USD`, `GLOBAL_DAILY_USD`).
-3. Deploy. `vercel.json` runs `npm run db:migrate` before each build.
+3. Deploy. `vercel.json` runs `npm run db:migrate` before each build, pins functions to `pdx1` (Oregon, next to
+   the Neon database in us-west-2), and deploys only `main`: other branches have no database configured yet.
 
 Real model calls are capped per user and globally per day; past a cap, requests fall back to mock feedback
 instead of failing. Guest creation is rate-limited per IP.
