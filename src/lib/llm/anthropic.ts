@@ -20,6 +20,13 @@ import {
   type LlmUsage,
 } from "./provider";
 import { EvaluationSchema, GenerationOutputSchema, type GenerationOutput, type RawEvaluation } from "./schemas";
+import {
+  ASSESS_WRITING_SYSTEM,
+  RawWritingAssessmentSchema,
+  buildAssessWritingPrompt,
+  type RawWritingAssessment,
+  type WritingAssessmentRequest,
+} from "./writing-assessment";
 
 type Effort = "low" | "medium" | "high" | "xhigh" | "max";
 
@@ -194,5 +201,21 @@ export class AnthropicProvider implements LlmProvider {
       messages.push({ role: "user", content: results });
     }
     throw new LlmInvalidOutputError(`No valid ${SUBMIT_TOOL} call within ${this.maxAnalysisTurns} turns.`, usage);
+  }
+
+  async assessWriting(req: WritingAssessmentRequest): Promise<LlmCallResult<RawWritingAssessment>> {
+    const msg = await this.client.beta.messages.parse({
+      model: this.model,
+      max_tokens: 16000,
+      betas: [FALLBACK_BETA],
+      fallbacks: "default",
+      thinking: { type: "adaptive" },
+      output_config: { effort: this.analyzeEffort, format: betaZodOutputFormat(RawWritingAssessmentSchema) },
+      system: ASSESS_WRITING_SYSTEM,
+      messages: [{ role: "user", content: buildAssessWritingPrompt(req) }],
+    });
+    assertUsable(msg);
+    if (!msg.parsed_output) throw new LlmInvalidOutputError("Writing assessment did not match the schema.", usageOf(msg));
+    return { output: msg.parsed_output, model: msg.model, usage: usageOf(msg), toolCalls: [] };
   }
 }

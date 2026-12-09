@@ -205,3 +205,51 @@ test.describe("signed-out visitor", () => {
     await expect(page.getByTestId("guest-start")).toBeVisible();
   });
 });
+
+test.describe("TCF writing practice", () => {
+  test.use({ storageState: { cookies: [], origins: [] } });
+
+  const words = (n: number) => Array.from({ length: n }, (_, i) => (i % 12 === 11 ? "ensuite." : "Bonjour")).join(" ");
+
+  test("a short text is rated « A1 non atteint »; a full one gets a rubric range and NCLC", async ({ page }) => {
+    await page.goto("/");
+    await page.getByTestId("guest-start").click();
+    await expect(page).toHaveURL(/\/onboarding$/);
+    await page.getByLabel("Name").fill("Léa");
+    await page.getByLabel("Native and working languages").fill("Mandarin");
+    await page.getByLabel("French experience").fill("Self-study");
+    await page.getByRole("button", { name: "Create my profile" }).click();
+    await expect(page.getByRole("heading", { name: "Bonjour, Léa" })).toBeVisible();
+
+    await page.getByRole("link", { name: "Writing", exact: true }).click();
+    await expect(page.getByRole("heading", { name: "TCF writing practice" })).toBeVisible();
+    await expect(page.getByText("60–120 words")).toBeVisible();
+
+    await page.getByTestId("start-t1-nouveau-voisin").click();
+    await expect(page.getByRole("heading", { name: "Invite a new neighbour" })).toBeVisible();
+    await page.getByLabel("Your text").fill(words(20));
+    await expect(page.getByTestId("word-count")).toHaveText("20 / 60–120 words");
+    await expect(page.getByText(/may rate this task « A1 non atteint »/)).toBeVisible();
+    await page.getByRole("button", { name: "Submit for assessment" }).click();
+    await expect(page.getByTestId("writing-result")).toContainText("« A1 non atteint »");
+    await expect(page.getByText("No AI assessment was run.")).toBeVisible();
+
+    await page.getByRole("link", { name: "Back to writing tasks" }).click();
+    await page.getByTestId("start-t1-conseils-visite").click();
+    await page.getByLabel("Your text").fill(words(72));
+    await page.getByRole("button", { name: "Submit for assessment" }).click();
+    await expect(page.getByTestId("score-range")).toContainText("/20");
+    await expect(page.getByTestId("nclc-range")).toContainText("NCLC");
+    await expect(page.getByText("Have a teacher check this one")).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Rubric" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Language corrections" })).toBeVisible();
+
+    // Reloading shows the saved result, not a blank editor.
+    await page.reload();
+    await expect(page.getByTestId("score-range")).toBeVisible();
+
+    await page.goto("/writing");
+    await expect(page.getByTestId("writing-history").getByRole("listitem")).toHaveCount(2);
+    await expect(page.getByTestId("writing-history")).toContainText("A1 non atteint");
+  });
+});

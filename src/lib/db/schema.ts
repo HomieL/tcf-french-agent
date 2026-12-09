@@ -16,6 +16,8 @@ import type { SkillConfidence, SessionPlan } from "@/lib/domain/types";
 import type { ExerciseContent } from "@/lib/domain/exercise";
 import type { ValidatedEvaluation } from "@/lib/llm/schemas";
 import type { PipelineTraceEntry, ValidationResult } from "@/lib/domain/attempt-pipeline";
+import type { WritingCheck } from "@/lib/domain/tcf-writing";
+import type { ValidatedWritingAssessment } from "@/lib/llm/writing-assessment";
 
 const ts = (name: string) => timestamp(name, { withTimezone: true, mode: "date" });
 
@@ -303,3 +305,48 @@ export const authRateLimits = pgTable("auth_rate_limit", {
   count: integer("count").notNull(),
   lastRequest: bigint("last_request", { mode: "number" }).notNull(),
 });
+
+/** Layer 1: official rules, copied from named official pages with provenance (see content/official-rules.ts). */
+export const officialRules = pgTable("official_rules", {
+  key: text("key").primaryKey(),
+  summary: text("summary").notNull(),
+  value: jsonb("value").notNull(),
+  publisher: text("publisher").notNull(),
+  sourceUrl: text("source_url").notNull(),
+  sourceDate: text("source_date"),
+  lastVerifiedAt: text("last_verified_at").notNull(),
+  version: integer("version").notNull(),
+});
+
+/**
+ * One TCF writing-task submission. The language errors go through the normal attempt pipeline (the
+ * linked attempt); this row holds the exam-specific part: official checks and the rubric estimate.
+ */
+export const writingAssessments = pgTable(
+  "writing_assessments",
+  {
+    id: text("id").primaryKey(),
+    userId: text("user_id").notNull(),
+    exerciseId: text("exercise_id")
+      .notNull()
+      .references(() => exercises.id, { onDelete: "cascade" }),
+    attemptId: text("attempt_id").references(() => attempts.id, { onDelete: "set null" }),
+    taskNumber: integer("task_number").notNull(),
+    taskKey: text("task_key").notNull(),
+    wordCount: integer("word_count").notNull(),
+    durationSec: integer("duration_sec"),
+    /** a1_non_atteint (official word count not met: no model call) | assessed | assessment_failed */
+    verdict: text("verdict").notNull(),
+    checks: jsonb("checks").$type<WritingCheck[]>().notNull(),
+    assessment: jsonb("assessment").$type<ValidatedWritingAssessment>(),
+    scoreLow: integer("score_low"),
+    scoreHigh: integer("score_high"),
+    nclcLow: integer("nclc_low"),
+    nclcHigh: integer("nclc_high"),
+    /** Versions of the official rules used, e.g. { "tcf_canada.ee.tasks": 1, "ircc.nclc.tcf_canada": 1 }. */
+    rulesUsed: jsonb("rules_used").$type<Record<string, number>>().notNull(),
+    modelRunId: text("model_run_id").references(() => modelRuns.id),
+    createdAt: ts("created_at").notNull().defaultNow(),
+  },
+  (t) => [index("writing_assessments_user_idx").on(t.userId, t.createdAt), uniqueIndex("writing_assessments_exercise_idx").on(t.exerciseId)],
+);

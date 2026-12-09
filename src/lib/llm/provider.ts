@@ -1,5 +1,6 @@
 import type { ExerciseType } from "@/lib/domain/exercise";
 import type { GenerationOutput, RawEvaluation } from "./schemas";
+import type { RawWritingAssessment, WritingAssessmentRequest } from "./writing-assessment";
 
 export interface ConceptContext {
   key: string;
@@ -67,6 +68,8 @@ export interface LlmProvider {
   readonly model: string;
   generateExercises(req: GenerateRequest): Promise<LlmCallResult<GenerationOutput>>;
   analyzeResponse(req: AnalyzeRequest, tools: AnalysisTools): Promise<LlmCallResult<RawEvaluation>>;
+  /** Rubric estimate for a TCF writing task (a proposal; see validateWritingAssessment). */
+  assessWriting(req: WritingAssessmentRequest): Promise<LlmCallResult<RawWritingAssessment>>;
 }
 
 export class LlmRefusalError extends Error {}

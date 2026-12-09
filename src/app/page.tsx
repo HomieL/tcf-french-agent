@@ -113,6 +113,16 @@ export default async function Home() {
         </section>
       </div>
 
+      <section className="card flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 className="font-semibold">TCF writing practice</h2>
+          <p className="text-sm text-muted">Exam-format tasks 1–3, checked against the official word ranges, with a rubric estimate.</p>
+        </div>
+        <Link href="/writing" className="btn-ghost">
+          Practice a task
+        </Link>
+      </section>
+
       <section className="card space-y-3">
         <div className="flex items-baseline justify-between">
           <h2 className="font-semibold">Skill estimates</h2>

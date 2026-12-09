@@ -4,6 +4,7 @@ import type { ExerciseContent } from "@/lib/domain/exercise";
 import { MockProvider } from "@/lib/llm/mock";
 import type { AnalysisTools, AnalyzeRequest, GenerateRequest, LlmCallResult, LlmProvider } from "@/lib/llm/provider";
 import type { GenerationOutput, RawEvaluation } from "@/lib/llm/schemas";
+import type { RawWritingAssessment, WritingAssessmentRequest } from "@/lib/llm/writing-assessment";
 import { upsertProfile } from "@/lib/services/profile";
 
 export const USER = "test-user";
@@ -36,6 +37,8 @@ export class ScriptedProvider implements LlmProvider {
   analyze?: (req: AnalyzeRequest, tools: AnalysisTools) => Promise<LlmCallResult<RawEvaluation>>;
   generate?: (req: GenerateRequest) => Promise<LlmCallResult<GenerationOutput>>;
   analyzeCalls = 0;
+  assess?: (req: WritingAssessmentRequest) => Promise<LlmCallResult<RawWritingAssessment>>;
+  assessCalls = 0;
 
   generateExercises(req: GenerateRequest) {
     return this.generate ? this.generate(req) : this.mock.generateExercises(req);
@@ -43,6 +46,10 @@ export class ScriptedProvider implements LlmProvider {
   analyzeResponse(req: AnalyzeRequest, tools: AnalysisTools) {
     this.analyzeCalls++;
     return this.analyze ? this.analyze(req, tools) : this.mock.analyzeResponse(req, tools);
+  }
+  assessWriting(req: WritingAssessmentRequest) {
+    this.assessCalls++;
+    return this.assess ? this.assess(req) : this.mock.assessWriting(req);
   }
 }
 

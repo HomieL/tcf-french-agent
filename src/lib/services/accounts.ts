@@ -10,10 +10,11 @@ import {
   masteryStates,
   modelRuns,
   reviewItems,
+  writingAssessments,
 } from "@/lib/db/schema";
 
 /** Every learner table keyed by user id. Child rows (occurrences, review logs) hang off these by id. */
-const LEARNER_TABLES = [learnerProfiles, lessonSessions, exercises, attempts, learnerErrors, masteryStates, reviewItems] as const;
+const LEARNER_TABLES = [learnerProfiles, lessonSessions, exercises, attempts, learnerErrors, masteryStates, reviewItems, writingAssessments] as const;
 
 export type TransferOutcome = "moved" | "discarded" | "nothing_to_move";
 
@@ -34,6 +35,7 @@ export async function transferLearnerData(db: Db, fromUserId: string, toUserId: 
     const [existing] = await tx.select({ id: learnerProfiles.userId }).from(learnerProfiles).where(eq(learnerProfiles.userId, toUserId));
     if (existing) {
       // Children before parents; cascades remove occurrences and review logs.
+      await tx.delete(writingAssessments).where(eq(writingAssessments.userId, fromUserId));
       await tx.delete(reviewItems).where(eq(reviewItems.userId, fromUserId));
       await tx.delete(learnerErrors).where(eq(learnerErrors.userId, fromUserId));
       await tx.delete(masteryStates).where(eq(masteryStates.userId, fromUserId));

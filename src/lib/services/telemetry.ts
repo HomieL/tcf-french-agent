@@ -5,7 +5,7 @@ import { modelRuns } from "@/lib/db/schema";
 import { estimateCostUsd } from "@/lib/llm";
 import { LlmInvalidOutputError, LlmRefusalError, type LlmCallResult, type LlmProvider } from "@/lib/llm/provider";
 
-export type ModelPurpose = "generate_exercises" | "analyze_response" | "analyze_review";
+export type ModelPurpose = "generate_exercises" | "analyze_response" | "analyze_review" | "assess_writing";
 
 export type ModelRunOutcome<T> =
   | { ok: true; runId: string; result: LlmCallResult<T>; latencyMs: number }

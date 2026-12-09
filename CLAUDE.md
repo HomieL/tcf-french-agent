@@ -11,7 +11,12 @@ error library with dedupe, Beta-Bernoulli mastery, FSRS reviews, progress + mode
 Public-launch groundwork: Better Auth (email, optional Google/GitHub, anonymous guests whose data moves to
 the account on sign-up), per-request users, daily spend caps on Claude calls, landing page, hosted Postgres
 via `DATABASE_URL` (Neon), Vercel build config.
-Not yet: audio (listening/speaking), TCF rule store (Layer 1), weekly reports, fixed eval set, deployment itself.
+TCF writing practice: Layer 1 official rule store (`content/official-rules.ts`, seeded into `official_rules`;
+FEI exam structure + IRCC NCLC table, with source URL and verification date), tasks 1–3 with original prompts,
+official word-range checks (« A1 non atteint » short-circuits with no model call), a validated rubric estimate
+(`llm/writing-assessment.ts`: score range out of 20, min width 3, evidence must be verbatim), NCLC from the IRCC
+table only, and language errors through the normal attempt pipeline.
+Not yet: audio (listening/speaking), full 60-minute section mode, weekly reports, fixed eval set, deployment itself.
 
 ## Layout
 

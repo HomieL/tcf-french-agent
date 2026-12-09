@@ -3,6 +3,7 @@ import type { ExerciseContent } from "@/lib/domain/exercise";
 import { normalizeAnswer, stripAccents } from "@/lib/domain/text";
 import type { AnalysisTools, AnalyzeRequest, GenerateRequest, LlmCallResult, LlmProvider } from "./provider";
 import type { GeneratedExercise, GenerationOutput, RawEvaluation } from "./schemas";
+import type { RawWritingAssessment, WritingAssessmentRequest } from "./writing-assessment";
 
 /**
  * Deterministic stand-in for the model. It serves bank items as "generated" exercises and performs a
@@ -82,7 +83,44 @@ export class MockProvider implements LlmProvider {
       toolCalls,
     };
   }
+
+  /**
+   * Shallow, rule-based stand-in: counts connectors and sentences. Always low confidence, so the UI
+   * recommends review and nobody mistakes it for an assessment.
+   */
+  async assessWriting(req: WritingAssessmentRequest): Promise<LlmCallResult<RawWritingAssessment>> {
+    const text = req.text;
+    const connectorPattern = (c: string) => new RegExp(`${B}${c}${E}`, "iu");
+    const connectors = MOCK_CONNECTORS.filter((c) => connectorPattern(c).test(text));
+    const sentences = text.split(/[.!?]+/).filter((s) => s.trim().length > 0).length;
+    const base = 6 + Math.min(4, connectors.length) + (sentences >= 4 ? 1 : 0);
+    const firstSentence = text.split(/[.!?]/)[0]?.trim() ?? "";
+    const evidence = (found: string[]) => found.slice(0, 2).map((c) => text.match(connectorPattern(c))?.[0] ?? c);
+    const dim = (key: RawWritingAssessment["dimensions"][number]["key"], level: number, comment: string, ev: string[]) => ({ key, level, comment, evidence: ev });
+    return {
+      output: {
+        dimensions: [
+          dim("task", 3, "Mock evaluator: task fulfilment is not checked.", firstSentence ? [firstSentence] : []),
+          dim("coherence", Math.min(5, 1 + connectors.length), `Mock evaluator: ${connectors.length} connector(s) found.`, evidence(connectors)),
+          dim("vocabulary", 3, "Mock evaluator: vocabulary is not checked.", []),
+          dim("grammar", 3, "Mock evaluator: grammar is not checked.", []),
+        ],
+        estimated_score_low: base - 2,
+        estimated_score_high: base + 2,
+        confidence: 0.2,
+        off_topic: false,
+        strengths: connectors.length ? ["Uses connectors to link ideas."] : [],
+        next_steps: ["Add an ANTHROPIC_API_KEY for a real rubric estimate."],
+        reasons: ["Mock AI mode: rule-based estimate only."],
+      },
+      model: this.model,
+      usage: { inputTokens: 0, outputTokens: 0 },
+      toolCalls: [],
+    };
+  }
 }
+
+const MOCK_CONNECTORS = ["mais", "donc", "cependant", "pourtant", "ensuite", "enfin", "parce que", "car", "d'abord", "par ailleurs", "en revanche"];
 
 // Unicode-aware word boundaries: \b treats accented letters such as "é" as non-word characters.
 const B = "(?<![\\p{L}])";
