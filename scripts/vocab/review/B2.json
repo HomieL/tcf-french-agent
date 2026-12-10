@@ -1,0 +1,1515 @@
+{
+ "gloss": {
+  "truc": [
+   "thing",
+   "stuff",
+   "trick"
+  ],
+  "gars": [
+   "guy",
+   "boy"
+  ],
+  "parent": [
+   "parent",
+   "relative"
+  ],
+  "ventre": [
+   "belly",
+   "stomach"
+  ],
+  "secouer": [
+   "to shake",
+   "to shake up"
+  ],
+  "dégager": [
+   "to clear",
+   "to free",
+   "to give off"
+  ],
+  "filer": [
+   "to run off",
+   "to give (informal)",
+   "to spin"
+  ],
+  "exact": [
+   "exact",
+   "accurate",
+   "correct"
+  ],
+  "virer": [
+   "to fire (informal)",
+   "to transfer (money)",
+   "to turn"
+  ],
+  "derrière": [
+   "behind",
+   "at the back"
+  ],
+  "crever": [
+   "to burst",
+   "to puncture",
+   "to die (slang)"
+  ],
+  "achever": [
+   "to finish",
+   "to complete",
+   "to finish off"
+  ],
+  "masse": [
+   "mass",
+   "the masses",
+   "sledgehammer"
+  ],
+  "lunette": [
+   "glasses (lunettes)",
+   "telescope"
+  ],
+  "silhouette": [
+   "silhouette",
+   "figure",
+   "outline"
+  ],
+  "surgir": [
+   "to appear suddenly",
+   "to arise",
+   "to emerge"
+  ],
+  "hausser": [
+   "to raise",
+   "to shrug (hausser les épaules)"
+  ],
+  "cuisse": [
+   "thigh",
+   "leg (of chicken, frog)"
+  ],
+  "balancer": [
+   "to swing",
+   "to throw (informal)",
+   "to rock"
+  ],
+  "tantôt": [
+   "sometimes (tantôt… tantôt)",
+   "later today",
+   "earlier today"
+  ],
+  "soupirer": [
+   "to sigh"
+  ],
+  "époux": [
+   "spouse",
+   "husband"
+  ],
+  "piquer": [
+   "to sting",
+   "to prick",
+   "to steal (informal)"
+  ],
+  "bombe": [
+   "bomb",
+   "aerosol spray"
+  ],
+  "redresser": [
+   "to straighten",
+   "to put right",
+   "to recover"
+  ],
+  "étaler": [
+   "to spread (out)",
+   "to display",
+   "to spread over time"
+  ],
+  "allée": [
+   "path",
+   "driveway",
+   "aisle"
+  ],
+  "minuscule": [
+   "tiny",
+   "lowercase (letter)"
+  ],
+  "cerveau": [
+   "brain"
+  ],
+  "bonne": [
+   "maid"
+  ],
+  "retomber": [
+   "to fall again",
+   "to fall back",
+   "to come back down"
+  ],
+  "angle": [
+   "angle",
+   "corner"
+  ],
+  "coincer": [
+   "to jam",
+   "to get stuck",
+   "to corner"
+  ],
+  "crâne": [
+   "skull"
+  ],
+  "résistance": [
+   "resistance",
+   "strength",
+   "resistor"
+  ],
+  "juif": [
+   "Jew",
+   "Jewish (adj.)"
+  ],
+  "commandant": [
+   "commander",
+   "captain (ship, plane)",
+   "major"
+  ],
+  "détourner": [
+   "to divert",
+   "to turn away",
+   "to hijack"
+  ],
+  "efforcer": [
+   "to strive",
+   "to try hard"
+  ],
+  "confondre": [
+   "to confuse",
+   "to mix up"
+  ],
+  "jadis": [
+   "formerly",
+   "long ago",
+   "once"
+  ],
+  "soie": [
+   "silk"
+  ],
+  "abattre": [
+   "to cut down",
+   "to shoot down",
+   "to slaughter"
+  ],
+  "regagner": [
+   "to get back to",
+   "to regain",
+   "to win back"
+  ],
+  "pente": [
+   "slope"
+  ],
+  "canon": [
+   "cannon",
+   "gorgeous (informal)",
+   "canon"
+  ],
+  "rigoler": [
+   "to laugh",
+   "to joke"
+  ],
+  "commandement": [
+   "command",
+   "commandment",
+   "order"
+  ],
+  "mouche": [
+   "fly"
+  ],
+  "inquiétude": [
+   "worry",
+   "anxiety",
+   "concern"
+  ],
+  "armoire": [
+   "wardrobe",
+   "cupboard"
+  ],
+  "procès": [
+   "trial",
+   "lawsuit"
+  ],
+  "fragile": [
+   "fragile",
+   "frail"
+  ],
+  "disposition": [
+   "disposal (à la disposition de)",
+   "arrangement",
+   "provision (legal)"
+  ],
+  "enfiler": [
+   "to put on (clothes)",
+   "to thread"
+  ],
+  "élan": [
+   "momentum",
+   "impulse",
+   "elk"
+  ],
+  "faillir": [
+   "to almost (do something)",
+   "to fail"
+  ],
+  "chagrin": [
+   "sorrow",
+   "grief"
+  ],
+  "paille": [
+   "straw"
+  ],
+  "bouffer": [
+   "to eat (informal)",
+   "to gobble"
+  ],
+  "désordre": [
+   "mess",
+   "disorder"
+  ],
+  "empreinte": [
+   "footprint",
+   "fingerprint",
+   "imprint"
+  ],
+  "foncer": [
+   "to rush",
+   "to charge",
+   "to darken"
+  ],
+  "carreau": [
+   "tile",
+   "pane (window)",
+   "diamonds (cards)"
+  ],
+  "volet": [
+   "shutter",
+   "part (of a project)",
+   "flap"
+  ],
+  "filet": [
+   "net",
+   "fillet",
+   "trickle"
+  ],
+  "pli": [
+   "fold",
+   "crease",
+   "letter (sous pli)"
+  ],
+  "régulier": [
+   "regular",
+   "steady",
+   "even"
+  ],
+  "serré": [
+   "tight",
+   "close",
+   "strong (coffee)"
+  ],
+  "régime": [
+   "diet",
+   "regime",
+   "system"
+  ],
+  "emparer": [
+   "to seize",
+   "to take hold of"
+  ],
+  "sage": [
+   "wise",
+   "well-behaved (child)"
+  ],
+  "heurter": [
+   "to hit",
+   "to bump into",
+   "to offend"
+  ],
+  "caillou": [
+   "pebble",
+   "stone"
+  ],
+  "redouter": [
+   "to dread",
+   "to fear"
+  ],
+  "aveugle": [
+   "blind"
+  ],
+  "pointer": [
+   "to point (at)",
+   "to clock in",
+   "to show up (informal)"
+  ],
+  "tordre": [
+   "to twist",
+   "to wring"
+  ],
+  "prise": [
+   "outlet (electrical)",
+   "hold",
+   "catch"
+  ],
+  "balayer": [
+   "to sweep",
+   "to sweep away",
+   "to scan"
+  ],
+  "volant": [
+   "steering wheel",
+   "shuttlecock",
+   "frill"
+  ],
+  "central": [
+   "central",
+   "main"
+  ],
+  "confus": [
+   "confused",
+   "unclear",
+   "embarrassed"
+  ],
+  "tronc": [
+   "trunk",
+   "torso"
+  ],
+  "reprise": [
+   "resumption",
+   "recovery",
+   "occasion (à plusieurs reprises)"
+  ],
+  "brûlant": [
+   "burning hot",
+   "scorching"
+  ],
+  "écrouler": [
+   "to collapse"
+  ],
+  "soupir": [
+   "sigh"
+  ],
+  "fraîcheur": [
+   "freshness",
+   "coolness"
+  ],
+  "veine": [
+   "vein",
+   "luck (informal)"
+  ],
+  "brusque": [
+   "abrupt",
+   "sudden",
+   "brusque"
+  ],
+  "pouce": [
+   "thumb",
+   "inch"
+  ],
+  "pompe": [
+   "pump",
+   "push-up"
+  ],
+  "franchement": [
+   "frankly",
+   "honestly",
+   "really"
+  ],
+  "apaiser": [
+   "to calm",
+   "to soothe",
+   "to ease"
+  ],
+  "las": [
+   "weary",
+   "tired"
+  ],
+  "race": [
+   "breed",
+   "race"
+  ],
+  "pistolet": [
+   "pistol",
+   "gun",
+   "spray gun"
+  ],
+  "moine": [
+   "monk"
+  ],
+  "soupçonner": [
+   "to suspect"
+  ],
+  "border": [
+   "to line (a road, river)",
+   "to border",
+   "to tuck in"
+  ],
+  "canne": [
+   "cane",
+   "walking stick",
+   "fishing rod"
+  ],
+  "bagnole": [
+   "car (informal)"
+  ],
+  "cogner": [
+   "to bang",
+   "to hit",
+   "to knock"
+  ],
+  "repasser": [
+   "to iron",
+   "to come back by",
+   "to retake (an exam)"
+  ],
+  "rein": [
+   "kidney",
+   "lower back (les reins)"
+  ],
+  "vitrine": [
+   "shop window",
+   "display case"
+  ],
+  "portée": [
+   "range",
+   "reach",
+   "litter (animals)"
+  ],
+  "échec": [
+   "failure",
+   "chess (les échecs)",
+   "check (chess)"
+  ],
+  "orgueil": [
+   "pride",
+   "arrogance"
+  ],
+  "replier": [
+   "to fold up",
+   "to withdraw (se replier)",
+   "to fold back"
+  ],
+  "caresse": [
+   "caress",
+   "stroke"
+  ],
+  "dignité": [
+   "dignity",
+   "self-respect"
+  ],
+  "embarquer": [
+   "to board",
+   "to take on board",
+   "to get involved (s'embarquer)"
+  ],
+  "wagon": [
+   "railway car",
+   "carriage"
+  ],
+  "arabe": [
+   "Arabic (language)",
+   "Arab (person)"
+  ],
+  "blouse": [
+   "blouse",
+   "lab coat",
+   "smock"
+  ],
+  "marrer": [
+   "to laugh (informal)",
+   "to have a good time"
+  ],
+  "là-dessus": [
+   "about that",
+   "on that",
+   "thereupon"
+  ],
+  "proie": [
+   "prey"
+  ],
+  "pile": [
+   "battery",
+   "pile",
+   "exactly (informal)"
+  ],
+  "barrer": [
+   "to cross out",
+   "to block",
+   "to lock (Quebec)"
+  ],
+  "carré": [
+   "square"
+  ],
+  "défaire": [
+   "to undo",
+   "to unpack (défaire sa valise)",
+   "to defeat"
+  ],
+  "semblant": [
+   "pretence (faire semblant)",
+   "semblance"
+  ],
+  "tenue": [
+   "outfit",
+   "clothing",
+   "behaviour"
+  ],
+  "respiration": [
+   "breathing",
+   "breath"
+  ],
+  "ressortir": [
+   "to go out again",
+   "to stand out",
+   "to emerge (il ressort que)"
+  ],
+  "déborder": [
+   "to overflow",
+   "to be swamped (être débordé)"
+  ],
+  "faiblesse": [
+   "weakness"
+  ],
+  "brique": [
+   "brick",
+   "carton"
+  ],
+  "cahier": [
+   "notebook",
+   "exercise book"
+  ],
+  "basculer": [
+   "to tip over",
+   "to topple",
+   "to switch"
+  ],
+  "clore": [
+   "to close",
+   "to conclude"
+  ],
+  "délivrer": [
+   "to issue (a document)",
+   "to deliver",
+   "to free"
+  ],
+  "enfantin": [
+   "childish",
+   "childlike",
+   "very easy"
+  ],
+  "mèche": [
+   "lock (of hair)",
+   "wick",
+   "drill bit"
+  ],
+  "ralentir": [
+   "to slow down"
+  ],
+  "décidément": [
+   "definitely",
+   "really",
+   "clearly"
+  ],
+  "agacer": [
+   "to annoy",
+   "to irritate"
+  ],
+  "mille": [
+   "thousand",
+   "mile"
+  ],
+  "élevé": [
+   "high",
+   "raised",
+   "brought up (bien/mal élevé)"
+  ],
+  "ricaner": [
+   "to snicker",
+   "to sneer"
+  ],
+  "baraque": [
+   "shack",
+   "house (informal)"
+  ],
+  "crayon": [
+   "pencil"
+  ],
+  "nerf": [
+   "nerve"
+  ],
+  "décrocher": [
+   "to pick up (the phone)",
+   "to unhook",
+   "to land (a job)"
+  ],
+  "encombrer": [
+   "to clutter",
+   "to block"
+  ],
+  "blessé": [
+   "injured person",
+   "wounded"
+  ],
+  "tablier": [
+   "apron"
+  ],
+  "assis": [
+   "seated",
+   "sitting"
+  ],
+  "immobiliser": [
+   "to immobilize",
+   "to bring to a standstill"
+  ],
+  "instruction": [
+   "instruction",
+   "education",
+   "investigation (legal)"
+  ],
+  "amer": [
+   "bitter"
+  ],
+  "concierge": [
+   "caretaker",
+   "building superintendent",
+   "concierge"
+  ],
+  "essai": [
+   "try",
+   "attempt",
+   "essay"
+  ],
+  "réveil": [
+   "alarm clock",
+   "waking up"
+  ],
+  "grandeur": [
+   "size",
+   "greatness",
+   "magnitude"
+  ],
+  "signaler": [
+   "to report",
+   "to point out",
+   "to signal"
+  ],
+  "clou": [
+   "nail",
+   "highlight (le clou du spectacle)"
+  ],
+  "bassin": [
+   "pool",
+   "basin",
+   "pelvis"
+  ],
+  "tailleur": [
+   "tailor",
+   "women's suit"
+  ],
+  "commission": [
+   "commission",
+   "committee",
+   "errand (faire des commissions)"
+  ],
+  "poubelle": [
+   "garbage can",
+   "trash"
+  ],
+  "doubler": [
+   "to double",
+   "to pass (a car)",
+   "to dub"
+  ],
+  "acharner": [
+   "to keep at it",
+   "to persist",
+   "to hound"
+  ],
+  "parquet": [
+   "hardwood floor",
+   "prosecutor's office"
+  ],
+  "morale": [
+   "morals",
+   "moral (of a story)",
+   "morale"
+  ],
+  "tension": [
+   "tension",
+   "blood pressure",
+   "voltage"
+  ],
+  "boucher": [
+   "to block",
+   "to plug",
+   "to fill (a hole)"
+  ],
+  "aérien": [
+   "air (as in air travel)",
+   "aerial",
+   "airy"
+  ],
+  "cerner": [
+   "to grasp (a problem)",
+   "to surround",
+   "to define"
+  ],
+  "déplaire": [
+   "to displease",
+   "to be disliked (ça me déplaît)"
+  ],
+  "commenter": [
+   "to comment on"
+  ],
+  "équipage": [
+   "crew"
+  ],
+  "envers": [
+   "towards",
+   "to (someone)",
+   "reverse side (l'envers)"
+  ],
+  "passager": [
+   "passenger"
+  ],
+  "insolite": [
+   "unusual",
+   "odd"
+  ],
+  "mérite": [
+   "merit",
+   "credit"
+  ],
+  "traité": [
+   "treaty",
+   "treatise"
+  ],
+  "tribu": [
+   "tribe"
+  ],
+  "provision": [
+   "supplies (provisions)",
+   "provisions",
+   "deposit"
+  ],
+  "répliquer": [
+   "to reply",
+   "to retort",
+   "to retaliate"
+  ],
+  "inférieur": [
+   "lower",
+   "less",
+   "inferior"
+  ],
+  "contenu": [
+   "content",
+   "contents"
+  ],
+  "signification": [
+   "meaning",
+   "significance"
+  ],
+  "horloge": [
+   "clock"
+  ],
+  "baser": [
+   "to base (on)"
+  ],
+  "vigueur": [
+   "vigour",
+   "force (en vigueur)",
+   "strength"
+  ],
+  "stade": [
+   "stadium",
+   "stage"
+  ],
+  "complice": [
+   "accomplice",
+   "close (relationship)"
+  ],
+  "munir": [
+   "to equip",
+   "to provide with"
+  ],
+  "terriblement": [
+   "terribly",
+   "awfully"
+  ],
+  "déterminer": [
+   "to determine",
+   "to establish",
+   "to set"
+  ],
+  "audience": [
+   "hearing (court)",
+   "audience (ratings)",
+   "formal meeting"
+  ],
+  "écrit": [
+   "written exam",
+   "writing",
+   "document"
+  ],
+  "évader": [
+   "to escape",
+   "to get away"
+  ],
+  "logique": [
+   "logic",
+   "reasoning"
+  ],
+  "montant": [
+   "amount",
+   "total",
+   "upright (post)"
+  ],
+  "classer": [
+   "to classify",
+   "to sort",
+   "to file"
+  ],
+  "atténuer": [
+   "to reduce",
+   "to ease",
+   "to tone down"
+  ],
+  "éditeur": [
+   "publisher",
+   "editor"
+  ],
+  "repenser": [
+   "to rethink",
+   "to think again (about)"
+  ],
+  "susceptible": [
+   "likely (susceptible de)",
+   "touchy",
+   "sensitive"
+  ],
+  "cinquième": [
+   "fifth"
+  ],
+  "redoubler": [
+   "to repeat (a school year)",
+   "to increase",
+   "to redouble"
+  ],
+  "énigme": [
+   "riddle",
+   "puzzle",
+   "enigma"
+  ],
+  "chauve": [
+   "bald"
+  ],
+  "révolter": [
+   "to outrage",
+   "to revolt (se révolter)"
+  ],
+  "judiciaire": [
+   "judicial",
+   "legal",
+   "court (as adj.)"
+  ],
+  "inciter": [
+   "to encourage",
+   "to incite",
+   "to prompt"
+  ],
+  "rayonner": [
+   "to radiate",
+   "to beam",
+   "to shine"
+  ],
+  "élite": [
+   "elite"
+  ],
+  "cinquantaine": [
+   "about fifty",
+   "fifties (age)"
+  ],
+  "incrédule": [
+   "incredulous",
+   "disbelieving"
+  ],
+  "promeneur": [
+   "walker",
+   "hiker"
+  ],
+  "partage": [
+   "sharing",
+   "division"
+  ],
+  "socle": [
+   "base",
+   "pedestal",
+   "foundation"
+  ],
+  "consultation": [
+   "consultation",
+   "appointment (doctor's)",
+   "visit"
+  ],
+  "interdit": [
+   "forbidden",
+   "prohibited",
+   "ban (noun)"
+  ],
+  "gamme": [
+   "range",
+   "scale (music)",
+   "product line"
+  ],
+  "reporter": [
+   "to postpone",
+   "to carry over",
+   "to bring back"
+  ],
+  "centime": [
+   "cent"
+  ],
+  "butte": [
+   "mound",
+   "hillock"
+  ],
+  "prélever": [
+   "to take (a sample)",
+   "to deduct",
+   "to withdraw (from an account)"
+  ],
+  "compétence": [
+   "skill",
+   "competence",
+   "jurisdiction"
+  ],
+  "licencier": [
+   "to lay off",
+   "to dismiss",
+   "to fire"
+  ],
+  "atout": [
+   "asset",
+   "advantage",
+   "trump card"
+  ],
+  "approprier": [
+   "to appropriate",
+   "to take over"
+  ],
+  "précoce": [
+   "early",
+   "precocious",
+   "premature"
+  ],
+  "primaire": [
+   "primary",
+   "elementary"
+  ],
+  "priser": [
+   "to value",
+   "to prize"
+  ],
+  "paradoxal": [
+   "paradoxical"
+  ],
+  "agréer": [
+   "to accept (in letter closings)",
+   "to approve"
+  ],
+  "revendiquer": [
+   "to claim",
+   "to demand",
+   "to claim responsibility for"
+  ],
+  "concilier": [
+   "to reconcile",
+   "to combine"
+  ],
+  "seconder": [
+   "to assist",
+   "to support"
+  ],
+  "aptitude": [
+   "aptitude",
+   "ability"
+  ],
+  "éthique": [
+   "ethics",
+   "ethic"
+  ],
+  "initiation": [
+   "introduction (to a subject)",
+   "initiation"
+  ],
+  "trimer": [
+   "to work hard (informal)",
+   "to slave away"
+  ],
+  "taxe": [
+   "tax"
+  ],
+  "pseudonyme": [
+   "pseudonym",
+   "username",
+   "pen name"
+  ],
+  "expérimenter": [
+   "to experiment",
+   "to try out",
+   "to test"
+  ],
+  "essor": [
+   "boom",
+   "rise",
+   "growth"
+  ],
+  "perquisition": [
+   "search (by police)",
+   "raid"
+  ],
+  "handicap": [
+   "disability",
+   "handicap"
+  ],
+  "recrutement": [
+   "recruitment",
+   "hiring"
+  ],
+  "allocation": [
+   "allowance",
+   "benefit"
+  ],
+  "chiper": [
+   "to pinch (steal)",
+   "to swipe"
+  ],
+  "pamphlet": [
+   "polemical tract",
+   "satirical pamphlet"
+  ],
+  "aménagement": [
+   "development (of an area)",
+   "layout",
+   "fitting out"
+  ],
+  "élucider": [
+   "to elucidate",
+   "to solve",
+   "to clear up"
+  ],
+  "recenser": [
+   "to take a census of",
+   "to list",
+   "to inventory"
+  ],
+  "tchèque": [
+   "Czech (language)",
+   "Czech (person)"
+  ],
+  "académique": [
+   "academic"
+  ],
+  "cumuler": [
+   "to accumulate",
+   "to hold several (jobs)",
+   "to combine"
+  ],
+  "intégration": [
+   "integration"
+  ]
+ },
+ "gender": {},
+ "display": {
+  "lunette": "des lunettes",
+  "juif": "un Juif",
+  "efforcer": "s'efforcer",
+  "emparer": "s'emparer",
+  "écrouler": "s'écrouler",
+  "arabe": "l'arabe",
+  "marrer": "se marrer",
+  "mille": "mille",
+  "envers": "envers",
+  "acharner": "s'acharner",
+  "évader": "s'évader",
+  "interdit": "interdit",
+  "approprier": "s'approprier",
+  "tchèque": "le tchèque"
+ },
+ "level": {
+  "parent": "A1",
+  "ventre": "A2",
+  "derrière": "A2",
+  "lunette": "A2",
+  "cerveau": "B1",
+  "tapis": "B1",
+  "menton": "B1",
+  "cuisse": "B1",
+  "fermé": "A2",
+  "coude": "B1",
+  "ongle": "B1",
+  "auto": "A2",
+  "casquette": "B1",
+  "chapitre": "B1",
+  "drapeau": "B1",
+  "gant": "B1",
+  "oreiller": "B1",
+  "paire": "B1",
+  "enveloppe": "A2",
+  "hanche": "B1",
+  "cahier": "A2",
+  "piano": "A2",
+  "estomac": "B1",
+  "mille": "A1",
+  "crayon": "A2",
+  "assis": "A2",
+  "réveil": "B1",
+  "poubelle": "A2",
+  "poumon": "B1",
+  "horloge": "B1",
+  "cinquième": "A2",
+  "foncé": "A2",
+  "vocabulaire": "B1",
+  "sandwich": "A1",
+  "interdit": "B1"
+ },
+ "drop": [
+  "lieutenant",
+  "bonne",
+  "emplir",
+  "maréchal",
+  "télégramme",
+  "tranchée",
+  "abbé",
+  "pipe",
+  "manivelle",
+  "obus",
+  "revolver",
+  "coupole",
+  "préfet",
+  "chaire",
+  "vociférer",
+  "aubergiste",
+  "garde-chasse",
+  "ut"
+ ],
+ "dropExample": {
+  "truc": [
+   549480
+  ],
+  "gars": [
+   7300076
+  ],
+  "dégager": [
+   800227
+  ],
+  "filer": [
+   10105827
+  ],
+  "crever": [
+   1926366
+  ],
+  "surgir": [
+   3657488
+  ],
+  "époux": [
+   10862904
+  ],
+  "avaler": [
+   1252679
+  ],
+  "bombe": [
+   1950488
+  ],
+  "lueur": [
+   11624420
+  ],
+  "paupière": [
+   12480566
+  ],
+  "étaler": [
+   3590867
+  ],
+  "allée": [
+   7136089,
+   4684071
+  ],
+  "folie": [
+   3658636
+  ],
+  "bonne": [
+   8744,
+   10837
+  ],
+  "résistance": [
+   1387503
+  ],
+  "nuque": [
+   5794230
+  ],
+  "abattre": [
+   2269942
+  ],
+  "canon": [
+   1906752,
+   4772679
+  ],
+  "gonfler": [
+   12238395
+  ],
+  "élan": [
+   12337792
+  ],
+  "faillir": [
+   129836
+  ],
+  "paille": [
+   538269,
+   1340001
+  ],
+  "carreau": [
+   9853039
+  ],
+  "emparer": [
+   8915657
+  ],
+  "mouiller": [
+   10680065
+  ],
+  "pointer": [
+   133346
+  ],
+  "tordre": [
+   10629287
+  ],
+  "prise": [
+   10308534
+  ],
+  "grain": [
+   1019560
+  ],
+  "paume": [
+   13038027
+  ],
+  "pouce": [
+   835204
+  ],
+  "pompe": [
+   2602404
+  ],
+  "race": [
+   13642127
+  ],
+  "canne": [
+   14041993
+  ],
+  "longer": [
+   6175486
+  ],
+  "cogner": [
+   1224720
+  ],
+  "portée": [
+   9025541
+  ],
+  "tranchée": [
+   10491570
+  ],
+  "caresse": [
+   459494,
+   8673886
+  ],
+  "suspect": [
+   1112057
+  ],
+  "pile": [
+   1331430
+  ],
+  "hanche": [
+   12709339
+  ],
+  "carré": [
+   1906797
+  ],
+  "défaire": [
+   1947429,
+   1684760
+  ],
+  "assaut": [
+   11082127
+  ],
+  "tenue": [
+   4758174
+  ],
+  "basculer": [
+   9009713,
+   9699531
+  ],
+  "mèche": [
+   6469500
+  ],
+  "décidément": [
+   4251124
+  ],
+  "revolver": [
+   10497650,
+   7784051
+  ],
+  "mille": [
+   8317239
+  ],
+  "élevé": [
+   9030011
+  ],
+  "baraque": [
+   14088792
+  ],
+  "nerf": [
+   2221840,
+   11232364
+  ],
+  "encombrer": [
+   642748,
+   14092832
+  ],
+  "blessé": [
+   1172001
+  ],
+  "concierge": [
+   788110
+  ],
+  "essai": [
+   10105880
+  ],
+  "clou": [
+   10680720
+  ],
+  "poubelle": [
+   1838929
+  ],
+  "doubler": [
+   13388596
+  ],
+  "étrangler": [
+   1224751,
+   9979819
+  ],
+  "gigantesque": [
+   1525804
+  ],
+  "boucher": [
+   8974645,
+   133076
+  ],
+  "aérien": [
+   8645793
+  ],
+  "passager": [
+   10543318
+  ],
+  "mérite": [
+   1314954,
+   2407600
+  ],
+  "traité": [
+   650324,
+   895697
+  ],
+  "épisode": [
+   8684888
+  ],
+  "tribu": [
+   11257654
+  ],
+  "contenu": [
+   10812690
+  ],
+  "baser": [
+   3211953,
+   5359093
+  ],
+  "béret": [
+   9207061
+  ],
+  "munir": [
+   4872003
+  ],
+  "déterminer": [
+   1020596
+  ],
+  "audience": [
+   337718
+  ],
+  "écrit": [
+   4681791,
+   4682001
+  ],
+  "montant": [
+   962510
+  ],
+  "éditeur": [
+   1469144
+  ],
+  "susceptible": [
+   14550
+  ],
+  "élite": [
+   978175
+  ],
+  "transmission": [
+   3270892
+  ],
+  "typique": [
+   1383051
+  ],
+  "partage": [
+   12444716,
+   181909
+  ],
+  "démonter": [
+   12687246
+  ],
+  "flirter": [
+   14067201,
+   4139757
+  ],
+  "promouvoir": [
+   856938
+  ],
+  "approprier": [
+   4895940,
+   4895944
+  ],
+  "revendiquer": [
+   1712742
+  ],
+  "seconder": [
+   3886534,
+   8690128
+  ],
+  "pseudonyme": [
+   672080
+  ],
+  "exclusion": [
+   14058656
+  ],
+  "expérimenter": [
+   9155418,
+   9155419
+  ],
+  "essor": [
+   10727098
+  ],
+  "restant": [
+   792259
+  ],
+  "arrêté": [
+   2388312,
+   2388314
+  ],
+  "chiper": [
+   8588143
+  ],
+  "inciter": [
+   1408805
+  ]
+ }
+}

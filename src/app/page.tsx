@@ -7,7 +7,8 @@ import { StartSession } from "@/components/start-session";
 import { Landing } from "@/components/landing";
 import { getDb } from "@/lib/db/client";
 import type { StartingLevel } from "@/lib/domain/curriculum";
-import { loadPathState, pathOverview } from "@/lib/services/curriculum";
+import { currentPathLevel, loadPathState, pathOverview } from "@/lib/services/curriculum";
+import { getWordsOverview } from "@/lib/services/vocab";
 import { listErrors } from "@/lib/services/error-library";
 import { getProfile } from "@/lib/services/profile";
 import { getProgress } from "@/lib/services/progress";
@@ -32,7 +33,9 @@ export default async function Home() {
   const due = await listDueReviews(db, userId, now, 1);
   const progress = await getProgress(db, userId, now);
   const recurring = (await listErrors(db, userId, { status: "active" })).slice(0, 3);
-  const path = pathOverview(await loadPathState(db, userId, profile.startingLevel as StartingLevel));
+  const pathState = await loadPathState(db, userId, profile.startingLevel as StartingLevel);
+  const path = pathOverview(pathState);
+  const words = await getWordsOverview(db, userId, profile.startingLevel as StartingLevel, currentPathLevel(pathState), now);
 
   const daysToExam = profile.examDate
     ? Math.round((new Date(`${profile.examDate}T00:00:00`).getTime() - new Date(`${localDate(now)}T00:00:00`).getTime()) / 86_400_000)
@@ -71,6 +74,17 @@ export default async function Home() {
         </div>
         <Link href="/learn" className="btn-ghost">
           Open path
+        </Link>
+      </section>
+
+      <section className="card flex flex-wrap items-center justify-between gap-3" data-testid="words-card">
+        <div>
+          <p className="text-xs text-muted">Words · {words.total} learning</p>
+          <p className="font-semibold">{words.due > 0 ? `${words.due} word${words.due > 1 ? "s" : ""} to review` : "No words due"}</p>
+          <p className="text-sm text-muted">Flashcards with native-speaker audio, spaced so they stick.</p>
+        </div>
+        <Link href="/words" className="btn-ghost">
+          {words.due > 0 ? "Review words" : "Learn new words"}
         </Link>
       </section>
 

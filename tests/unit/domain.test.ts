@@ -111,13 +111,13 @@ describe("planLesson", () => {
     expect(plan.blocks[0].concepts).toEqual(["b_weak"]);
   });
 
-  it("includes review, drill, reading, writing and reflection at 45 minutes", () => {
+  it("includes review, drill, reading, listening, writing and reflection at 45 minutes", () => {
     const plan = planLesson({ ...base, minutes: 45, dueReviewIds: ["r1", "r2"] });
-    expect(plan.blocks.map((b) => b.type)).toEqual(["retrieval_review", "targeted_drill", "reading", "writing", "reflection"]);
+    expect(plan.blocks.map((b) => b.type)).toEqual(["retrieval_review", "targeted_drill", "reading", "listening", "writing", "reflection"]);
     expect(plan.blocks[0].reviewItemIds).toEqual(["r1", "r2"]);
     expect(plan.blocks[1].concepts).toEqual(["b_weak", "c_mid"]);
     // Writing targets the weakest concept that has a writing task.
-    expect(plan.blocks[3].concepts).toEqual(["c_mid"]);
+    expect(plan.blocks[4].concepts).toEqual(["c_mid"]);
   });
 
   it("caps reviews and says how many are overdue", () => {

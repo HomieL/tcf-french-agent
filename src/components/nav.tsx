@@ -8,6 +8,7 @@ import { SignOutButton } from "@/components/auth-controls";
 const LINKS = [
   { href: "/", label: "Today" },
   { href: "/learn", label: "Learn" },
+  { href: "/words", label: "Words" },
   { href: "/writing", label: "Writing" },
   { href: "/reviews", label: "Reviews" },
   { href: "/errors", label: "Error library" },

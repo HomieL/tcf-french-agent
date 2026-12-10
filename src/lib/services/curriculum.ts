@@ -2,7 +2,7 @@ import { and, eq } from "drizzle-orm";
 
 import type { Tx } from "@/lib/db/client";
 import { exercises, lessonProgress, lessonSessions } from "@/lib/db/schema";
-import { CURRICULUM, PATH, pathLesson, type Lesson, type PathLesson } from "@/lib/content/curriculum";
+import { CURRICULUM, PATH, lessonItemCount, pathLesson, type Lesson, type PathLesson } from "@/lib/content/curriculum";
 import {
   decideLesson,
   lessonStatuses,
@@ -13,6 +13,7 @@ import {
   type LessonStatus,
   type StartingLevel,
 } from "@/lib/domain/curriculum";
+import { introduceLessonWords } from "./vocab";
 
 export async function loadLessonProgress(db: Tx, userId: string): Promise<LessonProgressEntry[]> {
   const rows = await db.select().from(lessonProgress).where(eq(lessonProgress.userId, userId));
@@ -38,12 +39,22 @@ export function decideForState(state: PathState, concepts: ConceptEvidence[]): L
   return decideLesson(PATH, state.start, state.progress, concepts);
 }
 
-/** Record that a session teaches the lesson. Idempotent: a resumed lesson keeps its first session. */
+/** Record that a session teaches the lesson, and give the learner its words as cards. Idempotent. */
 export async function introduceLesson(db: Tx, userId: string, key: string, sessionId: string, now: Date): Promise<void> {
   await db
     .insert(lessonProgress)
     .values({ userId, lessonKey: key, status: "introduced", sessionId, introducedAt: now })
     .onConflictDoNothing();
+  await introduceLessonWords(db, userId, key, now);
+}
+
+/** The level the learner is studying now: the level of their next lesson (B2 once the path is done). */
+export function currentPathLevel(state: PathState): string {
+  const next = PATH.find((l) => {
+    const s = state.statuses.get(l.key);
+    return s === "in_progress" || s === "next";
+  });
+  return next?.level ?? "B2";
 }
 
 /** Mark the session's lessons completed once every practice item of their block is answered. */
@@ -77,7 +88,7 @@ export function toPublicLesson(l: PathLesson): PublicLesson {
   const rest: Partial<PathLesson> = { ...l };
   delete rest.practice;
   delete rest.summary;
-  return { ...(rest as Omit<PathLesson, "practice" | "summary">), practiceCount: l.practice.length };
+  return { ...(rest as Omit<PathLesson, "practice" | "summary">), practiceCount: lessonItemCount(l.key) };
 }
 
 export interface PathOverview {

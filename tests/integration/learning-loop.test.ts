@@ -100,17 +100,18 @@ describe("session planning", () => {
     await expect(planSession(db, provider, USER, { minutes: 30 }, T0)).rejects.toBeInstanceOf(BadRequestError);
   });
 
-  it("builds a 45-minute session with the next lesson, drill, reading, writing and reflection", async () => {
+  it("builds a 45-minute session with the next lesson, drill, reading, listening, writing and reflection", async () => {
     await onboard(db);
     const view = await planSession(db, provider, USER, { minutes: 45 }, T0);
     expect(view.status).toBe("ready");
-    expect(view.blocks.map((b) => b.type)).toEqual(["lesson", "targeted_drill", "reading", "writing", "reflection"]);
+    expect(view.blocks.map((b) => b.type)).toEqual(["lesson", "targeted_drill", "reading", "listening", "writing", "reflection"]);
     expect(view.blocks.reduce((a, b) => a + b.minutes, 0)).toBe(45);
     expect(view.blocks[0].lesson?.level).toBe("B2");
     const drill = view.blocks[1];
     expect(drill.items.length).toBe(drill.itemCount);
     expect(view.blocks[2].items.every((i) => i.kind === "exercise" && i.type === "reading_mcq")).toBe(true);
-    expect(view.blocks[3].items[0]).toMatchObject({ kind: "exercise", type: "short_writing" });
+    expect(view.blocks[3].items.every((i) => i.kind === "exercise" && ["dictation", "listen_choice"].includes(i.type))).toBe(true);
+    expect(view.blocks[4].items[0]).toMatchObject({ kind: "exercise", type: "short_writing" });
     // Answers never leave the server.
     expect(JSON.stringify(view)).not.toMatch(/acceptedAnswers|correctOption/);
     // Mock-served items are labeled as bank content, not as model-generated.
@@ -445,7 +446,7 @@ describe("session lifecycle and progress", () => {
       const [row] = await db.select().from(exercises).where(eq(exercises.id, it.id));
       const c = row.content;
       const response =
-        c.type === "reading_mcq" || c.type === "multiple_choice"
+        "options" in c
           ? String(c.correctOption)
           : "acceptedAnswers" in c
             ? c.acceptedAnswers[0]

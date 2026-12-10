@@ -42,7 +42,7 @@ export interface AttemptFeedback {
 export function expectedAnswersFor(content: ExerciseContent | null): string[] | null {
   if (!content) return null;
   if ("acceptedAnswers" in content) return content.acceptedAnswers;
-  if (content.type === "reading_mcq" || content.type === "multiple_choice") return [content.options[content.correctOption]];
+  if ("options" in content) return [content.options[content.correctOption]];
   return null;
 }
 

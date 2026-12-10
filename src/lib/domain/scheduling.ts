@@ -34,6 +34,19 @@ export function gradeCard(
   return { card: serialize(card), due: card.due, rating, reps: card.reps, lapses: card.lapses };
 }
 
+/** A vocabulary card, due immediately: new words are studied the day they are introduced. */
+export function newWordCard(now: Date): { card: SerializedCard; due: Date } {
+  const card = createEmptyCard(now);
+  return { card: serialize(card), due: card.due };
+}
+
+/** Grade with the learner's own rating (1 again, 2 hard, 3 good, 4 easy), as on a flashcard. */
+export function rateCard(serialized: SerializedCard, rating: 1 | 2 | 3 | 4, now: Date) {
+  const grade = ([Rating.Again, Rating.Hard, Rating.Good, Rating.Easy] as Grade[])[rating - 1];
+  const { card } = scheduler.next(deserialize(serialized), now, grade);
+  return { card: serialize(card), due: card.due, reps: card.reps, lapses: card.lapses };
+}
+
 function serialize(card: Card): SerializedCard {
   return {
     ...card,

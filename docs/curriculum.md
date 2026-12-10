@@ -23,7 +23,8 @@ and reviewing what has been learned.
    after enough practice that the learner should move on and let review carry the rest. The rule is in
    `src/lib/domain/curriculum.ts`.
    - "Mastered" means a mastery estimate of at least 0.6, based on at least 3 answers.
-   - "Enough practice" means 8 answers.
+   - "Enough practice" means 14 answers. That is more than one lesson block holds, so a lesson answered
+     badly always gets at least one round of drills before the next one.
 4. **Everything learned is practised.** Drills, reading and writing blocks use only concepts that are
    unlocked, meaning placed, introduced or completed. Mistakes go to the error library and to spaced
    review, as before.
@@ -67,7 +68,10 @@ equivalence**: the only official score conversion the app uses is the IRCC table
 - The lessons are author-written and **not yet reviewed by a teacher**. That review is the next step
   before calling them trusted.
 - The listen buttons use the browser's speech synthesis on lesson text only, never on learner text.
-  The voice is synthetic: it shows the sound–spelling rules, and it does not replace native audio.
+  The voice is synthetic: it shows the sound–spelling rules, and it does not replace native audio. Lesson words that
+  are also core words play a native speaker's recording instead (see `docs/vocabulary.md`).
+- Each lesson block ends with two listening items derived from the lesson's examples: a dictation and a
+  listen-and-choose item. Each lesson's words become flashcards on `/words`.
 
 ## Writing guidelines for lessons
 

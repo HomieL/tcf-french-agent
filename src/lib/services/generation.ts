@@ -32,7 +32,8 @@ export async function prepareExercises(
   db: Tx,
   provider: LlmProvider,
   userId: string,
-  opts: { conceptKey: string; count: number; types: ExerciseType[] },
+  /** bankOnly: serve curated bank items only (listening items are derived from lessons, never generated). */
+  opts: { conceptKey: string; count: number; types: ExerciseType[]; bankOnly?: boolean },
 ): Promise<PreparedExercise[]> {
   const [kp] = await db.select().from(knowledgePoints).where(eq(knowledgePoints.key, opts.conceptKey));
   if (!kp) throw new Error(`Unknown concept ${opts.conceptKey}`);
@@ -52,7 +53,9 @@ export async function prepareExercises(
   const seen = new Set(avoidPrompts.map(normalizeAnswer));
 
   const out: PreparedExercise[] = [];
-  const run = await runModel(
+  const run = opts.bankOnly
+    ? null
+    : await runModel(
     db,
     { userId, purpose: "generate_exercises", provider, promptVersion: PROMPT_VERSIONS.generate },
     () =>
@@ -66,7 +69,7 @@ export async function prepareExercises(
       }),
   );
 
-  if (run.ok) {
+  if (run?.ok) {
     let invalid = 0;
     for (const g of run.result.output.exercises) {
       if (out.length >= opts.count) break;
