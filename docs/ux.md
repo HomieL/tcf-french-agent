@@ -18,8 +18,9 @@ and palette below. Two of its suggestions were not used:
 | Today showed 7 cards of equal weight (path, words, session, reviews, errors, writing, estimates), with no clear next step | One "Today's plan" card holds the plan and a single primary button (Start / Continue). Words and the path are secondary cards, and everything else moved to Practice or Progress |
 | A session was one ~6,900 px page: the full lesson, then every question stacked below | **Focus mode**: the lesson is split into short cards, and the questions come one at a time. The navigation is hidden and a progress bar sits on top |
 | After answering, the learner scrolled to find the next question | A coloured feedback area (green / red) shows the verdict, the expected answer and *why*, then a focused **Continue** button |
-| 7 nav links, a mode badge, the guest label, Account and Sign out filled a phone's top bar | 5 tabs: Today / Path / Words / Practice / Progress. Phones show a bottom tab bar, desktop a single top bar |
+| 7 nav links, a mode badge, the guest label, Account and Sign out filled a phone's top bar | 5 sections: Today / Path / Words / Practice / Progress. Desktop has a fixed sidebar (due badges, today's goal, account; an icon rail on tablets) with content centred in a column of at most 1,320 px; phones show a top bar and a bottom tab bar |
 | Onboarding was one long form with 11 fields and 4 confidence sliders | A 3-step wizard: starting level → daily time and exam date → name and languages. The starting level sets the initial confidence |
+| Every desktop page was one narrow centred column | Pages use two columns: the main task on the left, a rail of goal, words, weak spots and what's next on the right |
 | Reviews, words and errors lived on separate pages | Today lists them in the plan. The Practice hub holds past mistakes, TCF writing and the error library |
 
 ## Interaction rules
@@ -35,7 +36,7 @@ and palette below. Two of its suggestions were not used:
   in the background. An error shows if it fails.
 - **Listening plays itself.** Dictation and listen-and-choose items play once on arrival, with **Play** and
   **Slower** buttons to replay. Without a French voice, the text is shown instead.
-- **The lesson stays reachable.** In a session, "Lesson notes" opens the full lesson in a side panel.
+- **The lesson stays reachable.** On desktop a session has a side panel with two tabs: the outline (every step, with results, click to jump) and the lesson notes. On phones "Lesson notes" opens a drawer.
 - **Exit is always one tap away.** In focus mode, the × saves and leaves, and "Report a problem" stays available.
 
 ## Visual system
