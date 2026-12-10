@@ -1,19 +1,20 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { countWords } from "@/lib/domain/text";
 import { speakFrench, useFrenchVoice } from "@/lib/speech";
 import type { AttemptFeedback } from "@/lib/services/feedback";
 import type { SessionExerciseView } from "@/lib/services/sessions";
 import { FeedbackPanel } from "./feedback-panel";
+import { ArrowRightIcon, SpeakerIcon } from "./icons";
 
 const TYPE_LABEL: Record<string, string> = {
   fill_blank: "Fill in the blank",
-  translation: "Translation",
-  sentence_correction: "Correction",
+  translation: "Translate",
+  sentence_correction: "Correct the sentence",
   reading_mcq: "Reading",
-  multiple_choice: "Multiple choice",
+  multiple_choice: "Choose the answer",
   listen_choice: "Listening",
   dictation: "Dictation",
   short_writing: "Writing",
@@ -27,29 +28,44 @@ async function postJson<T>(url: string, body: unknown): Promise<T> {
   return data as T;
 }
 
-/** Play controls for listening items. The text appears once answered, or right away if the browser has no French voice. */
+/** Play controls for listening items. Plays once on arrival; the text appears after answering, or right away without a French voice. */
 function ListenPanel({ text, reveal }: { text: string; reveal: boolean }) {
   const voice = useFrenchVoice();
+  const played = useRef(false);
+  useEffect(() => {
+    if (voice && !played.current && !reveal) {
+      played.current = true;
+      const t = setTimeout(() => speakFrench(text, 0.9), 250);
+      return () => clearTimeout(t);
+    }
+  }, [voice, reveal, text]);
+
   if (voice === false) {
     return (
-      <div className="space-y-1 rounded-lg bg-warn-soft p-3 text-sm text-warn" data-testid="no-voice">
+      <div className="space-y-1 rounded-xl bg-warn-soft p-3 text-sm text-warn" data-testid="no-voice">
         <p>Your browser has no French voice, so this listening item is shown as text:</p>
-        <p lang="fr" className="text-base font-medium text-text">
+        <p lang="fr" className="text-lg font-semibold text-text">
           {text}
         </p>
       </div>
     );
   }
   return (
-    <div className="flex flex-wrap items-center gap-2" data-testid="listen-panel">
-      <button type="button" className="btn-primary" onClick={() => speakFrench(text, 0.9)} data-testid="play">
-        ▶ Play
+    <div className="flex flex-wrap items-center gap-3" data-testid="listen-panel">
+      <button
+        type="button"
+        className="flex h-16 w-16 items-center justify-center rounded-full bg-accent text-on-accent shadow-sm transition-transform hover:scale-105"
+        onClick={() => speakFrench(text, 0.9)}
+        aria-label="Play"
+        data-testid="play"
+      >
+        <SpeakerIcon className="h-7 w-7" />
       </button>
       <button type="button" className="btn-ghost" onClick={() => speakFrench(text, 0.65)}>
         Slower
       </button>
       {reveal && (
-        <p lang="fr" className="font-medium" data-testid="heard-text">
+        <p lang="fr" className="text-lg font-semibold" data-testid="heard-text">
           {text}
         </p>
       )}
@@ -57,7 +73,21 @@ function ListenPanel({ text, reveal }: { text: string; reveal: boolean }) {
   );
 }
 
-export function ExerciseCard({ item, index, onChanged }: { item: SessionExerciseView; index: number; onChanged: () => void }) {
+/**
+ * One exercise. In a session (onContinue set) it fills the focus view: big prompt, answer tiles with number keys,
+ * Enter to check, then a coloured feedback area with a Continue button that takes the focus.
+ */
+export function ExerciseCard({
+  item,
+  index,
+  onChanged,
+  onContinue,
+}: {
+  item: SessionExerciseView;
+  index: number;
+  onChanged: () => void;
+  onContinue?: () => void;
+}) {
   const c = item.content;
   const initial = item.lastAttempt?.canRevise ? item.lastAttempt.response : c.type === "sentence_correction" ? c.prompt : "";
   const [response, setResponse] = useState(initial);
@@ -66,14 +96,38 @@ export function ExerciseCard({ item, index, onChanged }: { item: SessionExercise
   const [error, setError] = useState<string | null>(null);
   const [showHint, setShowHint] = useState(false);
   const startedAt = useRef<number>(0);
+  const continueRef = useRef<HTMLButtonElement | null>(null);
+  const inputRef = useRef<HTMLInputElement & HTMLTextAreaElement>(null);
 
   const done = item.status === "completed" || feedback?.status === "applied" || feedback?.status === "recorded";
   const awaitingRevision = Boolean(feedback?.canRevise);
   const locked = done && !awaitingRevision;
+  const isChoice = c.type === "reading_mcq" || c.type === "multiple_choice" || c.type === "listen_choice";
+  const options: string[] = "options" in c && c.options ? c.options : [];
 
   function touch() {
     if (!startedAt.current) startedAt.current = Date.now();
   }
+
+  useEffect(() => {
+    if (locked) continueRef.current?.focus();
+    else if (!isChoice) inputRef.current?.focus({ preventScroll: true });
+  }, [locked, isChoice]);
+
+  // Number keys pick an option.
+  useEffect(() => {
+    if (!isChoice || locked || !onContinue) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
+      const n = Number(e.key);
+      if (Number.isInteger(n) && n >= 1 && n <= options.length) {
+        touch();
+        setResponse(String(n - 1));
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [isChoice, locked, onContinue, options.length]);
 
   async function submit(opts: { parentAttemptId?: string } = {}) {
     setBusy(true);
@@ -107,27 +161,28 @@ export function ExerciseCard({ item, index, onChanged }: { item: SessionExercise
   }
 
   const words = countWords(response);
+  const graded = feedback && (feedback.status === "applied" || feedback.status === "recorded");
+  const tone = !graded ? "" : feedback.status === "recorded" || c.type === "short_writing" ? "border-accent/30 bg-accent-soft/50" : feedback.isCorrect ? "border-good/30 bg-good-soft" : "border-bad/30 bg-bad-soft";
 
   return (
-    <article className="card space-y-4" data-testid="exercise" data-id={item.id} data-type={c.type} data-status={locked ? "done" : "open"}>
-      <header className="flex flex-wrap items-center gap-2 text-xs text-muted">
-        <span className="font-medium text-text">
-          {index + 1}. {TYPE_LABEL[c.type] ?? c.type}
-        </span>
-        {item.conceptTitle && <span className="chip">{item.conceptTitle}</span>}
-        {item.sourceType === "generated" && (
-          <span className="chip" title="Generated by the AI for this session">
-            AI-generated
+    <article className="space-y-6" data-testid="exercise" data-id={item.id} data-type={c.type} data-status={locked ? "done" : "open"}>
+      <div className="space-y-3">
+        <div className="flex flex-wrap items-center gap-2 text-sm">
+          <span className="font-semibold text-accent">
+            {onContinue ? "" : `${index + 1}. `}
+            {TYPE_LABEL[c.type] ?? c.type}
           </span>
-        )}
-        {locked && <span className="ml-auto text-good">✓ Done</span>}
-      </header>
-
-      <div className="space-y-2">
-        <p className="text-sm text-muted">{c.instructions}</p>
-        {c.type === "reading_mcq" && <p className="whitespace-pre-wrap rounded-lg bg-surface-2 p-3 leading-relaxed">{c.passage}</p>}
+          {item.conceptTitle && <span className="chip">{item.conceptTitle}</span>}
+          {item.sourceType === "generated" && (
+            <span className="chip" title="Generated by the AI for this session">
+              AI-generated
+            </span>
+          )}
+        </div>
+        <p className="text-muted">{c.instructions}</p>
+        {c.type === "reading_mcq" && <p className="whitespace-pre-wrap rounded-xl bg-surface-2 p-4 leading-relaxed">{c.passage}</p>}
         {(c.type === "listen_choice" || c.type === "dictation") && <ListenPanel text={c.audioText} reveal={locked} />}
-        <p className="text-lg leading-relaxed" data-testid="prompt">
+        <p className="text-2xl font-semibold leading-snug" data-testid="prompt">
           {c.prompt}
         </p>
         {c.type === "short_writing" && (
@@ -146,18 +201,20 @@ export function ExerciseCard({ item, index, onChanged }: { item: SessionExercise
 
       {!locked && (
         <form
-          className="space-y-3"
+          className="space-y-4"
           onSubmit={(e) => {
             e.preventDefault();
-            void submit(awaitingRevision && feedback ? { parentAttemptId: feedback.attemptId } : {});
+            if (!busy && response.trim()) void submit(awaitingRevision && feedback ? { parentAttemptId: feedback.attemptId } : {});
           }}
         >
-          {c.type === "reading_mcq" || c.type === "multiple_choice" || c.type === "listen_choice" ? (
-            <fieldset className="space-y-2">
-              {c.options.map((o, i) => (
-                <label key={i} className="flex cursor-pointer items-center gap-3 rounded-lg border border-line px-3 py-2 hover:bg-surface-2">
+          {isChoice ? (
+            <fieldset className="space-y-2.5">
+              <legend className="sr-only">Options</legend>
+              {options.map((o, i) => (
+                <label key={i} className={`tile ${response === String(i) ? "border-accent bg-accent-soft ring-2 ring-accent/40" : ""}`}>
                   <input
                     type="radio"
+                    className="sr-only"
                     name={`mcq-${item.id}`}
                     value={i}
                     checked={response === String(i)}
@@ -166,13 +223,15 @@ export function ExerciseCard({ item, index, onChanged }: { item: SessionExercise
                       setResponse(String(i));
                     }}
                   />
-                  <span>{o}</span>
+                  {onContinue && <span className={`kbd ${response === String(i) ? "border-accent bg-accent text-on-accent" : ""}`}>{i + 1}</span>}
+                  <span className="text-[1.05rem]">{o}</span>
                 </label>
               ))}
             </fieldset>
           ) : c.type === "fill_blank" || c.type === "dictation" ? (
             <input
-              className="input"
+              ref={inputRef}
+              className="input min-h-13 text-lg"
               aria-label="Your answer"
               value={response}
               onChange={(e) => {
@@ -181,26 +240,37 @@ export function ExerciseCard({ item, index, onChanged }: { item: SessionExercise
               }}
               placeholder={c.type === "dictation" ? "Ce que vous entendez" : "Missing word(s)"}
               autoComplete="off"
+              autoCapitalize="off"
               spellCheck={false}
+              lang="fr"
             />
           ) : (
             <textarea
-              className="input min-h-24"
+              ref={inputRef}
+              className="input text-lg"
               aria-label="Your answer"
-              rows={c.type === "short_writing" ? 7 : c.type === "reflection" ? 3 : 2}
+              rows={c.type === "short_writing" ? 8 : c.type === "reflection" ? 3 : 2}
               value={response}
               onChange={(e) => {
                 touch();
                 setResponse(e.target.value);
               }}
+              onKeyDown={(e) => {
+                // Enter checks one-line answers; Shift+Enter (and long texts) keep newlines.
+                if (e.key === "Enter" && !e.shiftKey && c.type !== "short_writing" && c.type !== "reflection") {
+                  e.preventDefault();
+                  e.currentTarget.form?.requestSubmit();
+                }
+              }}
               spellCheck={false}
+              lang="fr"
               placeholder={c.type === "translation" ? "Votre traduction" : awaitingRevision ? "Revise your text" : "Votre réponse"}
             />
           )}
 
           <div className="flex flex-wrap items-center gap-2">
-            <button className="btn-primary" disabled={busy || response.trim() === ""} type="submit">
-              {busy ? "Checking…" : awaitingRevision ? "Submit revision" : "Submit"}
+            <button className="btn-primary btn-lg w-full sm:w-auto" disabled={busy || response.trim() === ""} type="submit">
+              {busy ? "Checking…" : awaitingRevision ? "Submit revision" : "Check"}
             </button>
             {awaitingRevision && (
               <button type="button" className="btn-ghost" onClick={() => void reveal()} disabled={busy}>
@@ -213,21 +283,30 @@ export function ExerciseCard({ item, index, onChanged }: { item: SessionExercise
               </button>
             )}
             {(c.type === "short_writing" || c.type === "reflection") && (
-              <span className="ml-auto text-xs tabular-nums text-muted" data-testid="word-count">
+              <span className="ml-auto text-sm tabular-nums text-muted" data-testid="word-count">
                 {words} word{words === 1 ? "" : "s"}
               </span>
             )}
           </div>
-          {showHint && c.hint && <p className="text-sm text-muted">Hint: {c.hint}</p>}
+          {showHint && c.hint && <p className="text-muted">Hint: {c.hint}</p>}
         </form>
       )}
 
       {error && (
-        <p className="text-sm text-bad" role="alert">
+        <p className="text-bad" role="alert">
           {error}
         </p>
       )}
-      {feedback && <FeedbackPanel fb={feedback} exerciseType={c.type} />}
+      {feedback && (
+        <div className={`space-y-4 rounded-2xl border p-4 sm:p-5 ${tone || "border-line"} animate-rise`}>
+          <FeedbackPanel fb={feedback} exerciseType={c.type} />
+          {locked && onContinue && (
+            <button ref={continueRef} className="btn-primary btn-lg w-full sm:w-auto" onClick={onContinue} data-testid="continue">
+              Continue <ArrowRightIcon className="h-5 w-5" />
+            </button>
+          )}
+        </div>
+      )}
     </article>
   );
 }

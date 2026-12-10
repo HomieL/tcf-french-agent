@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Lexend, Source_Sans_3 } from "next/font/google";
 import { connection } from "next/server";
 
 import { Nav } from "@/components/nav";
-import { ReportProblem } from "@/components/report-problem";
+import { Footer, Main } from "@/components/shell";
 import { getProvider } from "@/lib/llm";
 import { currentUser } from "@/lib/session";
 import "./globals.css";
 
-const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
-const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
+// Self-hosted at build time by next/font: no request to Google from the learner's browser.
+// Lexend (headings) was designed for reading ease; Source Sans 3 (body) covers every French accent.
+const heading = Lexend({ variable: "--font-heading", subsets: ["latin", "latin-ext"], weight: ["500", "600", "700"] });
+const body = Source_Sans_3({ variable: "--font-body", subsets: ["latin", "latin-ext"] });
 
 export const metadata: Metadata = {
   title: "TCF Coach",
@@ -23,25 +24,15 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   const provider = getProvider();
   const user = await currentUser();
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
+    <html lang="en" className={`${heading.variable} ${body.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col font-sans">
         <Nav
           mode={provider.name === "mock" ? "mock" : "live"}
           model={provider.model}
           account={user ? { name: user.name, isGuest: user.isGuest } : null}
         />
-        <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-8">{children}</main>
-        <footer className="mx-auto w-full max-w-3xl space-y-2 px-4 pb-6 text-xs text-muted">
-          <div className="flex gap-4">
-            <Link href="/privacy" className="hover:text-text">
-              Privacy
-            </Link>
-            <Link href="/credits" className="hover:text-text">
-              Credits
-            </Link>
-          </div>
-          {user && <ReportProblem />}
-        </footer>
+        <Main signedIn={Boolean(user)}>{children}</Main>
+        <Footer signedIn={Boolean(user)} />
       </body>
     </html>
   );
