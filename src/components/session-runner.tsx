@@ -21,6 +21,18 @@ const BLOCK_LABEL: Record<string, string> = {
   reflection: "Reflection",
 };
 
+const OUTLINE_LABEL: Record<string, string> = {
+  fill_blank: "Fill in the blank",
+  translation: "Translate",
+  sentence_correction: "Correct the sentence",
+  reading_mcq: "Reading",
+  multiple_choice: "Choose the answer",
+  listen_choice: "Listening",
+  dictation: "Dictation",
+  short_writing: "Writing",
+  reflection: "Reflection",
+};
+
 type LearnPart = { part: "intro" } | { part: "explain"; index: number } | { part: "table" } | { part: "examples" } | { part: "vocab" } | { part: "tips" };
 type Step =
   | ({ kind: "learn"; blockIndex: number; lesson: PublicLesson } & LearnPart)
@@ -136,6 +148,7 @@ export function SessionRunner({ initial }: { initial: SessionView }) {
   }, [initial, steps]);
   const [index, setIndex] = useState(initial.status === "abandoned" ? steps.length - 1 : firstOpen);
   const [notesOpen, setNotesOpen] = useState(false);
+  const [sideTab, setSideTab] = useState<"outline" | "notes">("outline");
   const [ending, setEnding] = useState(false);
   const [reviewed, setReviewed] = useState<Set<string>>(new Set());
 
@@ -165,8 +178,8 @@ export function SessionRunner({ initial }: { initial: SessionView }) {
 
   return (
     <div className="min-h-dvh">
-      <div className="sticky top-0 z-20 border-b border-line bg-bg/95 backdrop-blur">
-        <div className="mx-auto flex h-14 max-w-2xl items-center gap-3 px-4">
+      <div className="sticky top-0 z-20 border-b border-line bg-surface/95 backdrop-blur">
+        <div className="mx-auto flex h-16 max-w-7xl items-center gap-4 px-4 lg:px-8">
           <Link href="/" className="-ml-2 flex h-10 w-10 items-center justify-center rounded-lg text-muted hover:bg-surface-2 hover:text-text" aria-label="Save and exit">
             <CloseIcon className="h-6 w-6" />
           </Link>
@@ -177,14 +190,15 @@ export function SessionRunner({ initial }: { initial: SessionView }) {
             {view.progress.done}/{view.progress.total} done
           </span>
           {lesson && step.kind !== "learn" && (
-            <button className="btn-ghost min-h-9 px-2.5 text-sm" onClick={() => setNotesOpen(true)} data-testid="open-notes">
+            <button className="btn-ghost min-h-9 px-2.5 text-sm lg:hidden" onClick={() => setNotesOpen(true)} data-testid="open-notes">
               <BookIcon className="h-4 w-4" /> <span className="hidden sm:inline">Lesson</span>
             </button>
           )}
         </div>
       </div>
 
-      <div className="mx-auto max-w-2xl px-4 py-8 sm:py-12">
+      <div className="mx-auto max-w-7xl px-4 lg:grid lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-10 lg:px-8">
+      <div className="mx-auto w-full max-w-2xl py-8 sm:py-12">
         <h1 className="sr-only">{view.plannedMinutes}-minute session</h1>
         {block && step.kind !== "summary" && (
           <p className="mb-4 text-xs font-semibold uppercase tracking-wide text-muted" data-testid="block" data-block={block.type}>
@@ -250,6 +264,78 @@ export function SessionRunner({ initial }: { initial: SessionView }) {
             <ReportProblem />
           </div>
         </div>
+      </div>
+
+      {/* Desktop side panel: where you are in the session, and the lesson one click away. */}
+      <aside className="hidden py-8 lg:block" aria-label="Session panel">
+        <div className="card sticky top-24 max-h-[calc(100dvh-8rem)] space-y-4 overflow-y-auto p-5">
+          <div className="flex rounded-xl bg-surface-2 p-1 text-sm font-semibold" role="tablist">
+            {(["outline", ...(lesson ? (["notes"] as const) : [])] as const).map((t) => (
+              <button
+                key={t}
+                role="tab"
+                aria-selected={sideTab === t}
+                onClick={() => setSideTab(t)}
+                className={`flex-1 rounded-lg px-3 py-1.5 ${sideTab === t ? "bg-surface text-accent shadow-sm" : "text-muted hover:text-text"}`}
+                data-testid={t === "notes" ? "side-notes-tab" : "side-outline-tab"}
+              >
+                {t === "outline" ? "Outline" : "Lesson notes"}
+              </button>
+            ))}
+          </div>
+          {sideTab === "notes" && lesson ? (
+            <div data-testid="lesson-notes" className="text-[0.95rem]">
+              <LessonContent lesson={lesson} />
+            </div>
+          ) : (
+            <ol className="space-y-4" data-testid="session-outline">
+              {view.blocks.map((b) => {
+                const firstLearn = steps.findIndex((s) => s.kind === "learn" && s.blockIndex === b.index);
+                return (
+                  <li key={b.index} className="space-y-1.5">
+                    <p className="text-xs font-semibold uppercase tracking-wide text-muted">{BLOCK_LABEL[b.type] ?? b.type}</p>
+                    <ul className="space-y-1">
+                      {firstLearn >= 0 && (
+                        <li>
+                          <button
+                            onClick={() => setIndex(firstLearn)}
+                            className={`flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left text-sm ${step.kind === "learn" && step.blockIndex === b.index ? "bg-accent-soft font-semibold text-accent" : "hover:bg-surface-2"}`}
+                          >
+                            <BookIcon className="h-4 w-4 shrink-0" /> Read: {b.lesson?.title}
+                          </button>
+                        </li>
+                      )}
+                      {b.items.map((it, n) => {
+                        const at = steps.findIndex((s) => s.kind === "item" && s.id === it.id);
+                        const current = step.kind === "item" && step.id === it.id;
+                        const ok = itemDone(it);
+                        const correct = it.kind === "exercise" ? it.lastAttempt?.isCorrect : null;
+                        return (
+                          <li key={it.id}>
+                            <button
+                              onClick={() => setIndex(at)}
+                              className={`flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left text-sm ${current ? "bg-accent-soft font-semibold text-accent" : "hover:bg-surface-2"}`}
+                            >
+                              <span
+                                className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[0.65rem] font-bold ${
+                                  ok ? (correct === false ? "bg-bad-soft text-bad" : "bg-good-soft text-good") : current ? "bg-accent text-on-accent" : "bg-surface-2 text-muted"
+                                }`}
+                              >
+                                {ok ? (correct === false ? <CloseIcon className="h-3 w-3" /> : <CheckIcon className="h-3 w-3" />) : n + 1}
+                              </span>
+                              <span className="truncate">{it.kind === "review" ? "Past mistake" : (OUTLINE_LABEL[it.type] ?? it.type)}</span>
+                            </button>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </li>
+                );
+              })}
+            </ol>
+          )}
+        </div>
+      </aside>
       </div>
 
       {notesOpen && lesson && (

@@ -103,7 +103,9 @@ test.describe.serial("learning loop in the browser", () => {
     await expect(page).toHaveURL(/\/session\//);
     await expect(page.getByRole("heading", { name: "45-minute session" })).toBeAttached();
     // Focus mode: no app navigation, the lesson comes first as short cards.
-    await expect(page.getByTestId("top-nav")).toHaveCount(0);
+    await expect(page.getByTestId("side-nav")).toHaveCount(0);
+    // Desktop: a side panel shows the session outline next to the exercise.
+    await expect(page.getByTestId("session-outline")).toBeVisible();
     await expect(page.getByTestId("lesson-step")).toBeVisible();
 
     let wrongDone = false;
@@ -165,8 +167,8 @@ test.describe.serial("learning loop in the browser", () => {
 
   test("due corrections can be reviewed from Practice", async ({ page }) => {
     await page.goto("/");
-    await expect(page.getByTestId("today")).toContainText("Review 2 past mistakes");
-    await page.getByRole("link", { name: "Practice", exact: true }).click();
+    await expect(page.getByText("Review 2 past mistakes")).toBeVisible();
+    await page.getByRole("link", { name: /^Practice/ }).click();
     await expect(page.getByTestId("due-count")).toHaveText("2");
     await page.getByRole("link", { name: "Review now" }).click();
     await expect(page).toHaveURL(/\/reviews$/);
@@ -233,7 +235,7 @@ test.describe.serial("learning loop in the browser", () => {
     }
     // Phones get the bottom tab bar instead of the top links.
     await expect(page.getByTestId("bottom-nav")).toBeVisible();
-    await expect(page.getByTestId("top-nav")).toBeHidden();
+    await expect(page.getByTestId("side-nav")).toBeHidden();
   });
 
   test("a guest can save progress by creating an account", async ({ page }) => {
@@ -281,7 +283,7 @@ test.describe("TCF writing practice", () => {
     await page.getByTestId("guest-start").click();
     await onboard(page, { name: "Léa", languages: "Mandarin" });
 
-    await page.getByRole("link", { name: "Practice", exact: true }).click();
+    await page.getByRole("link", { name: /^Practice/ }).click();
     await page.getByTestId("writing-card").click();
     await expect(page.getByRole("heading", { name: "TCF writing practice" })).toBeVisible();
     await expect(page.getByText("60–120 words")).toBeVisible();
@@ -381,7 +383,7 @@ test.describe("learning path for a complete beginner", () => {
     await onboard(page, { name: "Sami", languages: "Arabic" });
     await expect(page.getByTestId("path-card")).toContainText("Next lesson: Les sons et l'écriture");
 
-    await page.getByRole("link", { name: "Path", exact: true }).click();
+    await page.getByRole("link", { name: /^Path/ }).click();
     await expect(page.getByRole("heading", { name: "Your path" })).toBeVisible();
     await expect(page.getByTestId("path-level")).toHaveCount(4);
     await expect(page.getByTestId("path-lesson").filter({ hasText: "Les sons et l'écriture" })).toHaveAttribute("data-status", "next");
@@ -400,11 +402,11 @@ test.describe("learning path for a complete beginner", () => {
       await answerCard(card, await rightAnswer(page, card));
       await expect(card.getByTestId("verdict")).toHaveText("Correct");
       await expect(card.getByTestId("explanation")).toBeVisible();
-      // The lesson stays one tap away while practising.
+      // The lesson stays one click away while practising (side panel tab on desktop).
       if (!(await page.getByTestId("lesson-notes").isVisible())) {
-        await page.getByTestId("open-notes").click();
+        await page.getByTestId("side-notes-tab").click();
         await expect(page.getByTestId("lesson-notes")).toContainText("Common letter groups");
-        await page.getByRole("button", { name: "Close" }).click();
+        await page.getByTestId("side-outline-tab").click();
       }
     });
     expect(answered).toBeGreaterThanOrEqual(5);
@@ -429,7 +431,7 @@ test.describe("words", () => {
     await onboard(page, { name: "Ana", languages: "Spanish" });
     await expect(page.getByTestId("words-card")).toContainText("No words due");
 
-    await page.getByRole("link", { name: "Words", exact: true }).click();
+    await page.getByRole("link", { name: /^Words/ }).click();
     await expect(page.getByRole("heading", { name: "Words" })).toBeVisible();
     await expect(page.getByTestId("words-level")).toHaveCount(4);
     await page.getByTestId("learn-words").click();

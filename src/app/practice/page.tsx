@@ -26,6 +26,7 @@ export default async function PracticePage() {
         <p className="text-muted">Extra practice beyond today&apos;s session.</p>
       </div>
 
+      <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-2">
       <section className="card space-y-3">
         <div className="flex items-start gap-4">
           <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent">
@@ -58,6 +59,7 @@ export default async function PracticePage() {
         </span>
         <ArrowRightIcon className="h-5 w-5 shrink-0 text-muted transition-transform group-hover:translate-x-0.5" />
       </Link>
+      </div>
 
       <section className="card space-y-3">
         <div className="flex items-baseline justify-between gap-3">

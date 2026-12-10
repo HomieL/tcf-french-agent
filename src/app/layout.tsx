@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import { Lexend, Source_Sans_3 } from "next/font/google";
 import { connection } from "next/server";
 
-import { Nav } from "@/components/nav";
-import { Footer, Main } from "@/components/shell";
+import { AppShell } from "@/components/app-shell";
+import { getDb } from "@/lib/db/client";
 import { getProvider } from "@/lib/llm";
+import { getShellStats } from "@/lib/services/activity";
+import { getProfile } from "@/lib/services/profile";
 import { currentUser } from "@/lib/session";
 import "./globals.css";
 
@@ -23,16 +25,23 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   await connection();
   const provider = getProvider();
   const user = await currentUser();
+  let stats = null;
+  if (user) {
+    const db = await getDb();
+    const profile = await getProfile(db, user.id);
+    if (profile) stats = await getShellStats(db, user.id, profile.preferredSessionMinutes, new Date());
+  }
   return (
     <html lang="en" className={`${heading.variable} ${body.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col font-sans">
-        <Nav
+        <AppShell
           mode={provider.name === "mock" ? "mock" : "live"}
           model={provider.model}
           account={user ? { name: user.name, isGuest: user.isGuest } : null}
-        />
-        <Main signedIn={Boolean(user)}>{children}</Main>
-        <Footer signedIn={Boolean(user)} />
+          stats={stats}
+        >
+          {children}
+        </AppShell>
       </body>
     </html>
   );

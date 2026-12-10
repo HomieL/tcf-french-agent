@@ -54,7 +54,27 @@ export default async function LearnPage() {
   const overview = pathOverview(await loadPathState(db, user.id, profile.startingLevel as StartingLevel));
 
   return (
-    <div className="space-y-8">
+    <div className="grid grid-cols-1 gap-8 lg:grid-cols-[220px_minmax(0,1fr)]">
+      <nav aria-label="Levels" className="hidden lg:block">
+        <div className="sticky top-8 space-y-1">
+          <p className="mb-2 px-3 text-xs font-semibold uppercase tracking-wide text-muted">Levels</p>
+          {overview.levels.map((lv) => (
+            <a key={lv.level} href={`#level-${lv.level}`} className="block rounded-xl px-3 py-2 hover:bg-surface">
+              <span className="flex items-baseline justify-between">
+                <span className="font-semibold">{lv.level}</span>
+                <span className="text-xs tabular-nums text-muted">
+                  {lv.done}/{lv.lessons}
+                </span>
+              </span>
+              <span className="block text-xs text-muted">{LEVEL_NAME[lv.level]?.split(" · ")[1]}</span>
+              <span className="mt-1.5 block h-1.5 rounded-full bg-surface-2">
+                <span className="block h-full rounded-full bg-good" style={{ width: `${lv.lessons ? Math.round((lv.done / lv.lessons) * 100) : 0}%` }} />
+              </span>
+            </a>
+          ))}
+        </div>
+      </nav>
+    <div className="min-w-0 space-y-8">
       <div className="space-y-1">
         <h1 className="text-3xl font-semibold tracking-tight">Your path</h1>
         <p className="text-muted">
@@ -87,7 +107,7 @@ export default async function LearnPage() {
       )}
 
       {overview.levels.map((lv) => (
-        <section key={lv.level} className="space-y-4" data-testid="path-level" data-level={lv.level}>
+        <section key={lv.level} id={`level-${lv.level}`} className="scroll-mt-8 space-y-4" data-testid="path-level" data-level={lv.level}>
           <div className="space-y-2">
             <div className="flex items-baseline justify-between gap-3">
               <h2 className="text-xl font-semibold">
@@ -102,6 +122,7 @@ export default async function LearnPage() {
             </div>
           </div>
 
+          <div className="grid grid-cols-1 items-start gap-4 xl:grid-cols-2">
           {lv.units.map((u) => {
             const current = u.lessons.some((l) => l.status === "next" || l.status === "in_progress");
             const doneCount = u.lessons.filter((l) => l.status === "completed" || l.status === "placed").length;
@@ -155,6 +176,7 @@ export default async function LearnPage() {
               </details>
             );
           })}
+          </div>
         </section>
       ))}
 
@@ -167,6 +189,7 @@ export default async function LearnPage() {
         </Link>
         ).
       </p>
+    </div>
     </div>
   );
 }

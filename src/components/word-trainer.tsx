@@ -234,7 +234,8 @@ export function WordTrainer({ initialOverview, initialDue }: { initialOverview: 
   const canLearn = room > 0 && overview.available > 0;
 
   return (
-    <div className="space-y-6">
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+      <div className="space-y-6 lg:col-span-7">
       <section className="card space-y-5 p-6 sm:p-8">
         <div className="grid grid-cols-3 gap-3 text-center">
           <div>
@@ -289,6 +290,25 @@ export function WordTrainer({ initialOverview, initialDue }: { initialOverview: 
         )}
       </section>
 
+      {due.length > 0 && (
+        <section className="card space-y-3">
+          <div className="flex items-baseline justify-between">
+            <h2 className="text-lg font-semibold">Due now</h2>
+            <span className="text-sm text-muted">meanings stay hidden until you review</span>
+          </div>
+          <ul className="flex flex-wrap gap-2">
+            {due.slice(0, 24).map((w) => (
+              <li key={w.key} lang="fr" className="rounded-full border border-line bg-surface-2 px-3 py-1 text-sm font-semibold">
+                {w.display}
+              </li>
+            ))}
+            {due.length > 24 && <li className="px-2 py-1 text-sm text-muted">+{due.length - 24} more</li>}
+          </ul>
+        </section>
+      )}
+      </div>
+
+      <div className="space-y-6 lg:col-span-5">
       <section className="card space-y-3">
         <h2 className="text-lg font-semibold">Core vocabulary</h2>
         {overview.levels.map((l) => (
@@ -312,6 +332,21 @@ export function WordTrainer({ initialOverview, initialDue }: { initialOverview: 
           .
         </p>
       </section>
+
+      <section className="card space-y-2 text-sm">
+        <h2 className="text-lg font-semibold">How it works</h2>
+        <ul className="space-y-1.5 text-muted">
+          <li>Listen first, say the word, then recall its meaning before you reveal it.</li>
+          <li>
+            Rate honestly: <span className="font-semibold text-text">Again</span> brings it back in a minute,{" "}
+            <span className="font-semibold text-text">Easy</span> in days.
+          </li>
+          <li>
+            Keyboard: <span className="kbd">Space</span> reveals, <span className="kbd">1</span>–<span className="kbd">4</span> rate.
+          </li>
+        </ul>
+      </section>
+      </div>
 
       {inRound && (
         <div className="fixed inset-0 z-40 overflow-y-auto bg-bg" role="dialog" aria-modal="true" aria-label="Word review">

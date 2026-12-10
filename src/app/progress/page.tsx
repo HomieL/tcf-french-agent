@@ -37,9 +37,12 @@ export default async function ProgressPage() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-semibold tracking-tight">Progress</h1>
+      <div>
+        <h1 className="text-3xl font-semibold tracking-tight">Progress</h1>
+        <p className="text-muted">Estimates from your practice. Ranges narrow as you answer more.</p>
+      </div>
 
-      <section className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+      <section className="grid grid-cols-2 gap-3 sm:grid-cols-4 xl:grid-cols-8">
         <Stat label="Study days" value={p.activity.studyDays} />
         <Stat label="Sessions completed" value={p.activity.sessionsCompleted} />
         <Stat label="Graded attempts" value={p.activity.attempts} />
@@ -56,8 +59,9 @@ export default async function ProgressPage() {
         </p>
       )}
 
-      <section className="card space-y-3">
-        <h2 className="font-semibold">Skills</h2>
+      <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
+      <section className="card space-y-3 lg:col-span-5">
+        <h2 className="text-lg font-semibold">Skills</h2>
         {p.skills.map((s) => (
           <div key={s.skill} className="grid grid-cols-[5.5rem_1fr] items-center gap-3 text-sm">
             <span>{SKILL_LABEL[s.skill]}</span>
@@ -71,8 +75,8 @@ export default async function ProgressPage() {
         <p className="text-xs text-muted">Mean with a 90% interval from a Beta-Bernoulli model per concept. These are practice estimates, not NCLC scores.</p>
       </section>
 
-      <section className="card space-y-3">
-        <h2 className="font-semibold">Concepts</h2>
+      <section className="card space-y-3 lg:col-span-7">
+        <h2 className="text-lg font-semibold">Concepts</h2>
         {p.concepts.length === 0 && <p className="text-sm text-muted">Concepts appear here once you have practised them.</p>}
         <div className="space-y-2">
           {p.concepts.map((c) => (
@@ -86,8 +90,10 @@ export default async function ProgressPage() {
         </div>
       </section>
 
+      </div>
+
       <section className="card space-y-3">
-        <h2 className="font-semibold">AI usage (last 30 days)</h2>
+        <h2 className="text-lg font-semibold">AI usage (last 30 days)</h2>
         {p.telemetry.length === 0 ? (
           <p className="text-sm text-muted">No model calls yet.</p>
         ) : (

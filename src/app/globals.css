@@ -5,12 +5,13 @@
  * answers, red only for mistakes. Text contrast is at least 4.5:1 on its surface in both modes.
  */
 :root {
-  --bg: #f5f6fb;
+  /* Surfaces are clearly separated (page < card < inset) so cards read on any display. */
+  --bg: #eceff6;
   --surface: #ffffff;
-  --surface-2: #eef0f7;
-  --line: #dde1ee;
-  --text: #191c3a;
-  --muted: #565c76;
+  --surface-2: #f1f3f9;
+  --line: #d3d9e6;
+  --text: #161a36;
+  --muted: #4d5470;
   --accent: #4f46e5;
   --accent-strong: #3730a3;
   --accent-soft: #eceeff;
@@ -21,7 +22,7 @@
   --bad-soft: #fdecec;
   --warn: #a14a04;
   --warn-soft: #fdf1e1;
-  --shadow: 0 1px 2px rgb(25 28 58 / 0.06), 0 4px 16px rgb(25 28 58 / 0.05);
+  --shadow: 0 1px 2px rgb(22 26 54 / 0.08), 0 6px 20px rgb(22 26 54 / 0.06);
 }
 
 @media (prefers-color-scheme: dark) {
