@@ -33,7 +33,7 @@ describe("routed exercise generation", () => {
   });
 
   it("labels Gemini items as generated and records the runs under gemini", async () => {
-    await planSession(db, new RoutedProvider(new MockProvider(), fakeGemini()), USER, { minutes: 15 }, T0);
+    await planSession(db, new RoutedProvider(new MockProvider(), fakeGemini()), USER, { minutes: 30 }, T0);
     const runs = await db.select().from(modelRuns).where(eq(modelRuns.purpose, "generate_exercises"));
     expect(runs.length).toBeGreaterThan(0);
     expect(runs.every((r) => r.provider === "gemini" && r.model === "gemini-fake" && r.costUsd === 0)).toBe(true);
@@ -42,7 +42,7 @@ describe("routed exercise generation", () => {
   });
 
   it("still builds the session from the bank when Gemini fails, and records the failure under gemini", async () => {
-    const view = await planSession(db, new RoutedProvider(new MockProvider(), fakeGemini(true)), USER, { minutes: 15 }, T0);
+    const view = await planSession(db, new RoutedProvider(new MockProvider(), fakeGemini(true)), USER, { minutes: 30 }, T0);
     expect(view.progress.total).toBeGreaterThan(0);
     const runs = await db.select().from(modelRuns).where(eq(modelRuns.purpose, "generate_exercises"));
     expect(runs.length).toBeGreaterThan(0);

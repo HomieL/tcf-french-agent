@@ -30,7 +30,13 @@ Product metrics (`npm run metrics`): funnel, activation, D1/W1 retention and act
 tables (`domain/product-metrics.ts` holds the definitions); no event tracking or analytics script.
 Fixed feedback eval set: `evals/feedback/cases.v1.json` (57 synthetic cases: 46 sentences, 3 short writing, 3 TCF tasks, 5 adversarial; all `author_labeled`; format/checks in
 `lib/eval/feedback-set.ts`, metrics in `lib/eval/scoring.ts`). No runner yet (#13); never claim teacher agreement until cases are `teacher_reviewed`.
-Not yet: audio (listening/speaking), full 60-minute section mode, weekly reports, fixed eval set, deployment itself.
+Learning path (zero → B2, `docs/curriculum.md`): 63 lessons in `content/curriculum/` (one knowledge point each; order from the
+Eaquals/CIEP CEFR inventory + MIFI programme-cadre; original text, not teacher-reviewed), learner placement on the profile
+(`starting_level`), `lesson_progress` (learner data), decisions in `domain/curriculum.ts` (resume / new / consolidate, gated on
+mastery), a `lesson` block in sessions with the lesson's curated practice, `/learn` pages, browser speech on lesson text only.
+Drills, reading and writing only use unlocked concepts. Closed items fall back to their answer key (weaker evidence) when the model
+is unavailable. Check content with `npx tsx scripts/check-curriculum.ts [file]`.
+Not yet: audio (listening/speaking), full 60-minute section mode, weekly reports, eval runner, deployment itself.
 
 ## Layout
 

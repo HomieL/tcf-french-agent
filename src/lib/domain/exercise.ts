@@ -5,6 +5,7 @@ export const EXERCISE_TYPES = [
   "translation",
   "sentence_correction",
   "reading_mcq",
+  "multiple_choice",
   "short_writing",
   "reflection",
 ] as const;
@@ -20,6 +21,8 @@ const base = {
   instructions: z.string().min(1),
   prompt: z.string().min(1),
   hint: z.string().nullable().optional(),
+  /** Curated "why" shown after the learner answers (never before: it can give the answer away). */
+  explanation: z.string().nullable().optional(),
 };
 
 export const ExerciseContentSchema = z.discriminatedUnion("type", [
@@ -42,6 +45,12 @@ export const ExerciseContentSchema = z.discriminatedUnion("type", [
     type: z.literal("reading_mcq"),
     ...base,
     passage: z.string().min(1),
+    options: z.array(z.string().min(1)).min(2).max(5),
+    correctOption: z.number().int().min(0),
+  }),
+  z.object({
+    type: z.literal("multiple_choice"),
+    ...base,
     options: z.array(z.string().min(1)).min(2).max(5),
     correctOption: z.number().int().min(0),
   }),
@@ -70,8 +79,11 @@ export function parseExerciseContent(input: unknown): ExerciseContent {
   if (c.type === "fill_blank" && !c.prompt.includes("___")) {
     throw new InvalidExerciseError("fill_blank prompt must contain a ___ blank");
   }
-  if (c.type === "reading_mcq" && c.correctOption >= c.options.length) {
-    throw new InvalidExerciseError("reading_mcq correctOption out of range");
+  if ((c.type === "reading_mcq" || c.type === "multiple_choice") && c.correctOption >= c.options.length) {
+    throw new InvalidExerciseError(`${c.type} correctOption out of range`);
+  }
+  if ((c.type === "reading_mcq" || c.type === "multiple_choice") && new Set(c.options.map((o) => o.trim().toLowerCase())).size !== c.options.length) {
+    throw new InvalidExerciseError(`${c.type} options must be distinct`);
   }
   if (c.type === "short_writing" && c.minWords > c.maxWords) {
     throw new InvalidExerciseError("short_writing minWords > maxWords");
@@ -83,6 +95,11 @@ export function hasAcceptedAnswers(
   c: ExerciseContent,
 ): c is Extract<ExerciseContent, { acceptedAnswers: string[] }> {
   return "acceptedAnswers" in c;
+}
+
+/** Option-based types: graded by index, never by the model. */
+export function isChoice(c: ExerciseContent): c is Extract<ExerciseContent, { options: string[] }> {
+  return c.type === "reading_mcq" || c.type === "multiple_choice";
 }
 
 /** Content sent to the browser: never includes answers. */
@@ -101,6 +118,8 @@ export function toPublicContent(c: ExerciseContent) {
         passage: c.passage,
         options: c.options,
       };
+    case "multiple_choice":
+      return { type: c.type, instructions: c.instructions, prompt: c.prompt, hint: c.hint ?? null, options: c.options };
     case "short_writing":
       return {
         type: c.type,

@@ -32,6 +32,8 @@ export const learnerProfiles = pgTable("learner_profiles", {
   nativeLanguages: jsonb("native_languages").$type<string[]>().notNull(),
   frenchExperience: text("french_experience").notNull(),
   skillConfidence: jsonb("skill_confidence").$type<SkillConfidence>().notNull(),
+  /** Learning-path placement: none | A1 | A2 | B1 (lessons up to this level count as known). */
+  startingLevel: text("starting_level").notNull().default("none"),
   createdAt: ts("created_at").notNull().defaultNow(),
   updatedAt: ts("updated_at").notNull().defaultNow(),
 });
@@ -49,6 +51,22 @@ export const knowledgePoints = pgTable("knowledge_points", {
   provenance: text("provenance").notNull(),
   version: integer("version").notNull().default(1),
 });
+
+/** Learner data: where each learner is on the learning path (content in src/lib/content/curriculum). */
+export const lessonProgress = pgTable(
+  "lesson_progress",
+  {
+    userId: text("user_id").notNull(),
+    lessonKey: text("lesson_key").notNull(),
+    /** introduced: taught in a session, practice unfinished | completed: all lesson practice answered */
+    status: text("status").notNull(),
+    /** Session that first taught the lesson. Not a foreign key: sessions may be deleted, progress stays. */
+    sessionId: text("session_id"),
+    introducedAt: ts("introduced_at").notNull(),
+    completedAt: ts("completed_at"),
+  },
+  (t) => [primaryKey({ columns: [t.userId, t.lessonKey] })],
+);
 
 export const lessonSessions = pgTable(
   "lesson_sessions",

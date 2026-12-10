@@ -2,7 +2,7 @@ import type { AnalyzeRequest, GenerateRequest } from "./provider";
 
 /** Bump a version whenever the prompt text changes; it is recorded on every model run and exercise. */
 export const PROMPT_VERSIONS = {
-  generate: "generate-v1",
+  generate: "generate-v2",
   analyze: "analyze-v1",
 } as const;
 
@@ -16,6 +16,9 @@ Rules:
 - sentence_correction: the prompt contains exactly one error related to the concept; accepted_answers are the corrected full sentences.
 - translation: prompt is an English sentence; accepted_answers are French translations.
 - reading_mcq: passage of 50-110 words on everyday or civic life in Canada, one question, 4 options, exactly one correct.
+- multiple_choice: a short question (English or simple French) with 3-4 options, exactly one correct; no passage.
+- Match the concept's level: at A1, use short sentences and only the most common words; never require grammar the learner has not reached.
+- explanation: one or two sentences in English saying why the expected answer is right (shown after the learner answers).
 - short_writing: a realistic task (email, opinion, narrative) with min_words/max_words and 2-3 required_elements in French.
 - Set fields that do not apply to the item type to null or an empty list.`;
 

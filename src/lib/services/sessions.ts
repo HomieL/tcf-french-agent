@@ -3,14 +3,17 @@ import { z } from "zod";
 
 import type { Db } from "@/lib/db/client";
 import { attempts, exercises, knowledgePoints, lessonSessions, reviewItems } from "@/lib/db/schema";
+import { CURRICULUM_BANK, pathLesson } from "@/lib/content/curriculum";
 import { REFLECTION_CONTENT, WRITING_BANK } from "@/lib/content/exercise-bank";
+import type { StartingLevel } from "@/lib/domain/curriculum";
 import { assertSessionTransition } from "@/lib/domain/attempt-pipeline";
 import { toPublicContent, type ExerciseType, type PublicExerciseContent } from "@/lib/domain/exercise";
-import { PLANNER_VERSION, planLesson } from "@/lib/domain/planner";
+import { PLANNER_VERSION, planLesson, type PlannedLesson } from "@/lib/domain/planner";
 import type { BlockType, PlannedBlock, SessionLength } from "@/lib/domain/types";
 import { BadRequestError, NotFoundError } from "@/lib/errors";
 import type { LlmProvider } from "@/lib/llm/provider";
 import { latestAttemptsByExercise } from "./attempts";
+import { decideForState, introduceLesson, loadPathState, toPublicLesson, type PublicLesson } from "./curriculum";
 import { buildFeedback, type AttemptFeedback } from "./feedback";
 import { prepareExercises, type PreparedExercise } from "./generation";
 import { dueReviewIds, loadConceptStates } from "./learner-state";
@@ -27,7 +30,7 @@ export function localDate(now: Date): string {
   return now.toLocaleDateString("en-CA");
 }
 
-const DRILL_TYPES: ExerciseType[] = ["fill_blank", "translation", "sentence_correction"];
+const DRILL_TYPES: ExerciseType[] = ["fill_blank", "translation", "sentence_correction", "multiple_choice"];
 
 export async function getActiveSession(db: Db, userId: string, now: Date) {
   const [s] = await db
@@ -70,10 +73,22 @@ export async function planSession(db: Db, provider: LlmProvider, userId: string,
     await db.update(lessonSessions).set({ status: "abandoned" }).where(eq(lessonSessions.id, active.id));
   }
 
+  // Learning path: which lesson (if any) this session teaches, and which concepts are unlocked for practice.
+  const path = await loadPathState(db, userId, profile.startingLevel as StartingLevel);
+  const allConcepts = await loadConceptStates(db, userId);
+  const decision = decideForState(path, allConcepts);
+  let lesson: PlannedLesson | null = null;
+  if (decision.kind === "new" || decision.kind === "resume") {
+    const l = pathLesson(decision.key);
+    if (l) lesson = { key: l.key, title: l.title, itemCount: l.practice.length, kind: decision.kind };
+  }
+
   const plan = planLesson({
     minutes: minutes as SessionLength,
     dueReviewIds: await dueReviewIds(db, userId, now),
-    concepts: await loadConceptStates(db, userId),
+    concepts: allConcepts.filter((c) => path.unlocked.has(c.key)),
+    lesson,
+    consolidateKey: decision.kind === "consolidate" ? decision.key : null,
     writingConcepts: [...new Set(WRITING_BANK.map((w) => w.concept))],
     daysToExam: daysUntil(profile.examDate, now),
   });
@@ -137,6 +152,15 @@ export async function planSession(db: Db, provider: LlmProvider, userId: string,
       const skill = plan.blocks[job.blockIndex].type === "reading" ? "reading" : "writing";
       items.forEach((p) => push(job.blockIndex, p, skill));
     }
+    // Lesson blocks: the lesson's own curated practice, in authored order (never generated).
+    for (const [blockIndex, b] of plan.blocks.entries()) {
+      if (b.type !== "lesson" || !b.lessonKey) continue;
+      await introduceLesson(tx, userId, b.lessonKey, sessionId, now);
+      const skill = pathLesson(b.lessonKey)?.category === "comprehension" ? "reading" : "writing";
+      for (const item of CURRICULUM_BANK.filter((x) => x.concept === b.lessonKey)) {
+        push(blockIndex, { conceptKey: item.concept, content: item.content, cefrLevel: item.cefrLevel, difficulty: item.difficulty, sourceType: "bank", bankId: item.id, modelRunId: null, promptVersion: null }, skill);
+      }
+    }
     plan.blocks.forEach((b, blockIndex) => {
       if (b.type !== "reflection") return;
       rows.push({
@@ -195,8 +219,10 @@ export interface SessionReviewView {
   done: boolean;
 }
 
-export interface SessionBlockView extends Omit<PlannedBlock, "reviewItemIds" | "concepts"> {
+export interface SessionBlockView extends Omit<PlannedBlock, "reviewItemIds" | "concepts" | "lessonKey"> {
   index: number;
+  /** Lesson blocks: the lesson to read before its practice. */
+  lesson: PublicLesson | null;
   concepts: { key: string; title: string }[];
   items: (SessionExerciseView | SessionReviewView)[];
   done: boolean;
@@ -281,6 +307,7 @@ export async function getSessionView(db: Db, userId: string, sessionId: string):
       itemCount: b.itemCount,
       rationale: b.rationale,
       index,
+      lesson: b.lessonKey && pathLesson(b.lessonKey) ? toPublicLesson(pathLesson(b.lessonKey)!) : null,
       concepts: b.concepts.map((k) => ({ key: k, title: kps.get(k) ?? k })),
       items,
       done: items.every(itemDone),

@@ -1,6 +1,6 @@
 import type { PlannedBlock, SessionLength, SessionPlan } from "./types";
 
-export const PLANNER_VERSION = "planner-v1";
+export const PLANNER_VERSION = "planner-v2";
 
 export interface ConceptState {
   key: string;
@@ -14,10 +14,24 @@ export interface ConceptState {
   recurringErrors: number;
 }
 
+export interface PlannedLesson {
+  key: string;
+  title: string;
+  /** Curated practice items available for the lesson. */
+  itemCount: number;
+  /** resume: started last time but unfinished; new: introduced today. */
+  kind: "resume" | "new";
+}
+
 export interface PlannerInput {
   minutes: SessionLength;
   dueReviewIds: string[];
+  /** Concepts the learner has unlocked on the learning path (placed, started or completed). */
   concepts: ConceptState[];
+  /** Learning-path lesson to teach in this session, if any. */
+  lesson?: PlannedLesson | null;
+  /** Latest lesson that needs more practice before the next one: drilled first. */
+  consolidateKey?: string | null;
   /** Concepts that have a writing task available. */
   writingConcepts: string[];
   daysToExam: number | null;
@@ -26,6 +40,8 @@ export interface PlannerInput {
 interface LengthConfig {
   reviewCap: number;
   drillItems: number;
+  /** Drill items when the session also teaches a lesson (the lesson has its own practice). */
+  drillItemsWithLesson: number;
   drillConcepts: number;
   readingItems: number;
   writing: { minutes: number } | null;
@@ -33,12 +49,12 @@ interface LengthConfig {
 }
 
 const CONFIG: Record<SessionLength, LengthConfig> = {
-  15: { reviewCap: 3, drillItems: 4, drillConcepts: 1, readingItems: 0, writing: null, reflection: false },
-  30: { reviewCap: 5, drillItems: 5, drillConcepts: 2, readingItems: 1, writing: { minutes: 8 }, reflection: true },
-  45: { reviewCap: 8, drillItems: 6, drillConcepts: 2, readingItems: 2, writing: { minutes: 14 }, reflection: true },
+  15: { reviewCap: 3, drillItems: 4, drillItemsWithLesson: 0, drillConcepts: 1, readingItems: 0, writing: null, reflection: false },
+  30: { reviewCap: 5, drillItems: 5, drillItemsWithLesson: 3, drillConcepts: 2, readingItems: 1, writing: { minutes: 8 }, reflection: true },
+  45: { reviewCap: 8, drillItems: 6, drillItemsWithLesson: 4, drillConcepts: 2, readingItems: 2, writing: { minutes: 14 }, reflection: true },
 };
 
-const MINUTES_PER = { review: 1, drill: 1.5, reading: 3, reflection: 2 };
+const MINUTES_PER = { review: 1, drill: 1.5, reading: 3, reflection: 2, lessonStudy: 5 };
 const CEFR_ORDER: Record<string, number> = { A1: 0, A2: 1, B1: 2, B2: 3, C1: 4 };
 
 /**
@@ -67,7 +83,11 @@ export function planLesson(input: PlannerInput): SessionPlan {
   const cfg = CONFIG[input.minutes];
   const blocks: PlannedBlock[] = [];
 
-  const grammar = rank(input.concepts.filter((c) => c.category !== "comprehension"));
+  const lesson = input.lesson ?? null;
+  const consolidate = input.consolidateKey ?? null;
+  const ranked = rank(input.concepts.filter((c) => c.category !== "comprehension" && c.key !== lesson?.key));
+  // A lesson that needs more practice before the next one is drilled first.
+  const grammar = [...ranked.filter((c) => c.key === consolidate), ...ranked.filter((c) => c.key !== consolidate)];
   const reading = rank(input.concepts.filter((c) => c.category === "comprehension"));
 
   const reviewIds = input.dueReviewIds.slice(0, cfg.reviewCap);
@@ -82,17 +102,35 @@ export function planLesson(input: PlannerInput): SessionPlan {
     });
   }
 
+  if (lesson && lesson.itemCount > 0) {
+    blocks.push({
+      type: "lesson",
+      minutes: MINUTES_PER.lessonStudy + lesson.itemCount * MINUTES_PER.drill,
+      concepts: [lesson.key],
+      itemCount: lesson.itemCount,
+      lessonKey: lesson.key,
+      rationale:
+        lesson.kind === "resume"
+          ? `You started "${lesson.title}" last time: read it again and finish its practice.`
+          : `Next lesson on your learning path: "${lesson.title}". Read it, then practise it.`,
+    });
+  }
+
   // Unused review time goes to extra drill items.
   const spareReviewSlots = cfg.reviewCap - reviewIds.length;
-  const drillItems = cfg.drillItems + Math.floor((spareReviewSlots * MINUTES_PER.review) / MINUTES_PER.drill);
+  const baseDrill = lesson ? cfg.drillItemsWithLesson : cfg.drillItems;
+  const drillItems = baseDrill === 0 ? 0 : baseDrill + Math.floor((spareReviewSlots * MINUTES_PER.review) / MINUTES_PER.drill);
   const drillTargets = grammar.slice(0, cfg.drillConcepts);
-  if (drillTargets.length > 0) {
+  if (drillTargets.length > 0 && drillItems > 0) {
+    const consolidating = consolidate !== null && drillTargets[0].key === consolidate;
     blocks.push({
       type: "targeted_drill",
       minutes: drillItems * MINUTES_PER.drill,
       concepts: drillTargets.map((c) => c.key),
       itemCount: drillItems,
-      rationale: `Targets your highest-priority concepts: ${drillTargets.map(describe).join("; ")}.`,
+      rationale: consolidating
+        ? `Before the next lesson, more practice on ${describe(drillTargets[0])}${drillTargets.length > 1 ? `; also ${drillTargets.slice(1).map(describe).join("; ")}` : ""}.`
+        : `Targets your highest-priority concepts: ${drillTargets.map(describe).join("; ")}.`,
     });
   }
 
@@ -107,7 +145,8 @@ export function planLesson(input: PlannerInput): SessionPlan {
     });
   }
 
-  if (cfg.writing) {
+  // A lesson already fills a 30-minute session; writing is kept for 45 minutes.
+  if (cfg.writing && (!lesson || input.minutes === 45)) {
     const writable = grammar.filter((c) => input.writingConcepts.includes(c.key));
     const target = writable[0];
     if (target) {

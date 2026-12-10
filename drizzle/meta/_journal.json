@@ -43,6 +43,13 @@
       "when": 1796861215227,
       "tag": "0005_feedback_reports",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796877072023,
+      "tag": "0006_learning_path",
+      "breakpoints": true
     }
   ]
 }

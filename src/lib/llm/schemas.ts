@@ -9,7 +9,7 @@ import { containsFragment, normalizeAnswer } from "@/lib/domain/text";
  * the validators below, which run on every model proposal before anything touches the database.
  */
 
-export const GENERATABLE_TYPES = ["fill_blank", "translation", "sentence_correction", "reading_mcq", "short_writing"] as const;
+export const GENERATABLE_TYPES = ["fill_blank", "translation", "sentence_correction", "reading_mcq", "multiple_choice", "short_writing"] as const;
 
 export const GeneratedExerciseSchema = z.object({
   type: z.enum(GENERATABLE_TYPES),
@@ -21,12 +21,13 @@ export const GeneratedExerciseSchema = z.object({
   accepted_answers: z
     .array(z.string())
     .describe("fill_blank/translation/sentence_correction: every acceptable answer. For fill_blank, only the missing words. Empty for other types."),
-  options: z.array(z.string()).describe("reading_mcq only: 3-4 options. Empty otherwise."),
-  correct_option: z.number().int().nullable().describe("reading_mcq only: 0-based index of the correct option."),
+  options: z.array(z.string()).describe("reading_mcq and multiple_choice only: 3-4 options. Empty otherwise."),
+  correct_option: z.number().int().nullable().describe("reading_mcq and multiple_choice only: 0-based index of the correct option."),
   min_words: z.number().int().nullable().describe("short_writing only."),
   max_words: z.number().int().nullable().describe("short_writing only."),
   required_elements: z.array(z.string()).describe("short_writing only: elements the text must contain."),
   hint: z.string().nullable().describe("Optional hint that does not reveal the answer."),
+  explanation: z.string().nullable().describe("Why the expected answer is right, in English (shown after answering)."),
 });
 export type GeneratedExercise = z.infer<typeof GeneratedExerciseSchema>;
 
@@ -34,7 +35,7 @@ export const GenerationOutputSchema = z.object({ exercises: z.array(GeneratedExe
 export type GenerationOutput = z.infer<typeof GenerationOutputSchema>;
 
 export function generatedToContent(g: GeneratedExercise): ExerciseContent {
-  const common = { instructions: g.instructions.trim(), prompt: g.prompt.trim(), hint: g.hint?.trim() || null };
+  const common = { instructions: g.instructions.trim(), prompt: g.prompt.trim(), hint: g.hint?.trim() || null, explanation: g.explanation?.trim() || null };
   switch (g.type) {
     case "fill_blank":
     case "translation":
@@ -48,6 +49,8 @@ export function generatedToContent(g: GeneratedExercise): ExerciseContent {
         options: g.options,
         correctOption: g.correct_option ?? -1,
       });
+    case "multiple_choice":
+      return parseExerciseContent({ type: g.type, ...common, options: g.options, correctOption: g.correct_option ?? -1 });
     case "short_writing":
       return parseExerciseContent({
         type: g.type,

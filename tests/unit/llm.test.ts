@@ -2,6 +2,7 @@ import type Anthropic from "@anthropic-ai/sdk";
 import { describe, expect, it } from "vitest";
 
 import { ALL_BANK, DRILL_BANK, WRITING_BANK } from "@/lib/content/exercise-bank";
+import { ALL_KNOWLEDGE_POINT_KEYS } from "@/lib/content/knowledge";
 import { KNOWLEDGE_POINT_KEYS } from "@/lib/content/knowledge-points";
 import { hasAcceptedAnswers, parseExerciseContent } from "@/lib/domain/exercise";
 import { matchAcceptedAnswer } from "@/lib/domain/validation";
@@ -14,7 +15,7 @@ describe("seed content integrity", () => {
   it("every bank item is valid content for a known concept", () => {
     for (const b of ALL_BANK) {
       expect(() => parseExerciseContent(b.content), b.id).not.toThrow();
-      expect(KNOWLEDGE_POINT_KEYS.has(b.concept), b.id).toBe(true);
+      expect(ALL_KNOWLEDGE_POINT_KEYS.has(b.concept), b.id).toBe(true);
     }
     expect(new Set(ALL_BANK.map((b) => b.id)).size).toBe(ALL_BANK.length);
   });
@@ -27,7 +28,7 @@ describe("seed content integrity", () => {
   it("every grammar concept has at least two drill items; writing concepts exist", () => {
     const grammarConcepts = [...KNOWLEDGE_POINT_KEYS].filter((k) => !k.startsWith("reading_"));
     for (const k of grammarConcepts) expect(DRILL_BANK.filter((b) => b.concept === k).length, k).toBeGreaterThanOrEqual(2);
-    for (const w of WRITING_BANK) expect(KNOWLEDGE_POINT_KEYS.has(w.concept)).toBe(true);
+    for (const w of WRITING_BANK) expect(ALL_KNOWLEDGE_POINT_KEYS.has(w.concept), w.id).toBe(true);
   });
 });
 
@@ -46,6 +47,7 @@ function gen(overrides: Partial<GeneratedExercise>): GeneratedExercise {
     max_words: null,
     required_elements: [],
     hint: null,
+    explanation: null,
     ...overrides,
   };
 }

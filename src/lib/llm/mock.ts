@@ -211,9 +211,11 @@ function toGenerated(c: ExerciseContent, cefr: GeneratedExercise["cefr_level"], 
     max_words: null,
     required_elements: [],
     hint: c.hint ?? null,
+    explanation: c.explanation ?? null,
   };
   if ("acceptedAnswers" in c) base.accepted_answers = c.acceptedAnswers;
   if (c.type === "reading_mcq") Object.assign(base, { passage: c.passage, options: c.options, correct_option: c.correctOption });
+  if (c.type === "multiple_choice") Object.assign(base, { options: c.options, correct_option: c.correctOption });
   if (c.type === "short_writing")
     Object.assign(base, { min_words: c.minWords, max_words: c.maxWords, required_elements: c.requiredElements });
   return base;

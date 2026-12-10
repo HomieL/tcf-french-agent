@@ -6,6 +6,8 @@ import { RangeBar } from "@/components/range-bar";
 import { StartSession } from "@/components/start-session";
 import { Landing } from "@/components/landing";
 import { getDb } from "@/lib/db/client";
+import type { StartingLevel } from "@/lib/domain/curriculum";
+import { loadPathState, pathOverview } from "@/lib/services/curriculum";
 import { listErrors } from "@/lib/services/error-library";
 import { getProfile } from "@/lib/services/profile";
 import { getProgress } from "@/lib/services/progress";
@@ -30,6 +32,7 @@ export default async function Home() {
   const due = await listDueReviews(db, userId, now, 1);
   const progress = await getProgress(db, userId, now);
   const recurring = (await listErrors(db, userId, { status: "active" })).slice(0, 3);
+  const path = pathOverview(await loadPathState(db, userId, profile.startingLevel as StartingLevel));
 
   const daysToExam = profile.examDate
     ? Math.round((new Date(`${profile.examDate}T00:00:00`).getTime() - new Date(`${localDate(now)}T00:00:00`).getTime()) / 86_400_000)
@@ -47,6 +50,29 @@ export default async function Home() {
           </Link>
         </p>
       </div>
+
+      <section className="card flex flex-wrap items-center justify-between gap-3" data-testid="path-card">
+        <div className="min-w-0">
+          <p className="text-xs text-muted">
+            Learning path · {path.totals.done}/{path.totals.lessons} lessons
+          </p>
+          {path.next ? (
+            <>
+              <p className="font-semibold">
+                {path.next.status === "in_progress" ? "Continue" : "Next lesson"}: {path.next.title}
+              </p>
+              <p className="text-sm text-muted">
+                {path.next.level} · {path.next.unitTitle} · {path.next.titleEn}
+              </p>
+            </>
+          ) : (
+            <p className="font-semibold">Path complete</p>
+          )}
+        </div>
+        <Link href="/learn" className="btn-ghost">
+          Open path
+        </Link>
+      </section>
 
       <section className="card space-y-4" data-testid="today">
         <h2 className="font-semibold">Today&apos;s session</h2>
@@ -68,7 +94,7 @@ export default async function Home() {
         ) : (
           <>
             <p className="text-sm text-muted">
-              Built from your due reviews, recurring errors, and weakest concepts.
+              Built from your next lesson, due reviews, recurring errors, and weakest concepts.
               {progress.activity.sessionsCompleted > 0 ? ` ${progress.activity.sessionsCompleted} session(s) completed so far.` : ""}
             </p>
             <StartSession defaultMinutes={profile.preferredSessionMinutes} />
@@ -137,7 +163,7 @@ export default async function Home() {
               <RangeBar {...s.estimate} label={SKILL_LABEL[s.skill]} />
             ) : (
               <span className="text-xs text-muted">
-                Not measured yet (audio practice comes later) · self-rated {Math.round(profile.skillConfidence[s.skill] * 100)}%
+                Not measured yet ({s.skill === "listening" || s.skill === "speaking" ? "audio practice comes later" : "no practice yet"}) · self-rated {Math.round(profile.skillConfidence[s.skill] * 100)}%
               </span>
             )}
           </div>

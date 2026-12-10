@@ -72,7 +72,13 @@ describe("onboarding", () => {
     expect(profile?.nativeLanguages).toEqual(["Mandarin", "English"]);
     const states = await db.select().from(masteryStates).where(eq(masteryStates.userId, USER));
     expect(states.length).toBeGreaterThanOrEqual(18);
-    // Reading concepts start from the reading self-rating, grammar from writing.
+    // Placed levels count as known: further below the starting level (B1) means a higher prior.
+    expect(summarize(await mastery(db, "articles_partitifs")).mean).toBeGreaterThan(summarize(await mastery(db, "pc_auxiliary")).mean);
+    expect(summarize(await mastery(db, "pc_auxiliary")).mean).toBeGreaterThan(summarize(await mastery(db, "subjonctif_present")).mean);
+  });
+
+  it("without placement, priors come from the self-ratings: reading from reading, grammar from writing", async () => {
+    await upsertProfile(db, USER, { ...PROFILE, startingLevel: "none" }, T0);
     const read = await mastery(db, "reading_detail");
     const gram = await mastery(db, "pc_auxiliary");
     expect(summarize(read).mean).toBeGreaterThan(summarize(gram).mean);
@@ -94,16 +100,17 @@ describe("session planning", () => {
     await expect(planSession(db, provider, USER, { minutes: 30 }, T0)).rejects.toBeInstanceOf(BadRequestError);
   });
 
-  it("builds a 30-minute session with drill, reading, writing and reflection", async () => {
+  it("builds a 45-minute session with the next lesson, drill, reading, writing and reflection", async () => {
     await onboard(db);
-    const view = await planSession(db, provider, USER, { minutes: 30 }, T0);
+    const view = await planSession(db, provider, USER, { minutes: 45 }, T0);
     expect(view.status).toBe("ready");
-    expect(view.blocks.map((b) => b.type)).toEqual(["targeted_drill", "reading", "writing", "reflection"]);
-    expect(view.blocks.reduce((a, b) => a + b.minutes, 0)).toBe(30);
-    const drill = view.blocks[0];
+    expect(view.blocks.map((b) => b.type)).toEqual(["lesson", "targeted_drill", "reading", "writing", "reflection"]);
+    expect(view.blocks.reduce((a, b) => a + b.minutes, 0)).toBe(45);
+    expect(view.blocks[0].lesson?.level).toBe("B2");
+    const drill = view.blocks[1];
     expect(drill.items.length).toBe(drill.itemCount);
-    expect(view.blocks[1].items.every((i) => i.kind === "exercise" && i.type === "reading_mcq")).toBe(true);
-    expect(view.blocks[2].items[0]).toMatchObject({ kind: "exercise", type: "short_writing" });
+    expect(view.blocks[2].items.every((i) => i.kind === "exercise" && i.type === "reading_mcq")).toBe(true);
+    expect(view.blocks[3].items[0]).toMatchObject({ kind: "exercise", type: "short_writing" });
     // Answers never leave the server.
     expect(JSON.stringify(view)).not.toMatch(/acceptedAnswers|correctOption/);
     // Mock-served items are labeled as bank content, not as model-generated.
@@ -137,13 +144,14 @@ describe("session planning", () => {
         exercises: [
           {
             type: "fill_blank", cefr_level: "B1", difficulty: 0.5, instructions: "x", prompt: "no blank", passage: null,
-            accepted_answers: ["a"], options: [], correct_option: null, min_words: null, max_words: null, required_elements: [], hint: null,
+            accepted_answers: ["a"], options: [], correct_option: null, min_words: null, max_words: null, required_elements: [], hint: null, explanation: null,
           },
         ],
       },
     });
-    const view = await planSession(db, provider, USER, { minutes: 15 }, T0);
-    expect(view.blocks[0].items.length).toBe(view.blocks[0].itemCount);
+    const view = await planSession(db, provider, USER, { minutes: 30 }, T0);
+    const drill = view.blocks.find((b) => b.type === "targeted_drill")!;
+    expect(drill.items.length).toBe(drill.itemCount);
     const runs = await db.select().from(modelRuns).where(eq(modelRuns.purpose, "generate_exercises"));
     expect(runs[0].errorMessage).toContain("1 generated item(s) failed validation");
   });
@@ -259,12 +267,27 @@ describe("attempt pipeline", () => {
     expect(await db.select().from(learnerErrors)).toHaveLength(1);
   });
 
-  it("keeps the attempt and the exercise open when analysis fails", async () => {
+  it("grades a closed item from its answer key when analysis fails, as weaker evidence", async () => {
     const { ids } = await insertExercises(db, [{ content: CORRECTION }]);
     provider.analyze = async () => {
       throw new Error("timeout");
     };
+    const before = await mastery(db, "pc_auxiliary");
     const fb = await submitExerciseAttempt(db, provider, USER, { exerciseId: ids[0], response: "Je suis travaillé hier" }, T0);
+    expect(fb).toMatchObject({ status: "applied", isCorrect: false, confidence: 0.5, errors: [] });
+    expect(fb.expectedAnswers?.length).toBeGreaterThan(0);
+    const after = await mastery(db, "pc_auxiliary");
+    expect(after.beta - before.beta).toBeCloseTo(0.5 * (1.5 - 0.5));
+    expect(await db.select().from(learnerErrors)).toHaveLength(0);
+  });
+
+  it("keeps an open answer and its exercise open when analysis fails", async () => {
+    const { ids } = await insertExercises(db, [{ content: WRITING }]);
+    provider.analyze = async () => {
+      throw new Error("timeout");
+    };
+    const text = "Samedi, je suis travaillé au bureau. Ensuite, je suis allé au cinéma avec mon frère.";
+    const fb = await submitExerciseAttempt(db, provider, USER, { exerciseId: ids[0], response: text }, T0);
     expect(fb.status).toBe("analysis_failed");
     expect(fb.message).toMatch(/try submitting again/);
     const [ex] = await db.select().from(exercises).where(eq(exercises.id, ids[0]));
@@ -274,7 +297,7 @@ describe("attempt pipeline", () => {
     expect(await db.select().from(learnerErrors)).toHaveLength(0);
     // A retry succeeds.
     provider.analyze = undefined;
-    const retry = await submitExerciseAttempt(db, provider, USER, { exerciseId: ids[0], response: "Je suis travaillé hier" }, T0);
+    const retry = await submitExerciseAttempt(db, provider, USER, { exerciseId: ids[0], response: text }, T0);
     expect(retry.status).toBe("applied");
   });
 
@@ -422,7 +445,7 @@ describe("session lifecycle and progress", () => {
       const [row] = await db.select().from(exercises).where(eq(exercises.id, it.id));
       const c = row.content;
       const response =
-        c.type === "reading_mcq"
+        c.type === "reading_mcq" || c.type === "multiple_choice"
           ? String(c.correctOption)
           : "acceptedAnswers" in c
             ? c.acceptedAnswers[0]

@@ -20,7 +20,8 @@ export type AttemptState = (typeof ATTEMPT_STATES)[number];
 const TRANSITIONS: Record<AttemptState, readonly AttemptState[]> = {
   received: ["validated", "rejected"],
   validated: ["matched", "analyzing", "recorded"],
-  analyzing: ["analyzed", "analysis_failed"],
+  // analyzing → matched: the model was unavailable and a closed item fell back to its answer key.
+  analyzing: ["analyzed", "analysis_failed", "matched"],
   matched: ["applied"],
   analyzed: ["applied"],
   rejected: [],

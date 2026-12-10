@@ -108,6 +108,11 @@ Example lesson plan:
 
 The user can select 15-, 30-, or 45-minute mode without losing continuity.
 
+"Current curriculum position" is the learning path described in [curriculum.md](curriculum.md): 63 lessons from
+zero to B2. A session teaches at most one new lesson in a `lesson` block, followed by that lesson's curated practice.
+The next lesson is introduced only once the previous one is mastered or has had enough practice, and drills only use
+lessons the learner has reached.
+
 ### 3. Speaking Lab
 
 The speaking experience supports:

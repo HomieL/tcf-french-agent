@@ -23,6 +23,8 @@ export const PROFILE = {
   nativeLanguages: ["Mandarin", "English"],
   frenchExperience: "Two years of evening classes",
   skillConfidence: { listening: 0.2, speaking: 0.1, reading: 0.4, writing: 0.3 },
+  /** Two years of classes: placed at B1, so sessions practise A1–B1 and teach B2 lessons. */
+  startingLevel: "B1",
 };
 
 export async function onboard(db: Db, userId = USER) {

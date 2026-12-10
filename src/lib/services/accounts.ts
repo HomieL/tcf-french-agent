@@ -9,6 +9,7 @@ import {
   feedbackReports,
   learnerErrors,
   learnerProfiles,
+  lessonProgress,
   lessonSessions,
   masteryStates,
   modelRuns,
@@ -20,6 +21,7 @@ import {
 /** Every learner table keyed by user id. Child rows (occurrences, review logs) hang off these by id. */
 const LEARNER_TABLES = [
   learnerProfiles,
+  lessonProgress,
   lessonSessions,
   exercises,
   attempts,
@@ -44,6 +46,7 @@ export async function deleteLearnerData(tx: Tx, userId: string, opts: { keepMode
   await tx.delete(reviewItems).where(eq(reviewItems.userId, userId));
   await tx.delete(learnerErrors).where(eq(learnerErrors.userId, userId));
   await tx.delete(masteryStates).where(eq(masteryStates.userId, userId));
+  await tx.delete(lessonProgress).where(eq(lessonProgress.userId, userId));
   await tx.delete(attempts).where(eq(attempts.userId, userId));
   await tx.delete(exercises).where(eq(exercises.userId, userId));
   await tx.delete(lessonSessions).where(eq(lessonSessions.userId, userId));
@@ -106,6 +109,7 @@ export async function exportLearnerData(db: Db, userId: string) {
     errors,
     errorOccurrences: errorIds.length ? await db.select().from(errorOccurrences).where(inArray(errorOccurrences.errorId, errorIds)) : [],
     mastery: await db.select().from(masteryStates).where(eq(masteryStates.userId, userId)),
+    lessonProgress: await db.select().from(lessonProgress).where(eq(lessonProgress.userId, userId)),
     reviews,
     reviewLogs: reviewIds.length ? await db.select().from(reviewLogs).where(inArray(reviewLogs.reviewItemId, reviewIds)) : [],
     writingAssessments: await db.select().from(writingAssessments).where(eq(writingAssessments.userId, userId)),
