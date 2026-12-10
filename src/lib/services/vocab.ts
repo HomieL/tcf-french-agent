@@ -11,12 +11,12 @@ import { BadRequestError, NotFoundError, TooManyRequestsError } from "@/lib/erro
 import { localDate } from "@/lib/dates";
 
 /** What the browser gets for a card: the word, never anything about other learners. */
-export type WordCardView = Pick<VocabWord, "key" | "display" | "pos" | "gender" | "gloss" | "note" | "level" | "examples" | "audio" | "source"> & {
+export type WordCardView = Pick<VocabWord, "key" | "display" | "pos" | "gender" | "gloss" | "note" | "level" | "examples" | "audio" | "source" | "topic"> & {
   isNew: boolean;
 };
 
 function view(w: VocabWord, reps: number): WordCardView {
-  return { key: w.key, display: w.display, pos: w.pos, gender: w.gender, gloss: w.gloss, note: w.note, level: w.level, examples: w.examples, audio: w.audio, source: w.source, isNew: reps === 0 };
+  return { key: w.key, display: w.display, pos: w.pos, gender: w.gender, gloss: w.gloss, note: w.note, level: w.level, examples: w.examples, audio: w.audio, source: w.source, topic: w.topic, isNew: reps === 0 };
 }
 
 const dayStart = (now: Date) => new Date(`${localDate(now)}T00:00:00`);

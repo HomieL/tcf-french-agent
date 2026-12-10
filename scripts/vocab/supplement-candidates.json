@@ -1,0 +1,1990 @@
+{
+ "_doc": "Frequent words of the reference corpus (scripts/quality) the app lacked: candidates for the 'life in Canada' supplement. Each is reviewed in scripts/vocab/review/S*.json (kept, glossed, levelled, or dropped).",
+ "candidates": [
+  {
+   "lemma": "renseignement",
+   "docs": 33,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "évaluation",
+   "docs": 21,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "etc",
+   "docs": 17,
+   "pos": "ADV"
+  },
+  {
+   "lemma": "médical",
+   "docs": 16,
+   "pos": "ADJ"
+  },
+  {
+   "lemma": "admissible",
+   "docs": 15,
+   "pos": "ADJ"
+  },
+  {
+   "lemma": "faciliter",
+   "docs": 15,
+   "pos": "VER"
+  },
+  {
+   "lemma": "communautaire",
+   "docs": 14,
+   "pos": "ADJ"
+  },
+  {
+   "lemma": "québécois",
+   "docs": 14,
+   "pos": "ADJ"
+  },
+  {
+   "lemma": "collectivité",
+   "docs": 13,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "financement",
+   "docs": 12,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "secondaire",
+   "docs": 12,
+   "pos": "ADJ"
+  },
+  {
+   "lemma": "option",
+   "docs": 12,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "explorer",
+   "docs": 12,
+   "pos": "VER"
+  },
+  {
+   "lemma": "web",
+   "docs": 12,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "processus",
+   "docs": 12,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "numérique",
+   "docs": 12,
+   "pos": "ADJ"
+  },
+  {
+   "lemma": "prestation",
+   "docs": 11,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "provincial",
+   "docs": 11,
+   "pos": "ADJ"
+  },
+  {
+   "lemma": "accessible",
+   "docs": 11,
+   "pos": "ADJ"
+  },
+  {
+   "lemma": "infrastructure",
+   "docs": 11,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "subvention",
+   "docs": 10,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "test",
+   "docs": 10,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "délai",
+   "docs": 10,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "sécuritaire",
+   "docs": 10,
+   "pos": "ADJ"
+  },
+  {
+   "lemma": "admissibilité",
+   "docs": 10,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "nécessiter",
+   "docs": 10,
+   "pos": "VER"
+  },
+  {
+   "lemma": "bien-être",
+   "docs": 9,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "handicapé",
+   "docs": 9,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "administrer",
+   "docs": 9,
+   "pos": "VER"
+  },
+  {
+   "lemma": "planifier",
+   "docs": 9,
+   "pos": "VER"
+  },
+  {
+   "lemma": "vaccination",
+   "docs": 8,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "accompagnement",
+   "docs": 8,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "obligation",
+   "docs": 8,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "nouvel",
+   "docs": 8,
+   "pos": "ADJ"
+  },
+  {
+   "lemma": "règlement",
+   "docs": 8,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "ci-dessous",
+   "docs": 8,
+   "pos": "ADV"
+  },
+  {
+   "lemma": "mental",
+   "docs": 7,
+   "pos": "ADJ"
+  },
+  {
+   "lemma": "fournisseur",
+   "docs": 7,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "dépistage",
+   "docs": 7,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "registre",
+   "docs": 7,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "prévention",
+   "docs": 7,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "infection",
+   "docs": 7,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "autochtone",
+   "docs": 7,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "foncier",
+   "docs": 7,
+   "pos": "ADJ"
+  },
+  {
+   "lemma": "fiscal",
+   "docs": 7,
+   "pos": "ADJ"
+  },
+  {
+   "lemma": "confidentiel",
+   "docs": 7,
+   "pos": "ADJ"
+  },
+  {
+   "lemma": "exploitation",
+   "docs": 7,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "transition",
+   "docs": 7,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "requérir",
+   "docs": 7,
+   "pos": "VER"
+  },
+  {
+   "lemma": "planification",
+   "docs": 7,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "section",
+   "docs": 7,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "orientation",
+   "docs": 7,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "stimuler",
+   "docs": 7,
+   "pos": "VER"
+  },
+  {
+   "lemma": "affecter",
+   "docs": 7,
+   "pos": "VER"
+  },
+  {
+   "lemma": "exigence",
+   "docs": 7,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "praticien",
+   "docs": 6,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "maintien",
+   "docs": 6,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "respiratoire",
+   "docs": 6,
+   "pos": "ADJ"
+  },
+  {
+   "lemma": "admission",
+   "docs": 6,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "immatriculation",
+   "docs": 6,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "bâtir",
+   "docs": 6,
+   "pos": "VER"
+  },
+  {
+   "lemma": "plateforme",
+   "docs": 6,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "collaboration",
+   "docs": 6,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "inclure",
+   "docs": 6,
+   "pos": "VER"
+  },
+  {
+   "lemma": "préparation",
+   "docs": 6,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "taux",
+   "docs": 6,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "référence",
+   "docs": 6,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "recommandation",
+   "docs": 6,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "décès",
+   "docs": 6,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "recours",
+   "docs": 6,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "régir",
+   "docs": 6,
+   "pos": "VER"
+  },
+  {
+   "lemma": "deuxième",
+   "docs": 6,
+   "pos": "ADJ"
+  },
+  {
+   "lemma": "transfert",
+   "docs": 6,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "partiel",
+   "docs": 6,
+   "pos": "ADJ"
+  },
+  {
+   "lemma": "copie",
+   "docs": 6,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "évaluer",
+   "docs": 6,
+   "pos": "VER"
+  },
+  {
+   "lemma": "hébergement",
+   "docs": 6,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "vaccin",
+   "docs": 5,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "investissement",
+   "docs": 5,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "accroître",
+   "docs": 5,
+   "pos": "VER"
+  },
+  {
+   "lemma": "vacciner",
+   "docs": 5,
+   "pos": "VER"
+  },
+  {
+   "lemma": "virus",
+   "docs": 5,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "assistance",
+   "docs": 5,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "hospitalier",
+   "docs": 5,
+   "pos": "ADJ"
+  },
+  {
+   "lemma": "énergétique",
+   "docs": 5,
+   "pos": "ADJ"
+  },
+  {
+   "lemma": "norme",
+   "docs": 5,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "vidéo",
+   "docs": 5,
+   "pos": "ADJ"
+  },
+  {
+   "lemma": "fois",
+   "docs": 5,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "préscolaire",
+   "docs": 5,
+   "pos": "ADJ"
+  },
+  {
+   "lemma": "intervenant",
+   "docs": 5,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "ministériel",
+   "docs": 5,
+   "pos": "ADJ"
+  },
+  {
+   "lemma": "lancement",
+   "docs": 5,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "enregistrement",
+   "docs": 5,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "transaction",
+   "docs": 5,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "scolarité",
+   "docs": 5,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "couronne",
+   "docs": 5,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "cheminement",
+   "docs": 5,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "innovation",
+   "docs": 5,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "rénovation",
+   "docs": 5,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "agricole",
+   "docs": 5,
+   "pos": "ADJ"
+  },
+  {
+   "lemma": "axer",
+   "docs": 5,
+   "pos": "VER"
+  },
+  {
+   "lemma": "diabète",
+   "docs": 5,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "renouvellement",
+   "docs": 5,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "excellence",
+   "docs": 5,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "obtention",
+   "docs": 5,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "modification",
+   "docs": 5,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "minier",
+   "docs": 5,
+   "pos": "ADJ"
+  },
+  {
+   "lemma": "saisonnier",
+   "docs": 5,
+   "pos": "ADJ"
+  },
+  {
+   "lemma": "télécharger",
+   "docs": 5,
+   "pos": "VER"
+  },
+  {
+   "lemma": "reconnaissance",
+   "docs": 5,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "collaborer",
+   "docs": 5,
+   "pos": "VER"
+  },
+  {
+   "lemma": "efficacité",
+   "docs": 5,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "efficacement",
+   "docs": 5,
+   "pos": "ADV"
+  },
+  {
+   "lemma": "regrouper",
+   "docs": 5,
+   "pos": "VER"
+  },
+  {
+   "lemma": "superviser",
+   "docs": 5,
+   "pos": "VER"
+  },
+  {
+   "lemma": "dépendance",
+   "docs": 4,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "élargir",
+   "docs": 4,
+   "pos": "VER"
+  },
+  {
+   "lemma": "portail",
+   "docs": 4,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "prioritaire",
+   "docs": 4,
+   "pos": "ADJ"
+  },
+  {
+   "lemma": "réglementer",
+   "docs": 4,
+   "pos": "VER"
+  },
+  {
+   "lemma": "survenir",
+   "docs": 4,
+   "pos": "VER"
+  },
+  {
+   "lemma": "mieux-être",
+   "docs": 4,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "partenariat",
+   "docs": 4,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "complication",
+   "docs": 4,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "accélérer",
+   "docs": 4,
+   "pos": "VER"
+  },
+  {
+   "lemma": "amélioration",
+   "docs": 4,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "accessibilité",
+   "docs": 4,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "grossesse",
+   "docs": 4,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "passeport",
+   "docs": 4,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "prescrire",
+   "docs": 4,
+   "pos": "VER"
+  },
+  {
+   "lemma": "juridique",
+   "docs": 4,
+   "pos": "ADJ"
+  },
+  {
+   "lemma": "hautement",
+   "docs": 4,
+   "pos": "ADV"
+  },
+  {
+   "lemma": "coordonnée",
+   "docs": 4,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "immobilier",
+   "docs": 4,
+   "pos": "ADJ"
+  },
+  {
+   "lemma": "déficience",
+   "docs": 4,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "détenir",
+   "docs": 4,
+   "pos": "VER"
+  },
+  {
+   "lemma": "arrivant",
+   "docs": 4,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "calendrier",
+   "docs": 4,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "utilisateur",
+   "docs": 4,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "élaborer",
+   "docs": 4,
+   "pos": "VER"
+  },
+  {
+   "lemma": "mobilité",
+   "docs": 4,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "abordable",
+   "docs": 4,
+   "pos": "ADJ"
+  },
+  {
+   "lemma": "recruter",
+   "docs": 4,
+   "pos": "VER"
+  },
+  {
+   "lemma": "indicateur",
+   "docs": 4,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "capsule",
+   "docs": 4,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "sexuel",
+   "docs": 4,
+   "pos": "ADJ"
+  },
+  {
+   "lemma": "délivrance",
+   "docs": 4,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "anxiété",
+   "docs": 4,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "applicable",
+   "docs": 4,
+   "pos": "ADJ"
+  },
+  {
+   "lemma": "adoption",
+   "docs": 4,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "agrément",
+   "docs": 4,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "expansion",
+   "docs": 4,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "autonome",
+   "docs": 4,
+   "pos": "ADJ"
+  },
+  {
+   "lemma": "gastro",
+   "docs": 4,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "consigne",
+   "docs": 4,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "enceinte",
+   "docs": 4,
+   "pos": "ADJ"
+  },
+  {
+   "lemma": "remplacement",
+   "docs": 4,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "gouvernance",
+   "docs": 4,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "entente",
+   "docs": 4,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "entrepreneur",
+   "docs": 4,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "interactif",
+   "docs": 4,
+   "pos": "ADJ"
+  },
+  {
+   "lemma": "vérification",
+   "docs": 4,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "fiable",
+   "docs": 4,
+   "pos": "ADJ"
+  },
+  {
+   "lemma": "cibler",
+   "docs": 4,
+   "pos": "VER"
+  },
+  {
+   "lemma": "approbation",
+   "docs": 4,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "réglementation",
+   "docs": 4,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "approvisionnement",
+   "docs": 4,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "permission",
+   "docs": 4,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "budgétaire",
+   "docs": 4,
+   "pos": "ADJ"
+  },
+  {
+   "lemma": "préposé",
+   "docs": 3,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "gap",
+   "docs": 3,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "dose",
+   "docs": 3,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "tirage",
+   "docs": 3,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "fabrication",
+   "docs": 3,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "effectif",
+   "docs": 3,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "immunisation",
+   "docs": 3,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "supervision",
+   "docs": 3,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "fédéral",
+   "docs": 3,
+   "pos": "ADJ"
+  },
+  {
+   "lemma": "attestation",
+   "docs": 3,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "vulnérable",
+   "docs": 3,
+   "pos": "ADJ"
+  },
+  {
+   "lemma": "cancer",
+   "docs": 3,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "transformation",
+   "docs": 3,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "pédagogique",
+   "docs": 3,
+   "pos": "ADJ"
+  },
+  {
+   "lemma": "annuellement",
+   "docs": 3,
+   "pos": "ADV"
+  },
+  {
+   "lemma": "lucratif",
+   "docs": 3,
+   "pos": "ADJ"
+  },
+  {
+   "lemma": "éventail",
+   "docs": 3,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "organe",
+   "docs": 3,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "valide",
+   "docs": 3,
+   "pos": "ADJ"
+  },
+  {
+   "lemma": "modalité",
+   "docs": 3,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "relier",
+   "docs": 3,
+   "pos": "VER"
+  },
+  {
+   "lemma": "collégial",
+   "docs": 3,
+   "pos": "ADJ"
+  },
+  {
+   "lemma": "récréatif",
+   "docs": 3,
+   "pos": "ADJ"
+  },
+  {
+   "lemma": "prothèse",
+   "docs": 3,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "palliatif",
+   "docs": 3,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "économiser",
+   "docs": 3,
+   "pos": "VER"
+  },
+  {
+   "lemma": "amorcer",
+   "docs": 3,
+   "pos": "VER"
+  },
+  {
+   "lemma": "insertion",
+   "docs": 3,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "authentification",
+   "docs": 3,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "questionnaire",
+   "docs": 3,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "format",
+   "docs": 3,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "conforme",
+   "docs": 3,
+   "pos": "ADJ"
+  },
+  {
+   "lemma": "simplifier",
+   "docs": 3,
+   "pos": "VER"
+  },
+  {
+   "lemma": "troisième",
+   "docs": 3,
+   "pos": "ADJ"
+  },
+  {
+   "lemma": "réservation",
+   "docs": 3,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "créatif",
+   "docs": 3,
+   "pos": "ADJ"
+  },
+  {
+   "lemma": "environnemental",
+   "docs": 3,
+   "pos": "ADJ"
+  },
+  {
+   "lemma": "vacant",
+   "docs": 3,
+   "pos": "ADJ"
+  },
+  {
+   "lemma": "localité",
+   "docs": 3,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "équivalent",
+   "docs": 3,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "pari",
+   "docs": 3,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "pulmonaire",
+   "docs": 3,
+   "pos": "ADJ"
+  },
+  {
+   "lemma": "ventilation",
+   "docs": 3,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "ambulance",
+   "docs": 3,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "endommager",
+   "docs": 3,
+   "pos": "VER"
+  },
+  {
+   "lemma": "externe",
+   "docs": 3,
+   "pos": "ADJ"
+  },
+  {
+   "lemma": "versement",
+   "docs": 3,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "adéquat",
+   "docs": 3,
+   "pos": "ADJ"
+  },
+  {
+   "lemma": "placement",
+   "docs": 3,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "qualification",
+   "docs": 3,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "avancement",
+   "docs": 3,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "session",
+   "docs": 3,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "prestataire",
+   "docs": 3,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "cotisation",
+   "docs": 3,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "réclamation",
+   "docs": 3,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "minéral",
+   "docs": 3,
+   "pos": "ADJ"
+  },
+  {
+   "lemma": "consultatif",
+   "docs": 3,
+   "pos": "ADJ"
+  },
+  {
+   "lemma": "embaucher",
+   "docs": 3,
+   "pos": "VER"
+  },
+  {
+   "lemma": "salubrité",
+   "docs": 3,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "baie",
+   "docs": 3,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "cliquer",
+   "docs": 3,
+   "pos": "VER"
+  },
+  {
+   "lemma": "automatiquement",
+   "docs": 3,
+   "pos": "ADV"
+  },
+  {
+   "lemma": "hospitalisation",
+   "docs": 3,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "plupart",
+   "docs": 3,
+   "pos": "ADV"
+  },
+  {
+   "lemma": "cardiaque",
+   "docs": 3,
+   "pos": "ADJ"
+  },
+  {
+   "lemma": "dentaire",
+   "docs": 3,
+   "pos": "ADJ"
+  },
+  {
+   "lemma": "certification",
+   "docs": 3,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "signalement",
+   "docs": 3,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "contexte",
+   "docs": 3,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "indemnisation",
+   "docs": 3,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "aviser",
+   "docs": 3,
+   "pos": "VER"
+  },
+  {
+   "lemma": "superficie",
+   "docs": 3,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "terrestre",
+   "docs": 3,
+   "pos": "ADJ"
+  },
+  {
+   "lemma": "certifier",
+   "docs": 3,
+   "pos": "VER"
+  },
+  {
+   "lemma": "procédure",
+   "docs": 3,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "batterie",
+   "docs": 3,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "cessation",
+   "docs": 3,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "maximiser",
+   "docs": 3,
+   "pos": "VER"
+  },
+  {
+   "lemma": "répartir",
+   "docs": 3,
+   "pos": "VER"
+  },
+  {
+   "lemma": "ci-dessus",
+   "docs": 3,
+   "pos": "ADV"
+  },
+  {
+   "lemma": "final",
+   "docs": 3,
+   "pos": "ADJ"
+  },
+  {
+   "lemma": "titulaire",
+   "docs": 3,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "encadrant",
+   "docs": 3,
+   "pos": "ADJ"
+  },
+  {
+   "lemma": "alerte",
+   "docs": 3,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "acquisition",
+   "docs": 3,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "réfection",
+   "docs": 3,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "logo",
+   "docs": 3,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "bilan",
+   "docs": 3,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "préoccupation",
+   "docs": 3,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "nettoyage",
+   "docs": 3,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "détailler",
+   "docs": 3,
+   "pos": "VER"
+  },
+  {
+   "lemma": "redevance",
+   "docs": 3,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "démarrer",
+   "docs": 3,
+   "pos": "VER"
+  },
+  {
+   "lemma": "prospérité",
+   "docs": 3,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "biodiversité",
+   "docs": 3,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "progressivement",
+   "docs": 3,
+   "pos": "ADV"
+  },
+  {
+   "lemma": "pneu",
+   "docs": 2,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "auxiliaire",
+   "docs": 2,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "prodiguer",
+   "docs": 2,
+   "pos": "VER"
+  },
+  {
+   "lemma": "réaménagement",
+   "docs": 2,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "diagnostic",
+   "docs": 2,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "exemption",
+   "docs": 2,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "fourniture",
+   "docs": 2,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "adjoint",
+   "docs": 2,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "arrimer",
+   "docs": 2,
+   "pos": "VER"
+  },
+  {
+   "lemma": "virtuel",
+   "docs": 2,
+   "pos": "ADJ"
+  },
+  {
+   "lemma": "tunnel",
+   "docs": 2,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "toxicomanie",
+   "docs": 2,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "injection",
+   "docs": 2,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "existant",
+   "docs": 2,
+   "pos": "ADJ"
+  },
+  {
+   "lemma": "ambulancier",
+   "docs": 2,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "élargissement",
+   "docs": 2,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "fonctionnel",
+   "docs": 2,
+   "pos": "ADJ"
+  },
+  {
+   "lemma": "moderniser",
+   "docs": 2,
+   "pos": "VER"
+  },
+  {
+   "lemma": "expertise",
+   "docs": 2,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "séquence",
+   "docs": 2,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "concentrer",
+   "docs": 2,
+   "pos": "VER"
+  },
+  {
+   "lemma": "provenance",
+   "docs": 2,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "intensif",
+   "docs": 2,
+   "pos": "ADJ"
+  },
+  {
+   "lemma": "maximal",
+   "docs": 2,
+   "pos": "ADJ"
+  },
+  {
+   "lemma": "clic",
+   "docs": 2,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "carburant",
+   "docs": 2,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "chirurgien",
+   "docs": 2,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "préalable",
+   "docs": 2,
+   "pos": "ADJ"
+  },
+  {
+   "lemma": "transfusion",
+   "docs": 2,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "syncytial",
+   "docs": 2,
+   "pos": "ADJ"
+  },
+  {
+   "lemma": "apparenter",
+   "docs": 2,
+   "pos": "VER"
+  },
+  {
+   "lemma": "orphelin",
+   "docs": 2,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "réintégrer",
+   "docs": 2,
+   "pos": "VER"
+  },
+  {
+   "lemma": "connexion",
+   "docs": 2,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "conformité",
+   "docs": 2,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "district",
+   "docs": 2,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "ample",
+   "docs": 2,
+   "pos": "ADJ"
+  },
+  {
+   "lemma": "éliminer",
+   "docs": 2,
+   "pos": "VER"
+  },
+  {
+   "lemma": "gonflement",
+   "docs": 2,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "rougeur",
+   "docs": 2,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "infectieux",
+   "docs": 2,
+   "pos": "ADJ"
+  },
+  {
+   "lemma": "nuisible",
+   "docs": 2,
+   "pos": "ADJ"
+  },
+  {
+   "lemma": "énumérer",
+   "docs": 2,
+   "pos": "VER"
+  },
+  {
+   "lemma": "perfectionnement",
+   "docs": 2,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "prescription",
+   "docs": 2,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "médiation",
+   "docs": 2,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "pension",
+   "docs": 2,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "borne",
+   "docs": 2,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "recharger",
+   "docs": 2,
+   "pos": "VER"
+  },
+  {
+   "lemma": "ajout",
+   "docs": 2,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "hivernal",
+   "docs": 2,
+   "pos": "ADJ"
+  },
+  {
+   "lemma": "utilitaire",
+   "docs": 2,
+   "pos": "ADJ"
+  },
+  {
+   "lemma": "différend",
+   "docs": 2,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "pleinement",
+   "docs": 2,
+   "pos": "ADV"
+  },
+  {
+   "lemma": "agroalimentaire",
+   "docs": 2,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "externat",
+   "docs": 2,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "fréquence",
+   "docs": 2,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "malaise",
+   "docs": 2,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "allergique",
+   "docs": 2,
+   "pos": "ADJ"
+  },
+  {
+   "lemma": "diarrhée",
+   "docs": 2,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "détresse",
+   "docs": 2,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "antécédent",
+   "docs": 2,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "indésirable",
+   "docs": 2,
+   "pos": "ADJ"
+  },
+  {
+   "lemma": "normatif",
+   "docs": 2,
+   "pos": "ADJ"
+  },
+  {
+   "lemma": "classification",
+   "docs": 2,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "sécuriser",
+   "docs": 2,
+   "pos": "VER"
+  },
+  {
+   "lemma": "logiciel",
+   "docs": 2,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "visuel",
+   "docs": 2,
+   "pos": "ADJ"
+  },
+  {
+   "lemma": "cégep",
+   "docs": 2,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "temporairement",
+   "docs": 2,
+   "pos": "ADV"
+  },
+  {
+   "lemma": "ouvrable",
+   "docs": 2,
+   "pos": "ADJ"
+  },
+  {
+   "lemma": "subventionné",
+   "docs": 2,
+   "pos": "ADJ"
+  },
+  {
+   "lemma": "actionnaire",
+   "docs": 2,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "administrateur",
+   "docs": 2,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "conjonctivite",
+   "docs": 2,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "auditif",
+   "docs": 2,
+   "pos": "ADJ"
+  },
+  {
+   "lemma": "vignette",
+   "docs": 2,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "infraction",
+   "docs": 2,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "désireux",
+   "docs": 2,
+   "pos": "ADJ"
+  },
+  {
+   "lemma": "imposition",
+   "docs": 2,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "for",
+   "docs": 2,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "cession",
+   "docs": 2,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "assujettir",
+   "docs": 2,
+   "pos": "VER"
+  },
+  {
+   "lemma": "viable",
+   "docs": 2,
+   "pos": "ADJ"
+  },
+  {
+   "lemma": "rendement",
+   "docs": 2,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "enrichissant",
+   "docs": 2,
+   "pos": "ADJ"
+  },
+  {
+   "lemma": "comté",
+   "docs": 2,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "entremise",
+   "docs": 2,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "conservation",
+   "docs": 2,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "négligence",
+   "docs": 2,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "structurer",
+   "docs": 2,
+   "pos": "VER"
+  },
+  {
+   "lemma": "antérieur",
+   "docs": 2,
+   "pos": "ADJ"
+  },
+  {
+   "lemma": "minimal",
+   "docs": 2,
+   "pos": "ADJ"
+  },
+  {
+   "lemma": "baccalauréat",
+   "docs": 2,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "aiguillage",
+   "docs": 2,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "pair",
+   "docs": 2,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "éduquer",
+   "docs": 2,
+   "pos": "VER"
+  },
+  {
+   "lemma": "allergie",
+   "docs": 2,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "préventif",
+   "docs": 2,
+   "pos": "ADJ"
+  },
+  {
+   "lemma": "différer",
+   "docs": 2,
+   "pos": "VER"
+  },
+  {
+   "lemma": "clinicien",
+   "docs": 2,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "disponibilité",
+   "docs": 2,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "vomissement",
+   "docs": 2,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "compresse",
+   "docs": 2,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "aggraver",
+   "docs": 2,
+   "pos": "VER"
+  },
+  {
+   "lemma": "sécrétion",
+   "docs": 2,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "nausée",
+   "docs": 2,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "rétablir",
+   "docs": 2,
+   "pos": "VER"
+  },
+  {
+   "lemma": "hépatique",
+   "docs": 2,
+   "pos": "ADJ"
+  },
+  {
+   "lemma": "inhabituel",
+   "docs": 2,
+   "pos": "ADJ"
+  },
+  {
+   "lemma": "expulser",
+   "docs": 2,
+   "pos": "VER"
+  },
+  {
+   "lemma": "cirrhose",
+   "docs": 2,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "équilibrer",
+   "docs": 2,
+   "pos": "VER"
+  },
+  {
+   "lemma": "tabagisme",
+   "docs": 2,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "toxique",
+   "docs": 2,
+   "pos": "ADJ"
+  },
+  {
+   "lemma": "bienfait",
+   "docs": 2,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "intraveineux",
+   "docs": 2,
+   "pos": "ADJ"
+  },
+  {
+   "lemma": "ajuster",
+   "docs": 2,
+   "pos": "VER"
+  },
+  {
+   "lemma": "calculateur",
+   "docs": 2,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "collecte",
+   "docs": 2,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "contaminer",
+   "docs": 2,
+   "pos": "VER"
+  },
+  {
+   "lemma": "insuffisance",
+   "docs": 2,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "sexe",
+   "docs": 2,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "documentation",
+   "docs": 2,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "autisme",
+   "docs": 2,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "utérus",
+   "docs": 2,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "conjugal",
+   "docs": 2,
+   "pos": "ADJ"
+  },
+  {
+   "lemma": "dépannage",
+   "docs": 2,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "support",
+   "docs": 2,
+   "pos": "NOM"
+  },
+  {
+   "lemma": "rénover",
+   "docs": 2,
+   "pos": "VER"
+  },
+  {
+   "lemma": "légal",
+   "docs": 2,
+   "pos": "ADJ"
+  },
+  {
+   "lemma": "regroupement",
+   "docs": 2,
+   "pos": "NOM"
+  }
+ ]
+}

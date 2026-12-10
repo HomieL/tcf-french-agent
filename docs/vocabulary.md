@@ -1,9 +1,11 @@
 # Vocabulary
 
 The learning-path lessons teach about 700 words. B2, the level the NCLC 7 target calls for, needs roughly
-3,500–4,000. The core vocabulary closes that gap: **3,584 words graded A1 to B2**. Each word has English
-glosses, a native speaker's recording (97% of words) and a native speaker's example sentence with its
-translation (93%). Learners study the words as spaced-repetition flashcards on `/words`.
+3,500–4,000. The core vocabulary closes that gap: **3,956 words graded A1 to B2**. That includes a
+365-word life-in-Canada supplement, the words of public-service texts that textbooks lack. Each word has English
+glosses, a native speaker's recording (97% of words) and a reviewed example sentence by a native speaker with its
+translation (92%). Learners study the words as spaced-repetition flashcards on `/words`. How well the list covers
+real texts is measured in [content-quality.md](content-quality.md).
 
 ## How learners meet words
 
@@ -93,10 +95,15 @@ B1, B2), checked every word and both of its examples. They wrote `scripts/vocab/
 | Words dropped | 42 | Offensive words; slang that misleads in Canada; archaic, military or nobility words; fillers |
 | Examples rejected | 964 | Sentences that use a homograph, not the word itself; mistranslations; unnatural French; violent, sexual or stereotyping content |
 
+The life-in-Canada supplement had its own two review sheets, S1 and S2. Reviewers set every word's level, fixed
+218 glosses, dropped 21 words and rejected 70 examples. All reviews together: 1,746 glosses, 499 levels, 63 drops
+and 1,034 rejected examples. FLELex's TreeTagger version loses invariable nouns ending in *-s* (*mois*, *cours*),
+so these are filled in from its CRF version; see content-quality.md.
+
 Corrections are applied by lemma. A rejected example is rejected only for that word.
 
 `review/reviewed-examples.json` freezes the examples reviewers saw. A reviewed word never receives a new,
-unreviewed sentence when the build is re-run, which is why example coverage dropped from 98% to 93% after review.
+unreviewed sentence when the build is re-run, which is why example coverage dropped from 98% to 92% after review.
 Hand-made decisions are in `scripts/vocab/overrides.json`, for example the gender of epicene nouns.
 
 This is an automated review, not a teacher's. The cards say so, and a teacher review is tracked with the lessons'
