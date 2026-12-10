@@ -1,5 +1,7 @@
 import type { AttemptFeedback } from "@/lib/services/feedback";
 
+import { ReportProblem } from "./report-problem";
+
 export function FeedbackPanel({ fb, exerciseType }: { fb: AttemptFeedback; exerciseType?: string }) {
   if (fb.status === "rejected") {
     return (
@@ -91,6 +93,8 @@ export function FeedbackPanel({ fb, exerciseType }: { fb: AttemptFeedback; exerc
           {fb.unsupportedClaimsDropped} AI claim{fb.unsupportedClaimsDropped > 1 ? "s" : ""} discarded because {fb.unsupportedClaimsDropped > 1 ? "they" : "it"} did not quote your text.
         </p>
       )}
+
+      <ReportProblem attemptId={fb.attemptId} label="Report wrong feedback" />
     </div>
   );
 }

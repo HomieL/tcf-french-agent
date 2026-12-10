@@ -14,7 +14,8 @@
     "db:generate": "drizzle-kit generate",
     "db:reset": "node -e \"require('fs').rmSync('data/pglite',{recursive:true,force:true})\"",
     "db:migrate": "tsx scripts/migrate.ts",
-    "errors": "tsx scripts/errors.ts"
+    "errors": "tsx scripts/errors.ts",
+    "feedback": "tsx scripts/feedback.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.128.0",

@@ -37,6 +37,8 @@ npm run typecheck && npm run lint
 
 Server errors are recorded in the `app_errors` table (no request headers or bodies). To review production errors:
 `DATABASE_URL=... npm run errors -- 24` (last 24 hours, grouped by route and message).
+Learner problem reports (from "Report a problem" / "Report wrong feedback"): `DATABASE_URL=... npm run feedback -- 7`
+(last 7 days; wrong-feedback reports print the exercise, the answer and how it was graded).
 
 Real model calls are capped per user and globally per day; past a cap, requests fall back to mock feedback
 instead of failing. Guest creation is rate-limited per IP.

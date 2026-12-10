@@ -3,7 +3,7 @@ import Link from "next/link";
 
 export const metadata: Metadata = { title: "Privacy · TCF Coach" };
 
-const UPDATED = "2026-12-09";
+const UPDATED = "2026-12-10";
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -36,6 +36,11 @@ export default function PrivacyPage() {
         <p>
           <strong className="text-text">AI usage records:</strong> for each AI request, its purpose, model, token counts, latency, cost, and
           whether it failed. These records do not contain your writing.
+        </p>
+        <p>
+          <strong className="text-text">Problem reports:</strong> when you use &quot;Report a problem&quot; or &quot;Report wrong feedback&quot;, we
+          store your message and the page address (without any query string). A wrong-feedback report is linked to that answer, so we can see
+          what you wrote and what feedback you got. Reports are read only by the developer and are never sent to an AI service.
         </p>
         <p>There is no advertising and no third-party analytics.</p>
       </Section>

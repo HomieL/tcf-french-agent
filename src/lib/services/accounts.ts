@@ -6,6 +6,7 @@ import {
   authUsers,
   errorOccurrences,
   exercises,
+  feedbackReports,
   learnerErrors,
   learnerProfiles,
   lessonSessions,
@@ -17,7 +18,17 @@ import {
 } from "@/lib/db/schema";
 
 /** Every learner table keyed by user id. Child rows (occurrences, review logs) hang off these by id. */
-const LEARNER_TABLES = [learnerProfiles, lessonSessions, exercises, attempts, learnerErrors, masteryStates, reviewItems, writingAssessments] as const;
+const LEARNER_TABLES = [
+  learnerProfiles,
+  lessonSessions,
+  exercises,
+  attempts,
+  learnerErrors,
+  masteryStates,
+  reviewItems,
+  writingAssessments,
+  feedbackReports,
+] as const;
 
 /** What a deleted user's model-run telemetry is re-keyed to: kept for spend caps and latency stats. */
 export const DELETED_USER_ID = "deleted-user";
@@ -28,6 +39,7 @@ export const DELETED_USER_ID = "deleted-user";
  * they hold no learner text, and deleting them would let someone reset the global spend cap.
  */
 export async function deleteLearnerData(tx: Tx, userId: string, opts: { keepModelRuns?: boolean } = {}): Promise<void> {
+  await tx.delete(feedbackReports).where(eq(feedbackReports.userId, userId));
   await tx.delete(writingAssessments).where(eq(writingAssessments.userId, userId));
   await tx.delete(reviewItems).where(eq(reviewItems.userId, userId));
   await tx.delete(learnerErrors).where(eq(learnerErrors.userId, userId));
@@ -57,6 +69,8 @@ export async function transferLearnerData(db: Db, fromUserId: string, toUserId: 
 
     const [existing] = await tx.select({ id: learnerProfiles.userId }).from(learnerProfiles).where(eq(learnerProfiles.userId, toUserId));
     if (existing) {
+      // Reports are about the app, not the learner model: keep them with the account that sent them.
+      await tx.update(feedbackReports).set({ userId: toUserId }).where(eq(feedbackReports.userId, fromUserId));
       await deleteLearnerData(tx, fromUserId, { keepModelRuns: true });
       return "discarded";
     }
@@ -95,6 +109,7 @@ export async function exportLearnerData(db: Db, userId: string) {
     reviews,
     reviewLogs: reviewIds.length ? await db.select().from(reviewLogs).where(inArray(reviewLogs.reviewItemId, reviewIds)) : [],
     writingAssessments: await db.select().from(writingAssessments).where(eq(writingAssessments.userId, userId)),
+    feedbackReports: await db.select().from(feedbackReports).where(eq(feedbackReports.userId, userId)),
     modelRuns: await db.select().from(modelRuns).where(eq(modelRuns.userId, userId)),
   };
 }
