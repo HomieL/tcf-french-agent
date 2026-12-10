@@ -26,6 +26,8 @@ with what the code sends where), planning progress status, and server-error capt
 `handle()` 5xx and `src/instrumentation.ts` onRequestError; no headers or bodies stored; read with `npm run errors`).
 In-app problem reports (`feedback_reports`; footer "Report a problem" and "Report wrong feedback" under graded answers, linked
 to the attempt; 20/day per learner; learner data, so exported/moved/deleted with it; read with `npm run feedback`).
+Product metrics (`npm run metrics`): funnel, activation, D1/W1 retention and active learners, derived from the learner
+tables (`domain/product-metrics.ts` holds the definitions); no event tracking or analytics script.
 Not yet: audio (listening/speaking), full 60-minute section mode, weekly reports, fixed eval set, deployment itself.
 
 ## Layout

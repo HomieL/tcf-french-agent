@@ -42,7 +42,10 @@ export default function PrivacyPage() {
           store your message and the page address (without any query string). A wrong-feedback report is linked to that answer, so we can see
           what you wrote and what feedback you got. Reports are read only by the developer and are never sent to an AI service.
         </p>
-        <p>There is no advertising and no third-party analytics.</p>
+        <p>
+          There is no advertising, no third-party analytics, and no tracking script. Usage statistics, such as how many learners come back the
+          next day, are counted from the learning data above; nothing extra is recorded for them.
+        </p>
       </Section>
 
       <Section title="Which services see what">
