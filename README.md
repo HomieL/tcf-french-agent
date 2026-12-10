@@ -2,7 +2,7 @@
 
 A learning system that keeps a persistent learner model, plans adaptive daily French sessions,
 tracks recurring errors, schedules spaced reviews, and prepares for the TCF Canada exam.
-Design: [docs/design.md](docs/design.md).
+Design: [docs/design.md](docs/design.md). Learning path (zero to B2): [docs/curriculum.md](docs/curriculum.md).
 
 ## Run it
 
@@ -51,5 +51,8 @@ instead of failing. Guest creation is rate-limited per IP.
 Phase 1 (text-only MVP) is implemented, plus the public-launch groundwork above (auth, guests, spend caps,
 landing page, hosted Postgres) and **TCF writing practice**: tasks 1–3 checked against the official word ranges,
 with a rubric score range and an NCLC range from the IRCC table. Exam facts live in a provenance-tracked official
-rule store (`src/lib/content/official-rules.ts`). Audio, a timed full-section mode, weekly reports, and the fixed
-evaluation set are not built yet. No usage or accuracy metrics have been measured.
+rule store (`src/lib/content/official-rules.ts`). A **learning path** takes complete beginners from zero to B2:
+63 original lessons in 19 units (explanation, examples with browser speech, vocabulary, tips, curated practice),
+taught one at a time inside the daily sessions and gated on mastery; onboarding places learners who already know
+some French. The lessons are author-written and not yet teacher-reviewed. Audio exercises, a timed full-section
+mode and weekly reports are not built yet. No usage or accuracy metrics have been measured.

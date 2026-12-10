@@ -4,7 +4,7 @@ import { z } from "zod";
 import type { Db } from "@/lib/db/client";
 import { attempts, exercises } from "@/lib/db/schema";
 import { AttemptPipeline } from "@/lib/domain/attempt-pipeline";
-import { hasAcceptedAnswers, type ExerciseContent } from "@/lib/domain/exercise";
+import { hasAcceptedAnswers, isChoice, type ExerciseContent } from "@/lib/domain/exercise";
 import { matchAcceptedAnswer, validateResponse } from "@/lib/domain/validation";
 import { BadRequestError, ConflictError, NotFoundError } from "@/lib/errors";
 import type { LlmProvider } from "@/lib/llm/provider";
@@ -24,13 +24,13 @@ export const AttemptInputSchema = z.object({
   parentAttemptId: z.string().uuid().nullish(),
 });
 
-function deterministicEvaluation(isCorrect: boolean, summary: string): ValidatedEvaluation {
+function deterministicEvaluation(isCorrect: boolean, summary: string, confidence = 1): ValidatedEvaluation {
   return {
     source: "deterministic",
     provider: "deterministic",
     isCorrect,
     score: isCorrect ? 1 : 0,
-    confidence: 1,
+    confidence,
     taskCompleted: true,
     feedbackSummary: summary,
     errors: [],
@@ -112,7 +112,9 @@ export async function submitExerciseAttempt(
   // Step 2: deterministic evaluation when possible (no model call, no cost).
   let evaluation: ValidatedEvaluation | null = null;
   let modelRunId: string | null = null;
-  if (content.type === "reading_mcq") {
+  // Answer-key fallback: weaker evidence, because a correct alternative the key does not list would be marked wrong.
+  let fallback = false;
+  if (isChoice(content)) {
     const correct = Number(response) === content.correctOption;
     evaluation = deterministicEvaluation(correct, correct ? "Correct." : `The correct answer was: ${content.options[content.correctOption]}`);
     pipeline.transition("matched", "mcq");
@@ -131,7 +133,19 @@ export async function submitExerciseAttempt(
       nativeLanguages: profile?.nativeLanguages ?? [],
     });
     modelRunId = outcome.modelRunId;
-    if (!outcome.ok) {
+    if (!outcome.ok && hasAcceptedAnswers(content)) {
+      // Never leave a learner stuck on a closed item because the model is unavailable or over budget.
+      const accentOnly = matchAcceptedAnswer(content, response) === "accent_only";
+      evaluation = deterministicEvaluation(
+        false,
+        accentOnly
+          ? "Almost: only the accents differ from the expected answer."
+          : "Detailed feedback is unavailable right now. Your answer does not match the expected answers below; if you think it is also correct, report it.",
+        0.5,
+      );
+      fallback = true;
+      pipeline.transition("matched", `answer_key_fallback: ${outcome.message}`);
+    } else if (!outcome.ok) {
       pipeline.transition("analysis_failed", outcome.message);
       const [row] = await db
         .insert(attempts)
@@ -139,12 +153,16 @@ export async function submitExerciseAttempt(
         .returning();
       return buildFeedback(row, content, { reveal: false, canRevise: false, message: outcome.message });
     }
-    evaluation = outcome.evaluation;
-    pipeline.transition("analyzed", `${evaluation.errors.length} errors, ${evaluation.droppedClaims.length} dropped`);
+    if (outcome.ok) {
+      evaluation = outcome.evaluation;
+      pipeline.transition("analyzed", `${evaluation.errors.length} errors, ${evaluation.droppedClaims.length} dropped`);
+    }
   }
+  if (!evaluation) throw new Error("unreachable: no evaluation");
+  const finalEvaluation = evaluation;
 
   // Step 4: apply validated mutations atomically.
-  const closed = hasAcceptedAnswers(content) || content.type === "reading_mcq";
+  const closed = hasAcceptedAnswers(content) || isChoice(content);
   const row = await db.transaction(async (tx) => {
     const [fresh] = await tx.select({ status: exercises.status }).from(exercises).where(eq(exercises.id, ex.id));
     if (!isRevision && fresh?.status === "completed") throw new ConflictError("Exercise already completed");
@@ -156,25 +174,25 @@ export async function submitExerciseAttempt(
         ...baseRow,
         status: pipeline.state,
         pipelineTrace: pipeline.trace,
-        evaluation,
-        evaluationSource: evaluation.source,
-        isCorrect: evaluation.isCorrect,
-        score: evaluation.score,
-        confidence: evaluation.confidence,
+        evaluation: finalEvaluation,
+        evaluationSource: finalEvaluation.source,
+        isCorrect: finalEvaluation.isCorrect,
+        score: finalEvaluation.score,
+        confidence: finalEvaluation.confidence,
         modelRunId,
       })
       .returning();
 
     if (!isRevision) {
       const source: ErrorSource = hasAcceptedAnswers(content) ? { kind: "exercise", content } : { kind: "writing", text: response };
-      for (const e of evaluation.errors) {
+      for (const e of finalEvaluation.errors) {
         await recordError(tx, { userId, attemptId, error: e, source, now });
       }
       if (ex.conceptKey) {
-        const outcome = closed ? (evaluation.isCorrect ? 1 : 0) : evaluation.score;
-        await applyMasteryObservation(tx, userId, ex.conceptKey, outcome, ex.difficulty, 1, now);
+        const outcome = closed ? (finalEvaluation.isCorrect ? 1 : 0) : finalEvaluation.score;
+        await applyMasteryObservation(tx, userId, ex.conceptKey, outcome, ex.difficulty, fallback ? 0.5 : 1, now);
       }
-      const otherConcepts = new Set(evaluation.errors.map((e) => e.conceptKey).filter((k): k is string => !!k && k !== ex.conceptKey));
+      const otherConcepts = new Set(finalEvaluation.errors.map((e) => e.conceptKey).filter((k): k is string => !!k && k !== ex.conceptKey));
       for (const k of otherConcepts) await applyMasteryObservation(tx, userId, k, 0, 0.5, 0.5, now);
 
       await tx.update(exercises).set({ status: "completed" }).where(eq(exercises.id, ex.id));
@@ -184,11 +202,11 @@ export async function submitExerciseAttempt(
   });
 
   // Writing: withhold corrections on the first attempt so the learner can self-correct once.
-  const selfCorrect = content.type === "short_writing" && !isRevision && evaluation.errors.length > 0;
+  const selfCorrect = content.type === "short_writing" && !isRevision && finalEvaluation.errors.length > 0;
   return buildFeedback(row, content, {
     reveal: !selfCorrect,
     canRevise: selfCorrect,
-    message: selfCorrect ? "Some parts need attention. Try correcting them yourself before seeing the answers." : null,
+    message: selfCorrect ? "Some parts need attention. Try correcting them yourself before seeing the answers." : fallback ? finalEvaluation.feedbackSummary : null,
   });
 }
 

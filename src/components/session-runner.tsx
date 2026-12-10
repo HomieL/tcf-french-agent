@@ -5,10 +5,12 @@ import { useCallback, useState } from "react";
 
 import type { SessionView } from "@/lib/services/sessions";
 import { ExerciseCard } from "./exercise-card";
+import { LessonContent } from "./lesson-content";
 import { ReviewCard } from "./review-card";
 
 const BLOCK_LABEL: Record<string, string> = {
   retrieval_review: "Spaced review",
+  lesson: "Lesson",
   targeted_drill: "Targeted drill",
   reading: "Reading",
   writing: "Writing",
@@ -73,6 +75,19 @@ export function SessionRunner({ initial }: { initial: SessionView }) {
             </h2>
             <p className="text-sm text-muted">{b.rationale}</p>
           </div>
+          {b.lesson && (
+            <details className="card" open={!b.done} data-testid="lesson-block">
+              <summary className="cursor-pointer font-medium">
+                {b.done ? `Lesson: ${b.lesson.title} (open to read again)` : `Lesson: ${b.lesson.title}`}
+              </summary>
+              <div className="mt-4">
+                <LessonContent lesson={b.lesson} />
+                <p className="mt-6 border-t border-line pt-4 text-sm text-muted">
+                  Now practise: {b.lesson.practiceCount} questions below. Each one explains the answer once you submit.
+                </p>
+              </div>
+            </details>
+          )}
           {b.items.map((it) =>
             it.kind === "review" ? (
               <ReviewCard key={it.id} id={it.id} exerciseType={it.exerciseType} instructions={it.instructions} prompt={it.prompt} conceptTitle={it.conceptTitle} sessionId={view.id} done={it.done} onDone={() => void refresh()} />

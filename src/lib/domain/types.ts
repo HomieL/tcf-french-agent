@@ -6,7 +6,7 @@ export type SkillConfidence = Record<Skill, number>;
 export const SESSION_LENGTHS = [15, 30, 45] as const;
 export type SessionLength = (typeof SESSION_LENGTHS)[number];
 
-export type BlockType = "retrieval_review" | "targeted_drill" | "reading" | "writing" | "reflection";
+export type BlockType = "retrieval_review" | "lesson" | "targeted_drill" | "reading" | "writing" | "reflection";
 
 export interface PlannedBlock {
   type: BlockType;
@@ -19,6 +19,8 @@ export interface PlannedBlock {
   rationale: string;
   /** For retrieval_review blocks: the review items scheduled into the session. */
   reviewItemIds?: string[];
+  /** For lesson blocks: the learning-path lesson taught in this block. */
+  lessonKey?: string;
 }
 
 export interface SessionPlan {

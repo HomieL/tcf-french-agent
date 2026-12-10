@@ -7,13 +7,13 @@ function bankAnswer(prompt: string): string | null {
   const item = ALL_BANK.find((b) => b.content.prompt === prompt.trim());
   if (!item) return null;
   if ("acceptedAnswers" in item.content) return item.content.acceptedAnswers[0];
-  if (item.content.type === "reading_mcq") return String(item.content.correctOption);
+  if (item.content.type === "reading_mcq" || item.content.type === "multiple_choice") return String(item.content.correctOption);
   return null;
 }
 
 async function answerCard(card: Locator, value: string) {
   const type = await card.getAttribute("data-type");
-  if (type === "reading_mcq") {
+  if (type === "reading_mcq" || type === "multiple_choice") {
     await card.getByRole("radio").nth(Number(value)).check();
   } else {
     await card.getByLabel("Your answer").fill(value);
@@ -31,6 +31,7 @@ test.describe.serial("learning loop in the browser", () => {
     await page.getByLabel(/exam date/).fill("2026-12-15");
     await page.getByLabel("Native and working languages").fill("Mandarin, English");
     await page.getByLabel("French experience").fill("Evening classes");
+    await page.getByRole("radio", { name: /I'm intermediate/ }).check();
     await page.getByRole("button", { name: "Create my profile" }).click();
     await expect(page).toHaveURL(/\/$/);
     await expect(page.getByRole("heading", { name: "Bonjour, Camille" })).toBeVisible();
@@ -38,18 +39,21 @@ test.describe.serial("learning loop in the browser", () => {
     await expect(page.getByText("Not measured yet").first()).toBeVisible();
   });
 
-  test("a 30-minute session runs end to end", async ({ page }) => {
+  test("a 45-minute session runs end to end", async ({ page }) => {
     await page.goto("/");
-    await page.getByRole("radio", { name: "30 min" }).click();
+    // Placed at B1: the path's next lesson is the first B2 lesson.
+    await expect(page.getByTestId("path-card")).toContainText("B2");
+    await page.getByRole("radio", { name: "45 min" }).click();
     await page.getByRole("button", { name: "Start today's session" }).click();
     await expect(page).toHaveURL(/\/session\//);
-    await expect(page.getByRole("heading", { name: "30-minute session" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "45-minute session" })).toBeVisible();
+    await expect(page.getByTestId("lesson-block")).toBeVisible();
     await expect(page.locator('[data-block="targeted_drill"]')).toBeVisible();
     await expect(page.locator('[data-block="writing"]')).toBeVisible();
 
     const cards = page.getByTestId("exercise");
     const count = await cards.count();
-    expect(count).toBeGreaterThanOrEqual(5);
+    expect(count).toBeGreaterThanOrEqual(10);
     let wrongDone = false;
 
     for (let i = 0; i < count; i++) {
@@ -81,7 +85,7 @@ test.describe.serial("learning loop in the browser", () => {
       }
 
       const answer = bankAnswer(prompt);
-      if (!wrongDone && type !== "reading_mcq") {
+      if (!wrongDone && type !== "reading_mcq" && type !== "multiple_choice") {
         await answerCard(card, "je ne sais pas");
         await expect(card.getByTestId("verdict")).toHaveText("Not quite");
         await expect(card.getByText("Expected:")).toBeVisible();
@@ -302,6 +306,7 @@ test.describe("account basics", () => {
     const data = await exported.json();
     expect(data.profile.displayName).toBe("Noé");
     expect(data.sessions).toHaveLength(1);
+    expect(data.lessonProgress).toEqual([expect.objectContaining({ lessonKey: "a1_sons_ecrits", status: "introduced" })]);
     expect(data.feedbackReports).toEqual([expect.objectContaining({ kind: "idea", message: "Please add a dark mode." })]);
     expect(data.feedbackReports[0].pagePath).toMatch(/^\/session\//);
 
@@ -310,5 +315,52 @@ test.describe("account basics", () => {
     await page.getByTestId("delete-account").click();
     await expect(page.getByTestId("guest-start")).toBeVisible();
     expect((await page.request.get("/api/profile")).status()).toBe(401);
+  });
+});
+
+test.describe("learning path for a complete beginner", () => {
+  test.use({ storageState: { cookies: [], origins: [] } });
+
+  test("starts at lesson 1, reads it, practises it, and moves along the path", async ({ page }) => {
+    await page.goto("/");
+    await page.getByTestId("guest-start").click();
+    await page.getByLabel("Name").fill("Sami");
+    await page.getByLabel("Native and working languages").fill("Arabic");
+    await page.getByLabel("French experience").fill("None");
+    await expect(page.getByRole("radio", { name: /I'm new to French/ })).toBeChecked();
+    await page.getByRole("button", { name: "Create my profile" }).click();
+    await expect(page.getByTestId("path-card")).toContainText("Next lesson: Les sons et l'écriture");
+
+    await page.getByRole("link", { name: "Learn", exact: true }).click();
+    await expect(page.getByRole("heading", { name: "Learning path" })).toBeVisible();
+    await expect(page.getByTestId("path-level")).toHaveCount(4);
+    await expect(page.getByTestId("path-lesson").filter({ hasText: "Les sons et l'écriture" })).toHaveAttribute("data-status", "next");
+    await page.getByRole("link", { name: "Preview" }).click();
+    await expect(page.getByRole("heading", { name: "Les sons et l'écriture", level: 1 })).toBeVisible();
+    await expect(page.getByText("Common letter groups")).toBeVisible();
+
+    await page.goto("/");
+    await page.getByRole("radio", { name: "15 min" }).click();
+    await page.getByRole("button", { name: "Start today's session" }).click();
+    await expect(page.getByTestId("lesson-block")).toBeVisible();
+    await expect(page.getByTestId("lesson-content")).toContainText("silent");
+    const cards = page.getByTestId("exercise");
+    const count = await cards.count();
+    expect(count).toBeGreaterThanOrEqual(5);
+    for (let i = 0; i < count; i++) {
+      const card = cards.nth(i);
+      const prompt = (await card.getByTestId("prompt").textContent())!;
+      await answerCard(card, bankAnswer(prompt)!);
+      await expect(card.getByTestId("verdict")).toHaveText("Correct");
+      await expect(card.getByTestId("explanation")).toBeVisible();
+    }
+    await expect(page.getByTestId("session-complete")).toBeVisible();
+
+    await page.goto("/learn");
+    await expect(page.getByTestId("path-lesson").filter({ hasText: "Les sons et l'écriture" })).toHaveAttribute("data-status", "completed");
+    await expect(page.getByTestId("path-lesson").filter({ hasText: "Saluer et prendre congé" })).toHaveAttribute("data-status", "next");
+    // Locked lessons cannot be opened.
+    await page.goto("/learn/a1_etre");
+    await expect(page).toHaveURL(/\/learn$/);
   });
 });

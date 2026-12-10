@@ -32,7 +32,8 @@ export function validateResponse(content: ExerciseContent, response: string): De
   });
 
   switch (content.type) {
-    case "reading_mcq": {
+    case "reading_mcq":
+    case "multiple_choice": {
       const idx = Number(text);
       checks.push({
         name: "option_selected",
@@ -92,7 +93,11 @@ export function matchAcceptedAnswer(
   }
   const r = normalizeAnswer(response);
   if (candidates.has(r)) return "exact";
-  const rNoAccent = stripAccents(r);
-  for (const c of candidates) if (stripAccents(c) === rNoAccent) return "accent_only";
+  // Punctuation (commas, question marks, quotes) is never what these items test: ignore it, keep accents and hyphens.
+  const bare = (x: string) => x.replace(/[,;:!?.«»"()…]/g, " ").replace(/\s+/g, " ").trim();
+  const rBare = bare(r);
+  for (const c of candidates) if (bare(c) === rBare) return "exact";
+  const rNoAccent = stripAccents(rBare);
+  for (const c of candidates) if (stripAccents(bare(c)) === rNoAccent) return "accent_only";
   return "none";
 }

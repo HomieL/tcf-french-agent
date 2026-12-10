@@ -12,6 +12,7 @@ const TYPE_LABEL: Record<string, string> = {
   translation: "Translation",
   sentence_correction: "Correction",
   reading_mcq: "Reading",
+  multiple_choice: "Multiple choice",
   short_writing: "Writing",
   reflection: "Reflection",
 };
@@ -117,7 +118,7 @@ export function ExerciseCard({ item, index, onChanged }: { item: SessionExercise
             void submit(awaitingRevision && feedback ? { parentAttemptId: feedback.attemptId } : {});
           }}
         >
-          {c.type === "reading_mcq" ? (
+          {c.type === "reading_mcq" || c.type === "multiple_choice" ? (
             <fieldset className="space-y-2">
               {c.options.map((o, i) => (
                 <label key={i} className="flex cursor-pointer items-center gap-3 rounded-lg border border-line px-3 py-2 hover:bg-surface-2">

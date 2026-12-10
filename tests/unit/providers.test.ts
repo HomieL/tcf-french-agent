@@ -31,6 +31,7 @@ const ITEM = {
   max_words: null,
   required_elements: [],
   hint: null,
+  explanation: null,
 };
 
 function fakeGemini(response: unknown) {

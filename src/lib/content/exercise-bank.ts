@@ -1,3 +1,4 @@
+import { CURRICULUM_BANK } from "@/lib/content/curriculum";
 import type { ExerciseContent } from "@/lib/domain/exercise";
 
 /**
@@ -7,7 +8,7 @@ import type { ExerciseContent } from "@/lib/domain/exercise";
 export interface BankExercise {
   id: string;
   concept: string;
-  cefrLevel: "A2" | "B1" | "B2";
+  cefrLevel: "A1" | "A2" | "B1" | "B2";
   difficulty: number;
   content: ExerciseContent;
 }
@@ -180,6 +181,11 @@ export const WRITING_BANK: BankExercise[] = [
   writing("wr3", "connecteurs_logiques", "B1", 0.6, "Êtes-vous pour ou contre le télétravail ? Donnez votre opinion avec deux arguments.", 60, 120, ["une opinion claire", "deux arguments", "au moins deux connecteurs logiques"]),
   writing("wr4", "si_clauses", "B1", 0.55, "Si vous pouviez vivre dans n'importe quelle ville du Canada, laquelle choisiriez-vous et pourquoi ?", 50, 90, ["une phrase avec si + imparfait", "une justification"]),
   writing("wr5", "imparfait_vs_pc", "B1", 0.55, "Décrivez un souvenir d'enfance : où étiez-vous, que faisiez-vous, et que s'est-il passé ?", 50, 100, ["le contexte à l'imparfait", "un événement au passé composé"]),
+  writing("wr7", "a1_se_presenter", "A1", 0.2, "Présentez-vous en quelques phrases : votre nom, votre pays d'origine, la ville où vous habitez et votre travail ou vos études.", 20, 50, ["votre nom", "votre pays ou votre ville", "votre travail ou vos études"]),
+  writing("wr8", "a1_possessifs", "A1", 0.25, "Présentez votre famille : qui sont les personnes de votre famille et comment sont-elles ?", 25, 60, ["au moins trois membres de la famille", "des adjectifs possessifs (mon, ma, mes…)", "un ou deux adjectifs pour décrire"]),
+  writing("wr9", "a1_pronominaux", "A1", 0.3, "Décrivez une journée normale : à quelle heure vous vous levez, ce que vous faites et à quelle heure vous vous couchez.", 30, 60, ["au moins deux verbes pronominaux", "des heures", "trois activités"]),
+  writing("wr10", "a1_passe_compose", "A1", 0.35, "Qu'est-ce que vous avez fait hier ? Racontez votre journée.", 30, 60, ["au moins trois verbes au passé composé", "un moment de la journée (le matin, le soir…)"]),
+  writing("wr11", "a2_courriel", "A2", 0.4, "Écrivez un court courriel à une collègue pour l'inviter à dîner (le midi) vendredi : proposez un lieu et une heure.", 40, 80, ["une formule pour commencer et pour finir", "le lieu et l'heure", "une question pour avoir sa réponse"]),
   writing("wr6", "subjonctif_present", "B1", 0.55, "Un ami arrive au Canada. Donnez-lui trois conseils avec « il faut que » ou « il est important que ».", 40, 80, ["trois conseils", "le subjonctif après il faut que / il est important que"]),
 ];
 
@@ -191,4 +197,4 @@ export const REFLECTION_CONTENT: ExerciseContent = {
   hint: null,
 };
 
-export const ALL_BANK = [...DRILL_BANK, ...READING_BANK, ...WRITING_BANK];
+export const ALL_BANK: BankExercise[] = [...DRILL_BANK, ...READING_BANK, ...WRITING_BANK, ...CURRICULUM_BANK];

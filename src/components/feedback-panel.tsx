@@ -39,7 +39,9 @@ export function FeedbackPanel({ fb, exerciseType }: { fb: AttemptFeedback; exerc
         <span className={`rounded-md px-2 py-0.5 font-medium ${toneClass}`} data-testid="verdict">
           {verdict.text}
         </span>
-        <span className="chip">{fb.evaluationSource === "deterministic" ? "Checked exactly" : "AI feedback"}</span>
+        <span className="chip">
+          {fb.evaluationSource !== "deterministic" ? "AI feedback" : fb.confidence !== null && fb.confidence < 1 ? "Answer key only" : "Checked exactly"}
+        </span>
         {fb.isRevision && <span className="chip">Revision</span>}
         {fb.evaluationSource === "llm" && fb.confidence !== null && fb.confidence < 0.6 && (
           <span className="chip border-warn text-warn" title="The evaluator was unsure. Treat this feedback as a suggestion.">
@@ -86,6 +88,13 @@ export function FeedbackPanel({ fb, exerciseType }: { fb: AttemptFeedback; exerc
       )}
       {fb.expectedAnswers && fb.isCorrect && fb.expectedAnswers.length > 1 && (
         <p className="text-muted">Also accepted: {fb.expectedAnswers.join(" / ")}</p>
+      )}
+
+      {fb.explanation && (
+        <p className="rounded-lg bg-surface-2 p-3" data-testid="explanation">
+          <span className="font-medium">Why: </span>
+          {fb.explanation}
+        </p>
       )}
 
       {fb.unsupportedClaimsDropped > 0 && (

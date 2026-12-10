@@ -5,7 +5,8 @@ export interface KnowledgePointSeed {
   title: string;
   category: "grammar" | "spelling" | "discourse" | "comprehension";
   skill: Skill;
-  cefrLevel: "A2" | "B1" | "B2";
+  /** Level as first written; the seeded level comes from where the learning path teaches it (content/knowledge.ts). */
+  cefrLevel: "A1" | "A2" | "B1" | "B2";
   ruleSummary: string;
   examples: string[];
 }

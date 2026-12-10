@@ -36,7 +36,8 @@ export async function getProgress(db: Db, userId: string, now = new Date()) {
     .innerJoin(masteryStates, and(eq(masteryStates.conceptKey, knowledgePoints.key), eq(masteryStates.userId, userId)))
     .orderBy(asc(knowledgePoints.key));
 
-  const conceptViews = concepts.map((c) => ({ ...c, estimate: summarize(c) }));
+  // Only practised concepts: with 60+ path concepts, unpractised priors would otherwise dominate every estimate.
+  const conceptViews = concepts.filter((c) => c.evidence > 0).map((c) => ({ ...c, estimate: summarize(c) }));
 
   const skills: SkillProgress[] = SKILLS.map((skill) => {
     const own = conceptViews.filter((c) => c.skill === skill);
@@ -78,7 +79,6 @@ export async function getProgress(db: Db, userId: string, now = new Date()) {
   const telemetry = await getTelemetry(db, userId, new Date(now.getTime() - 30 * 86_400_000));
 
   const weakest = [...conceptViews]
-    .filter((c) => c.evidence > 0)
     .sort((a, b) => a.estimate.mean - b.estimate.mean)
     .slice(0, 5);
 

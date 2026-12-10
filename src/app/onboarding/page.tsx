@@ -29,6 +29,7 @@ export default async function OnboardingPage() {
             nativeLanguages: profile.nativeLanguages,
             frenchExperience: profile.frenchExperience,
             skillConfidence: profile.skillConfidence,
+            startingLevel: profile.startingLevel as ProfileInput["startingLevel"],
           }
         }
       />

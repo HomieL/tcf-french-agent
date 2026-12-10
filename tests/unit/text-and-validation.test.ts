@@ -100,4 +100,12 @@ describe("matchAcceptedAnswer", () => {
     expect(matchAcceptedAnswer(fill, "sommes alles")).toBe("accent_only");
     expect(matchAcceptedAnswer(fill, "avons allé")).toBe("none");
   });
+  it("ignores punctuation differences but not hyphens or accents", () => {
+    const tr = { type: "translation" as const, instructions: "x", prompt: "Thank you, have a good day!", acceptedAnswers: ["Merci, bonne journée !"] };
+    expect(matchAcceptedAnswer(tr, "Merci bonne journée")).toBe("exact");
+    expect(matchAcceptedAnswer(tr, "Merci. Bonne journée.")).toBe("exact");
+    expect(matchAcceptedAnswer(tr, "Merci bonne journee")).toBe("accent_only");
+    const imp = { type: "fill_blank" as const, instructions: "x", prompt: "___ avant de l'envoyer.", acceptedAnswers: ["Montre-la-moi"] };
+    expect(matchAcceptedAnswer(imp, "Montre la moi")).toBe("none");
+  });
 });

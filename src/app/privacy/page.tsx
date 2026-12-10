@@ -31,7 +31,7 @@ export default function PrivacyPage() {
         <p>
           <strong className="text-text">Learning data:</strong> your profile answers (exam date, study time, languages, self-ratings), the
           exercises you were given, everything you write or answer, the errors found in your answers, your mastery estimates, review schedule,
-          and writing assessments.
+          your place on the learning path (which lessons you started and finished), and writing assessments.
         </p>
         <p>
           <strong className="text-text">AI usage records:</strong> for each AI request, its purpose, model, token counts, latency, cost, and
@@ -57,6 +57,11 @@ export default function PrivacyPage() {
           <strong className="text-text">Google (Gemini)</strong> may be used to generate practice exercises. Those requests contain only grammar
           topics, difficulty, and the app&apos;s own earlier prompts. <strong className="text-text">Nothing you write is ever sent to Gemini.</strong>{" "}
           Google may use exercise-generation requests to improve its products.
+        </p>
+        <p>
+          <strong className="text-text">Your browser&apos;s speech synthesis</strong> reads lesson examples aloud when you press a listen button.
+          Only the lesson&apos;s own text is spoken, never what you write. Some browsers use an online voice service for this (for example,
+          Chrome&apos;s Google voices), so that lesson text may leave your device through your browser.
         </p>
         <p>
           <strong className="text-text">Vercel</strong> hosts the website and <strong className="text-text">Neon</strong> hosts the database (United

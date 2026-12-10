@@ -1,7 +1,7 @@
 import { sql } from "drizzle-orm";
 import type { Db } from "./client";
 
-import { KNOWLEDGE_POINTS, KNOWLEDGE_POINT_PROVENANCE } from "@/lib/content/knowledge-points";
+import { ALL_KNOWLEDGE_POINTS } from "@/lib/content/knowledge";
 import { OFFICIAL_RULE_LIST } from "@/lib/content/official-rules";
 import { knowledgePoints, officialRules } from "./schema";
 
@@ -11,7 +11,7 @@ export async function seedReferenceData(db: Db): Promise<void> {
   await db
     .insert(knowledgePoints)
     .values(
-      KNOWLEDGE_POINTS.map((k) => ({
+      ALL_KNOWLEDGE_POINTS.map((k) => ({
         key: k.key,
         title: k.title,
         category: k.category,
@@ -20,7 +20,7 @@ export async function seedReferenceData(db: Db): Promise<void> {
         ruleSummary: k.ruleSummary,
         examples: k.examples,
         sourceType: "curated",
-        provenance: KNOWLEDGE_POINT_PROVENANCE,
+        provenance: k.provenance,
         version: 1,
       })),
     )

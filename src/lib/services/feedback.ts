@@ -29,6 +29,8 @@ export interface AttemptFeedback {
   errors: FeedbackError[];
   improvedVersion: string | null;
   expectedAnswers: string[] | null;
+  /** Curated explanation of the expected answer (lesson items), shown once the attempt is graded. */
+  explanation: string | null;
   /** false while the learner is invited to self-correct (corrections withheld). */
   revealed: boolean;
   canRevise: boolean;
@@ -40,7 +42,7 @@ export interface AttemptFeedback {
 export function expectedAnswersFor(content: ExerciseContent | null): string[] | null {
   if (!content) return null;
   if ("acceptedAnswers" in content) return content.acceptedAnswers;
-  if (content.type === "reading_mcq") return [content.options[content.correctOption]];
+  if (content.type === "reading_mcq" || content.type === "multiple_choice") return [content.options[content.correctOption]];
   return null;
 }
 
@@ -73,6 +75,7 @@ export function buildFeedback(
     })),
     improvedVersion: reveal ? (ev?.improvedVersion ?? null) : null,
     expectedAnswers: reveal && row.status === "applied" ? (opts.expectedOverride ?? expectedAnswersFor(content)) : null,
+    explanation: reveal && row.status === "applied" && content && "explanation" in content ? (content.explanation ?? null) : null,
     revealed: reveal,
     canRevise: opts.canRevise,
     isRevision: row.parentAttemptId !== null,

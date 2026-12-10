@@ -67,6 +67,7 @@ export default async function ProgressPage() {
 
       <section className="card space-y-3">
         <h2 className="font-semibold">Concepts</h2>
+        {p.concepts.length === 0 && <p className="text-sm text-muted">Concepts appear here once you have practised them.</p>}
         <div className="space-y-2">
           {p.concepts.map((c) => (
             <div key={c.key} className="grid grid-cols-1 gap-1 text-sm sm:grid-cols-[14rem_1fr] sm:items-center sm:gap-3" data-testid="concept-row">

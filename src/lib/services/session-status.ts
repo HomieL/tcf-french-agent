@@ -4,6 +4,7 @@ import type { Tx } from "@/lib/db/client";
 import { exercises, lessonSessions, reviewItems } from "@/lib/db/schema";
 import { assertSessionTransition } from "@/lib/domain/attempt-pipeline";
 import type { SessionStatus } from "@/lib/domain/types";
+import { completeLessonsInSession } from "./curriculum";
 
 /** Review items of the session already reviewed since the session was created. */
 export async function reviewedInSession(db: Tx, session: { plan: { blocks: { reviewItemIds?: string[] }[] }; createdAt: Date }) {
@@ -18,6 +19,7 @@ export async function reviewedInSession(db: Tx, session: { plan: { blocks: { rev
 
 /** Derive the session status from its items: in_progress after any activity, completed when all are done. */
 export async function refreshSessionStatus(db: Tx, sessionId: string, now: Date): Promise<SessionStatus | null> {
+  await completeLessonsInSession(db, sessionId, now);
   const [s] = await db.select().from(lessonSessions).where(eq(lessonSessions.id, sessionId));
   if (!s) return null;
   if (s.status === "completed" || s.status === "abandoned") return s.status;

@@ -17,7 +17,8 @@ export async function loadConceptStates(db: Tx, userId: string): Promise<Concept
       evidence: masteryStates.evidenceCount,
     })
     .from(knowledgePoints)
-    .innerJoin(masteryStates, and(eq(masteryStates.conceptKey, knowledgePoints.key), eq(masteryStates.userId, userId)))
+    // Left join: knowledge points added after the learner's profile was created have no mastery row yet.
+    .leftJoin(masteryStates, and(eq(masteryStates.conceptKey, knowledgePoints.key), eq(masteryStates.userId, userId)))
     .orderBy(asc(knowledgePoints.key));
 
   const recurring = await db
@@ -32,8 +33,8 @@ export async function loadConceptStates(db: Tx, userId: string): Promise<Concept
     title: r.title,
     category: r.category,
     cefrLevel: r.cefrLevel,
-    mean: summarize({ alpha: r.alpha, beta: r.beta }).mean,
-    evidence: r.evidence,
+    mean: summarize({ alpha: r.alpha ?? 1, beta: r.beta ?? 1 }).mean,
+    evidence: r.evidence ?? 0,
     recurringErrors: recurringBy.get(r.key) ?? 0,
   }));
 }
