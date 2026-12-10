@@ -168,3 +168,21 @@ describe("planner with a lesson", () => {
     expect(drill.rationale).toMatch(/Before the next lesson/);
   });
 });
+
+describe("source hygiene", () => {
+  it("no source, script or doc contains stray control characters (a backspace once replaced a regex \b)", async () => {
+    const { readdirSync, readFileSync, statSync } = await import("node:fs");
+    const { join } = await import("node:path");
+    const bad: string[] = [];
+    const walk = (dir: string) => {
+      for (const name of readdirSync(dir)) {
+        if (name === "node_modules" || name.startsWith(".") || name === "__pycache__") continue;
+        const p = join(dir, name);
+        if (statSync(p).isDirectory()) walk(p);
+        else if (/\.(ts|tsx|py|md|json|sql)$/.test(name) && /[\x07\x08\x0b\x0c]/.test(readFileSync(p, "utf8"))) bad.push(p);
+      }
+    };
+    for (const d of ["src", "scripts", "docs", "tests"]) walk(d);
+    expect(bad).toEqual([]);
+  });
+});

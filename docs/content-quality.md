@@ -117,9 +117,56 @@ within what the learner has met, with a margin.
 
 97.4% of the words have a native-speaker recording, and 92.4% have a reviewed example.
 
+## Grammar checker: LanguageTool
+
+LanguageTool 6.6 is an open-source, rule-based checker, so it gives a judgement independent of the AI reviews. It
+ran on a local server, because the public API forbids automated batch use. `scripts/quality/export_french.ts`
+exports every sentence the app presents as correct French, and `scripts/quality/languagetool.py` checks them:
+
+- lesson examples;
+- lesson answers (blanks filled in);
+- exercise-bank answers and reading passages;
+- writing prompts;
+- the example sentence of every word.
+
+The deliberately wrong sentences of "correct the error" items are left out.
+
+| Pass | Sentences | Flags |
+|---|---|---|
+| First | 7,729 | 217, in 210 sentences (2.7%) |
+| Final, after the fixes below | 7,698 | 195, in 189 sentences |
+
+Every flag was triaged by hand.
+
+**Real problems it found:**
+- **A broken exercise-bank item.** *« Je te ___ (envoyer) le document »* forces *te enverrai*: the answer must
+  elide, giving *t'enverrai*. The first rewrite, *« Je ___ »*, had the same flaw, which the second pass caught.
+  The item now uses a subject that does not elide. A new check (`forcesWrongElision`) blocks this pattern in the
+  lessons and the bank, and found no other case.
+- **16 word examples.** Spoken contractions shown as models (*T'as peur ?*, *T'es mon pote*), non-standard usage
+  (*j'ai été à la galerie*, *sans défenses*, *tout oreilles*), and odd or literary sentences. They are rejected in
+  `scripts/vocab/review/LT.json`.
+- **19 accepted answers that differed from another only in punctuation.** They added nothing, because the checker
+  ignores punctuation, and they showed weaker punctuation under "Also accepted". They were removed, and
+  `check-curriculum` now rejects them.
+- **A note inside French text.** *J'ai pas le temps. (informal speech)* put an English note into the French, which
+  the voice would read aloud. The note moved to the translation.
+
+**Final flags, all reviewed:**
+
+| Kind | Count | Verdict |
+|---|---|---|
+| Style and repetition rules (*pendant* → *durant*, *où* → *lequel*, numbers in letters, repetition across the batched sentences) | 143 | Not errors |
+| Place and personal names flagged as spelling (*Moncton*, *Gagnon*) | 18 | Not errors |
+| Optional commas | 12 | Not errors |
+| Grammar rules | 22 | No errors left. One is deliberate: *J'ai pas le temps* is an example of informal speech, labelled as such. The other 21 are false positives, for example *si + imparfait → conditionnel* read as a future, *Il a témoigné.*, *Mieux vaut renoncer.* |
+
+**A pipeline bug found by the same audit.** A scan for stray control characters showed that the vulgar-gloss
+filter in `build_vocab.py` contained a literal backspace character instead of the regex `\b`. As a result, it had
+never matched anything. The reviews had already caught every such gloss: fixing the filter changed no output, and
+a unit test checks for offensive glosses.
+
 ## Not done yet
 
-- **Grammar-checker pass.** A local LanguageTool server would check every French sentence independently. It needs
-  approval to run downloaded code. The public API's terms forbid automated batch use.
-- **Teacher review** (#34). All of the review so far is automated.
+- **Teacher review** (#34). Apart from the rule-based LanguageTool pass, all review so far is automated.
 - **Spoken French.** The corpora are written texts. Listening material needs its own yardstick.

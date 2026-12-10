@@ -1,0 +1,45 @@
+{
+ "_doc": "Examples rejected after the LanguageTool pass (scripts/quality/languagetool.py): spoken contractions shown as models (T'as, T'es), non-standard usage (j'ai été à, sans défenses, tout oreilles), odd or literary sentences.",
+ "gloss": {},
+ "gender": {},
+ "display": {},
+ "level": {},
+ "pos": {},
+ "drop": [],
+ "dropExample": {
+  "peur": [
+   1617512
+  ],
+  "assez": [
+   1112206
+  ],
+  "mec": [
+   1112189
+  ],
+  "oreille": [
+   13625299
+  ],
+  "allô": [
+   3702
+  ],
+  "galerie": [
+   4595585
+  ],
+  "défense": [
+   4681716,
+   1838887
+  ],
+  "sécher": [
+   4426376
+  ],
+  "sagesse": [
+   12886951
+  ],
+  "pote": [
+   14065187
+  ],
+  "nécessité": [
+   1727058
+  ]
+ }
+}

@@ -6,6 +6,11 @@ import type { Unit } from "./types";
 
 const KEY = /^[a-z][a-z0-9_]*$/;
 
+/** A blank right after je/te/me/se/le/la/de/ne/que with an answer starting with a vowel forces a non-elided form. */
+export function forcesWrongElision(prompt: string, answers: string[]): boolean {
+  return /(?:^|[\s'’(])(je|te|me|se|le|la|de|ne|que)\s+___/i.test(prompt) && answers.some((a) => /^[aeiouyéèêâîôûh]/i.test(a.trim()));
+}
+
 /**
  * Structural checks on the curriculum. They cannot judge the French; they catch the mistakes that
  * would break an exercise or mislead a learner (an answer that is not among the options, a "wrong"
@@ -63,9 +68,14 @@ export function checkCurriculum(units: Unit[]): string[] {
           const answers = p.answers.map(normalizeAnswer);
           if (answers.some((a) => a === "")) problems.push(`${pat}: empty answer`);
           if (new Set(answers).size !== answers.length) problems.push(`${pat}: duplicate answers`);
+          // The checker ignores punctuation, so these add nothing and show weaker punctuation under "Also accepted".
+          const bare = answers.map((a) => a.replace(/[,;:!?.«»"()…]/g, " ").replace(/\s+/g, " ").trim());
+          if (new Set(bare).size !== bare.length) problems.push(`${pat}: answers that differ only in punctuation: ${p.answers.join(" | ")}`);
+          if (p.answers.some((a) => /\S'\s/.test(a))) problems.push(`${pat}: space after an apostrophe`);
           if (p.kind === "fill" && (p.prompt.match(/___/g) ?? []).length !== 1) problems.push(`${pat}: fill prompt needs exactly one ___`);
           if (p.kind === "correct" && answers.includes(normalizeAnswer(p.prompt))) problems.push(`${pat}: the sentence to correct is already an accepted answer`);
           if (p.kind === "fill" && p.answers.some((a) => a.includes("___"))) problems.push(`${pat}: answer contains ___`);
+          if (p.kind === "fill" && forcesWrongElision(p.prompt, p.answers)) problems.push(`${pat}: the blank follows a word that must elide before the answer (« te enverrai »)`);
         }
       });
     }
