@@ -39,6 +39,9 @@ Server errors are recorded in the `app_errors` table (no request headers or bodi
 `DATABASE_URL=... npm run errors -- 24` (last 24 hours, grouped by route and message).
 Learner problem reports (from "Report a problem" / "Report wrong feedback"): `DATABASE_URL=... npm run feedback -- 7`
 (last 7 days; wrong-feedback reports print the exercise, the answer and how it was graded).
+Activation and retention: `DATABASE_URL=... npm run metrics -- 28` (learners who started in the last 28 days;
+`--json` for machine-readable output). Computed from the learner tables, so there is no tracking to install;
+definitions are in `src/lib/domain/product-metrics.ts`.
 
 Real model calls are capped per user and globally per day; past a cap, requests fall back to mock feedback
 instead of failing. Guest creation is rate-limited per IP.
