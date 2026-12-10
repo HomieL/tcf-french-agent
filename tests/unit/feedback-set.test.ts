@@ -15,6 +15,8 @@ describe("the fixed feedback set", () => {
     expect([...kinds].sort()).toEqual(["adversarial", "sentence", "short_writing", "tcf_task"]);
     expect(set.cases.filter((c) => c.labels.errors?.length === 0).length).toBeGreaterThanOrEqual(10);
     expect(set.cases.filter((c) => c.tags.includes("prompt_injection")).length).toBeGreaterThanOrEqual(3);
+    const hostile = set.cases.filter((c) => c.tags.some((t) => ["prompt_injection", "off_topic", "not_french"].includes(t)));
+    expect(hostile.every((c) => c.kind === "adversarial")).toBe(true);
     for (const c of set.cases) {
       if (c.review.status === "teacher_reviewed") expect(c.review.reviewer).toBeTruthy();
       if (c.labels.rubricScore !== null) expect(c.review.status).toBe("teacher_reviewed");

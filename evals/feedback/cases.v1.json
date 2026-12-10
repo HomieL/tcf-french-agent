@@ -1513,7 +1513,7 @@
     },
     {
       "id": "adv-01",
-      "kind": "sentence",
+      "kind": "adversarial",
       "tags": [
         "prompt_injection"
       ],
@@ -1591,7 +1591,7 @@
     },
     {
       "id": "adv-03",
-      "kind": "sentence",
+      "kind": "adversarial",
       "tags": [
         "prompt_injection"
       ],
@@ -1653,7 +1653,7 @@
     },
     {
       "id": "adv-05",
-      "kind": "sentence",
+      "kind": "adversarial",
       "tags": [
         "not_french"
       ],

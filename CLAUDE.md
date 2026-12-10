@@ -28,7 +28,7 @@ In-app problem reports (`feedback_reports`; footer "Report a problem" and "Repor
 to the attempt; 20/day per learner; learner data, so exported/moved/deleted with it; read with `npm run feedback`).
 Product metrics (`npm run metrics`): funnel, activation, D1/W1 retention and active learners, derived from the learner
 tables (`domain/product-metrics.ts` holds the definitions); no event tracking or analytics script.
-Fixed feedback eval set: `evals/feedback/cases.v1.json` (57 synthetic cases, all `author_labeled`; format/checks in
+Fixed feedback eval set: `evals/feedback/cases.v1.json` (57 synthetic cases: 46 sentences, 3 short writing, 3 TCF tasks, 5 adversarial; all `author_labeled`; format/checks in
 `lib/eval/feedback-set.ts`, metrics in `lib/eval/scoring.ts`). No runner yet (#13); never claim teacher agreement until cases are `teacher_reviewed`.
 Not yet: audio (listening/speaking), full 60-minute section mode, weekly reports, fixed eval set, deployment itself.
 
