@@ -55,7 +55,7 @@ GRAMMAR_WORDS = {"ne", "pas", "plus", "si", "non", "oui", "y", "en", "là", "ici
                  "malgré", "selon", "puis", "donc", "car", "ensuite", "enfin", "dessus", "dessous", "dedans", "dehors"}
 # Vulgar or offensive words never become cards (film subtitles are full of them), and glosses drop vulgar English.
 WORD_BLOCKLIST = BLOCKLIST | {"gueule", "connerie", "flic", "fric", "emmerder", "chiant", "foutu", "bordel", "baiser", "branler", "nichon"}
-VULGAR_EN = re.compile(r"(fuck|shit|cunt|dick|cock|pussy|bitch|whore|bastard|asshole|slut|nigg|fag)", re.I)
+VULGAR_EN = re.compile(r"\b(fuck|shit|cunt|dick|cock|pussy|bitch|whore|bastard|asshole|slut|nigg|fag)", re.I)
 
 WORD_RE = re.compile(r"[a-zàâäçéèêëîïôöûùüÿœæ]+(?:-[a-zàâäçéèêëîïôöûùüÿœæ]+)*")
 

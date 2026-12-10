@@ -335,11 +335,7 @@ export const A1_PART2: Unit[] = [
           {
             kind: "translate",
             prompt: "Is there a pharmacy near here?",
-            answers: [
-              "Est-ce qu'il y a une pharmacie près d'ici ?",
-              "Il y a une pharmacie près d'ici ?",
-              "Y a-t-il une pharmacie près d'ici ?",
-            ],
+            answers: ["Est-ce qu'il y a une pharmacie près d'ici ?", "Il y a une pharmacie près d'ici ?", "Y a-t-il une pharmacie près d'ici ?"],
             explanation: "Is there = Est-ce qu'il y a (or il y a with a rising voice); near here = près d'ici.",
           },
           {
@@ -579,16 +575,7 @@ export const A1_PART2: Unit[] = [
           {
             kind: "translate",
             prompt: "Can you repeat, please? (formal you)",
-            answers: [
-              "Pouvez-vous répéter, s'il vous plaît ?",
-              "Pouvez-vous répéter s'il vous plaît ?",
-              "Est-ce que vous pouvez répéter, s'il vous plaît ?",
-              "Est-ce que vous pouvez répéter s'il vous plaît ?",
-              "Vous pouvez répéter, s'il vous plaît ?",
-              "Vous pouvez répéter s'il vous plaît ?",
-              "Pourriez-vous répéter, s'il vous plaît ?",
-              "Pourriez-vous répéter s'il vous plaît ?",
-            ],
+            answers: ["Pouvez-vous répéter, s'il vous plaît ?", "Est-ce que vous pouvez répéter, s'il vous plaît ?", "Vous pouvez répéter, s'il vous plaît ?", "Pourriez-vous répéter, s'il vous plaît ?"],
             explanation: "Can you = pouvez-vous (or est-ce que vous pouvez) + infinitive. With vous, please is s'il vous plaît.",
           },
         ],
@@ -693,30 +680,13 @@ export const A1_PART2: Unit[] = [
           {
             kind: "translate",
             prompt: "I would like a tea, please.",
-            answers: [
-              "Je voudrais un thé, s'il vous plaît.",
-              "Je voudrais un thé s'il vous plaît.",
-              "J'aimerais un thé, s'il vous plaît.",
-              "J'aimerais un thé s'il vous plaît.",
-            ],
+            answers: ["Je voudrais un thé, s'il vous plaît.", "J'aimerais un thé, s'il vous plaît."],
             explanation: "I would like = je voudrais. To a server, please = s'il vous plaît.",
           },
           {
             kind: "translate",
             prompt: "Can I pay in cash?",
-            answers: [
-              "Est-ce que je peux payer comptant ?",
-              "Je peux payer comptant ?",
-              "Puis-je payer comptant ?",
-              "Est-ce que je peux payer en argent comptant ?",
-              "Je peux payer en argent comptant ?",
-              "Est-ce que je peux payer en espèces ?",
-              "Je peux payer en espèces ?",
-              "Puis-je payer en espèces ?",
-              "Est-ce que je peux payer en liquide ?",
-              "Je peux payer en liquide ?",
-              "Puis-je payer en liquide ?",
-            ],
+            answers: ["Est-ce que je peux payer comptant ?", "Je peux payer comptant ?", "Puis-je payer comptant ?", "Est-ce que je peux payer en argent comptant ?", "Je peux payer en argent comptant ?", "Est-ce que je peux payer en espèces ?", "Je peux payer en espèces ?", "Puis-je payer en espèces ?", "Est-ce que je peux payer en liquide ?", "Je peux payer en liquide ?", "Puis-je payer en liquide ?"],
             explanation: "Can I = est-ce que je peux + infinitive. In cash = comptant in Canada, en espèces or en liquide in France.",
           },
         ],
@@ -823,11 +793,7 @@ export const A1_PART2: Unit[] = [
           {
             kind: "translate",
             prompt: "I would like some cheese and a bottle of water.",
-            answers: [
-              "Je voudrais du fromage et une bouteille d'eau.",
-              "J'aimerais du fromage et une bouteille d'eau.",
-              "Je veux du fromage et une bouteille d'eau.",
-            ],
+            answers: ["Je voudrais du fromage et une bouteille d'eau.", "J'aimerais du fromage et une bouteille d'eau.", "Je veux du fromage et une bouteille d'eau."],
             explanation: "Some cheese = du fromage (le fromage is masculine). A bottle of water = une bouteille d'eau: after a quantity, de alone, d' before a vowel.",
           },
         ],
@@ -917,7 +883,7 @@ export const A1_PART2: Unit[] = [
           {
             kind: "correct",
             prompt: "Ce hiver, il faut acheter des bottes.",
-            answers: ["Cet hiver, il faut acheter des bottes.", "Cet hiver il faut acheter des bottes."],
+            answers: ["Cet hiver, il faut acheter des bottes."],
             explanation: "L'hiver is masculine and starts with a silent h, so ce becomes cet: cet hiver.",
           },
           {
@@ -929,14 +895,7 @@ export const A1_PART2: Unit[] = [
           {
             kind: "translate",
             prompt: "This sweater is expensive.",
-            answers: [
-              "Ce chandail est cher.",
-              "Ce pull est cher.",
-              "Ce chandail coûte cher.",
-              "Ce pull coûte cher.",
-              "Ce chandail-ci est cher.",
-              "Ce pull-ci est cher.",
-            ],
+            answers: ["Ce chandail est cher.", "Ce pull est cher.", "Ce chandail coûte cher.", "Ce pull coûte cher.", "Ce chandail-ci est cher.", "Ce pull-ci est cher."],
             explanation: "Le chandail (Québec) and le pull (France) are masculine, so this = ce. Cher agrees too: masculine singular.",
           },
           {
@@ -1067,12 +1026,7 @@ export const A1_PART2: Unit[] = [
           {
             kind: "translate",
             prompt: "What time do you go to bed? (informal you)",
-            answers: [
-              "Tu te couches à quelle heure ?",
-              "À quelle heure tu te couches ?",
-              "À quelle heure est-ce que tu te couches ?",
-              "À quelle heure te couches-tu ?",
-            ],
+            answers: ["Tu te couches à quelle heure ?", "À quelle heure tu te couches ?", "À quelle heure est-ce que tu te couches ?", "À quelle heure te couches-tu ?"],
             explanation: "To go to bed = se coucher; with tu: tu te couches. What time = à quelle heure.",
           },
         ],
@@ -1282,7 +1236,7 @@ export const A1_PART2: Unit[] = [
           {
             kind: "correct",
             prompt: "En printemps, il pleut beaucoup à Vancouver.",
-            answers: ["Au printemps, il pleut beaucoup à Vancouver.", "Au printemps il pleut beaucoup à Vancouver."],
+            answers: ["Au printemps, il pleut beaucoup à Vancouver."],
             explanation: "Printemps starts with a consonant, so it takes au: au printemps.",
           },
           {
@@ -1384,7 +1338,7 @@ export const A1_PART2: Unit[] = [
           {
             kind: "correct",
             prompt: "La semaine prochaine, je vais travaille à la maison.",
-            answers: ["La semaine prochaine, je vais travailler à la maison.", "La semaine prochaine je vais travailler à la maison."],
+            answers: ["La semaine prochaine, je vais travailler à la maison."],
             explanation: "After aller, the second verb stays in the infinitive: je vais travailler.",
           },
           {
@@ -1396,14 +1350,7 @@ export const A1_PART2: Unit[] = [
           {
             kind: "translate",
             prompt: "I'm going to take the TCF next year.",
-            answers: [
-              "Je vais passer le TCF l'année prochaine.",
-              "L'année prochaine, je vais passer le TCF.",
-              "L'année prochaine je vais passer le TCF.",
-              "Je vais passer le TCF l'an prochain.",
-              "L'an prochain, je vais passer le TCF.",
-              "L'an prochain je vais passer le TCF.",
-            ],
+            answers: ["Je vais passer le TCF l'année prochaine.", "L'année prochaine, je vais passer le TCF.", "Je vais passer le TCF l'an prochain.", "L'an prochain, je vais passer le TCF."],
             explanation: "Near future = je vais + infinitive. To take an exam = passer un examen; next year = l'année prochaine.",
           },
           {
@@ -1528,7 +1475,7 @@ export const A1_PART2: Unit[] = [
           {
             kind: "correct",
             prompt: "Hier, j'ai parler avec mon patron.",
-            answers: ["Hier, j'ai parlé avec mon patron.", "Hier j'ai parlé avec mon patron."],
+            answers: ["Hier, j'ai parlé avec mon patron."],
             explanation: "After avoir comes the past participle, which ends in -é for -er verbs: j'ai parlé, not the infinitive parler.",
           },
           {

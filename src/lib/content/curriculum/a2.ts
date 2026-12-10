@@ -107,13 +107,7 @@ export const A2_UNITS: Unit[] = [
           {
             kind: "translate",
             prompt: "My brother came home at midnight.",
-            answers: [
-              "Mon frère est rentré à minuit.",
-              "Mon frère est revenu à minuit.",
-              "Mon frère est rentré à la maison à minuit.",
-              "Mon frère est revenu à la maison à minuit.",
-              "Mon frère est rentré chez lui à minuit.",
-            ],
+            answers: ["Mon frère est rentré à minuit.", "Mon frère est revenu à minuit.", "Mon frère est rentré à la maison à minuit.", "Mon frère est revenu à la maison à minuit.", "Mon frère est rentré chez lui à minuit."],
             explanation: "Rentrer (to come home) and revenir (to come back) take être: mon frère est rentré. Masculine singular subject, so no ending.",
           },
           {
@@ -223,10 +217,7 @@ export const A2_UNITS: Unit[] = [
           {
             kind: "translate",
             prompt: "The apartment was cold and there was no elevator.",
-            answers: [
-              "L'appartement était froid et il n'y avait pas d'ascenseur.",
-              "Il faisait froid dans l'appartement et il n'y avait pas d'ascenseur.",
-            ],
+            answers: ["L'appartement était froid et il n'y avait pas d'ascenseur.", "Il faisait froid dans l'appartement et il n'y avait pas d'ascenseur."],
             explanation: "A description in the past uses the imparfait: était, il y avait. After the negation, un becomes de: pas d'ascenseur.",
           },
           {
@@ -329,12 +320,7 @@ export const A2_UNITS: Unit[] = [
           {
             kind: "translate",
             prompt: "Nobody called this morning.",
-            answers: [
-              "Personne n'a appelé ce matin.",
-              "Personne n'a téléphoné ce matin.",
-              "Ce matin, personne n'a appelé.",
-              "Ce matin, personne n'a téléphoné.",
-            ],
+            answers: ["Personne n'a appelé ce matin.", "Personne n'a téléphoné ce matin.", "Ce matin, personne n'a appelé.", "Ce matin, personne n'a téléphoné."],
             explanation: "Personne can be the subject. Ne still comes before the verb, and there is no pas: personne n'a appelé.",
           },
           {
@@ -448,17 +434,7 @@ export const A2_UNITS: Unit[] = [
           {
             kind: "translate",
             prompt: "How long have you been working here?",
-            answers: [
-              "Depuis combien de temps travaillez-vous ici ?",
-              "Depuis combien de temps est-ce que vous travaillez ici ?",
-              "Vous travaillez ici depuis combien de temps ?",
-              "Depuis combien de temps travailles-tu ici ?",
-              "Depuis combien de temps est-ce que tu travailles ici ?",
-              "Depuis combien de temps tu travailles ici ?",
-              "Tu travailles ici depuis combien de temps ?",
-              "Ça fait combien de temps que vous travaillez ici ?",
-              "Ça fait combien de temps que tu travailles ici ?",
-            ],
+            answers: ["Depuis combien de temps travaillez-vous ici ?", "Depuis combien de temps est-ce que vous travaillez ici ?", "Vous travaillez ici depuis combien de temps ?", "Depuis combien de temps travailles-tu ici ?", "Depuis combien de temps est-ce que tu travailles ici ?", "Depuis combien de temps tu travailles ici ?", "Tu travailles ici depuis combien de temps ?", "Ça fait combien de temps que vous travaillez ici ?", "Ça fait combien de temps que tu travailles ici ?"],
             explanation: "The person still works here, so French uses depuis combien de temps with the present tense: travaillez-vous / tu travailles. Ça fait combien de temps que… is also very common in speech.",
           },
           {
@@ -573,23 +549,13 @@ export const A2_UNITS: Unit[] = [
           {
             kind: "translate",
             prompt: "The rent is expensive but the neighbourhood is quiet.",
-            answers: [
-              "Le loyer est cher, mais le quartier est calme.",
-              "Le loyer est cher mais le quartier est calme.",
-              "Le loyer est cher, mais le quartier est tranquille.",
-              "Le loyer est cher mais le quartier est tranquille.",
-            ],
+            answers: ["Le loyer est cher, mais le quartier est calme.", "Le loyer est cher, mais le quartier est tranquille."],
             explanation: "Loyer and quartier are masculine, so cher and calme / tranquille stay in the masculine form.",
           },
           {
             kind: "translate",
             prompt: "My sister lives in a new building.",
-            answers: [
-              "Ma sœur habite dans un nouvel immeuble.",
-              "Ma sœur vit dans un nouvel immeuble.",
-              "Ma sœur habite dans un immeuble neuf.",
-              "Ma sœur vit dans un immeuble neuf.",
-            ],
+            answers: ["Ma sœur habite dans un nouvel immeuble.", "Ma sœur vit dans un nouvel immeuble.", "Ma sœur habite dans un immeuble neuf.", "Ma sœur vit dans un immeuble neuf."],
             explanation: "Immeuble is masculine and starts with a vowel, so nouveau becomes nouvel before it. Un immeuble neuf (brand new) is also correct; neuf goes after the noun.",
           },
           {
@@ -826,11 +792,7 @@ export const A2_UNITS: Unit[] = [
           {
             kind: "translate",
             prompt: "I would like something for a sore throat.",
-            answers: [
-              "Je voudrais quelque chose contre le mal de gorge.",
-              "Je voudrais quelque chose pour le mal de gorge.",
-              "Je voudrais quelque chose pour la gorge.",
-            ],
+            answers: ["Je voudrais quelque chose contre le mal de gorge.", "Je voudrais quelque chose pour le mal de gorge.", "Je voudrais quelque chose pour la gorge."],
             explanation: "Je voudrais is the polite way to ask. For a problem, use contre (against) or pour; a sore throat = le mal de gorge.",
           },
           {
@@ -939,12 +901,7 @@ export const A2_UNITS: Unit[] = [
           {
             kind: "translate",
             prompt: "I am going to call her tomorrow.",
-            answers: [
-              "Je vais l'appeler demain.",
-              "Je vais lui téléphoner demain.",
-              "Demain, je vais l'appeler.",
-              "Demain, je vais lui téléphoner.",
-            ],
+            answers: ["Je vais l'appeler demain.", "Je vais lui téléphoner demain.", "Demain, je vais l'appeler.", "Demain, je vais lui téléphoner."],
             explanation: "Appeler takes a direct pronoun (l'), téléphoner à an indirect one (lui). Either way, the pronoun goes before the infinitive.",
           },
           {
@@ -1049,16 +1006,7 @@ export const A2_UNITS: Unit[] = [
           {
             kind: "translate",
             prompt: "We went there yesterday.",
-            answers: [
-              "Nous y sommes allés hier.",
-              "Nous y sommes allées hier.",
-              "On y est allés hier.",
-              "On y est allées hier.",
-              "On y est allé hier.",
-              "Hier, nous y sommes allés.",
-              "Hier, nous y sommes allées.",
-              "Hier, on y est allés.",
-            ],
+            answers: ["Nous y sommes allés hier.", "Nous y sommes allées hier.", "On y est allés hier.", "On y est allées hier.", "On y est allé hier.", "Hier, nous y sommes allés.", "Hier, nous y sommes allées.", "Hier, on y est allés."],
             explanation: "There = y, placed before the helper in the passé composé. Aller takes être, so the participle agrees: allés (allées for women).",
           },
           {
@@ -1298,21 +1246,13 @@ export const A2_UNITS: Unit[] = [
           {
             kind: "translate",
             prompt: "If I were you, I would ask for a raise.",
-            answers: [
-              "À ta place, je demanderais une augmentation.",
-              "À votre place, je demanderais une augmentation.",
-              "À ta place, je demanderais une augmentation de salaire.",
-              "À votre place, je demanderais une augmentation de salaire.",
-            ],
+            answers: ["À ta place, je demanderais une augmentation.", "À votre place, je demanderais une augmentation.", "À ta place, je demanderais une augmentation de salaire.", "À votre place, je demanderais une augmentation de salaire."],
             explanation: "If I were you = à ta place (tu) or à votre place (vous). I would ask = je demanderais, with the -rais ending.",
           },
           {
             kind: "translate",
             prompt: "You must not use your phone during the meeting. (use vous)",
-            answers: [
-              "Vous ne devez pas utiliser votre téléphone pendant la réunion.",
-              "Il ne faut pas utiliser votre téléphone pendant la réunion.",
-            ],
+            answers: ["Vous ne devez pas utiliser votre téléphone pendant la réunion.", "Il ne faut pas utiliser votre téléphone pendant la réunion."],
             explanation: "Must not = ne pas devoir (vous ne devez pas) or il ne faut pas, followed by the infinitive. During = pendant.",
           },
           {
@@ -1478,12 +1418,7 @@ export const A2_UNITS: Unit[] = [
           {
             kind: "translate",
             prompt: "Please note that the office will be closed on Friday.",
-            answers: [
-              "Veuillez noter que le bureau sera fermé vendredi.",
-              "Veuillez noter que le bureau sera fermé ce vendredi.",
-              "Prenez note que le bureau sera fermé vendredi.",
-              "Prenez note que le bureau sera fermé ce vendredi.",
-            ],
+            answers: ["Veuillez noter que le bureau sera fermé vendredi.", "Veuillez noter que le bureau sera fermé ce vendredi.", "Prenez note que le bureau sera fermé vendredi.", "Prenez note que le bureau sera fermé ce vendredi."],
             explanation: "Veuillez noter que (or prenez note que, common in Canada) is the formal way to start an information notice. Will be = sera.",
           },
         ],
@@ -1690,25 +1625,13 @@ export const A2_UNITS: Unit[] = [
           {
             kind: "translate",
             prompt: "Could you send me the schedule, please?",
-            answers: [
-              "Pourriez-vous m'envoyer l'horaire, s'il vous plaît ?",
-              "Pouvez-vous m'envoyer l'horaire, s'il vous plaît ?",
-              "Est-ce que vous pourriez m'envoyer l'horaire, s'il vous plaît ?",
-              "Est-ce que vous pouvez m'envoyer l'horaire, s'il vous plaît ?",
-              "Pourrais-tu m'envoyer l'horaire, s'il te plaît ?",
-              "Peux-tu m'envoyer l'horaire, s'il te plaît ?",
-              "Est-ce que tu peux m'envoyer l'horaire, s'il te plaît ?",
-              "Tu peux m'envoyer l'horaire, s'il te plaît ?",
-            ],
+            answers: ["Pourriez-vous m'envoyer l'horaire, s'il vous plaît ?", "Pouvez-vous m'envoyer l'horaire, s'il vous plaît ?", "Est-ce que vous pourriez m'envoyer l'horaire, s'il vous plaît ?", "Est-ce que vous pouvez m'envoyer l'horaire, s'il vous plaît ?", "Pourrais-tu m'envoyer l'horaire, s'il te plaît ?", "Peux-tu m'envoyer l'horaire, s'il te plaît ?", "Est-ce que tu peux m'envoyer l'horaire, s'il te plaît ?", "Tu peux m'envoyer l'horaire, s'il te plaît ?"],
             explanation: "Pourriez-vous (could you) is the polite request; pouvez-vous and the tu forms are also correct. Me becomes m' before envoyer, and it goes before the infinitive.",
           },
           {
             kind: "correct",
             prompt: "Bonjour Monsieur Gagnon, merci pour ton message et bonne journée.",
-            answers: [
-              "Bonjour Monsieur Gagnon, merci pour votre message et bonne journée.",
-              "Bonjour Monsieur Gagnon, merci de votre message et bonne journée.",
-            ],
+            answers: ["Bonjour Monsieur Gagnon, merci pour votre message et bonne journée.", "Bonjour Monsieur Gagnon, merci de votre message et bonne journée."],
             explanation: "The message is formal (Bonjour Monsieur + last name), so use vous everywhere: votre message, not ton message.",
           },
         ],
@@ -1809,12 +1732,7 @@ export const A2_UNITS: Unit[] = [
           {
             kind: "translate",
             prompt: "I'm staying home because I'm sick.",
-            answers: [
-              "Je reste à la maison parce que je suis malade.",
-              "Je reste chez moi parce que je suis malade.",
-              "Je reste à la maison car je suis malade.",
-              "Je reste chez moi car je suis malade.",
-            ],
+            answers: ["Je reste à la maison parce que je suis malade.", "Je reste chez moi parce que je suis malade.", "Je reste à la maison car je suis malade.", "Je reste chez moi car je suis malade."],
             explanation: "Because = parce que (or car in writing). Staying home = rester à la maison or rester chez moi.",
           },
           {

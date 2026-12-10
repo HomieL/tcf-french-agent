@@ -203,12 +203,7 @@ export const A1_PART1: Unit[] = [
           {
             kind: "translate",
             prompt: "Thank you very much, have a good day!",
-            answers: [
-              "Merci beaucoup, bonne journée !",
-              "Merci beaucoup et bonne journée !",
-              "Merci beaucoup ! Bonne journée !",
-              "Merci beaucoup. Bonne journée !",
-            ],
+            answers: ["Merci beaucoup, bonne journée !", "Merci beaucoup et bonne journée !"],
             explanation: "Thank you very much = merci beaucoup; have a good day = bonne journée.",
           },
         ],
@@ -320,11 +315,7 @@ export const A1_PART1: Unit[] = [
           {
             kind: "translate",
             prompt: "My name is Sofia and I come from Brazil.",
-            answers: [
-              "Je m'appelle Sofia et je viens du Brésil.",
-              "Je m'appelle Sofia, et je viens du Brésil.",
-              "Je m'appelle Sofia et je suis du Brésil.",
-            ],
+            answers: ["Je m'appelle Sofia et je viens du Brésil.", "Je m'appelle Sofia et je suis du Brésil."],
             explanation: "My name is = je m'appelle; I come from = je viens de, which becomes du with a masculine country like le Brésil.",
             hint: "Brazil = le Brésil, so from Brazil = du Brésil.",
           },
@@ -1068,7 +1059,7 @@ export const A1_PART1: Unit[] = [
           { fr: "Je n'ai pas d'enfants.", en: "I don't have children." },
           { fr: "Elle n'aime pas le froid.", en: "She doesn't like the cold." },
           { fr: "Ce n'est pas un problème.", en: "It's not a problem." },
-          { fr: "J'ai pas le temps. (informal speech)", en: "I don't have time." },
+          { fr: "J'ai pas le temps.", en: "I don't have time. (informal speech: written French keeps ne)" },
         ],
         vocabulary: [
           { fr: "ne … pas", en: "not" },
@@ -1132,12 +1123,7 @@ export const A1_PART1: Unit[] = [
           {
             kind: "translate",
             prompt: "We don't speak English.",
-            answers: [
-              "Nous ne parlons pas anglais.",
-              "On ne parle pas anglais.",
-              "Nous ne parlons pas l'anglais.",
-              "On ne parle pas l'anglais.",
-            ],
+            answers: ["Nous ne parlons pas anglais.", "On ne parle pas anglais.", "Nous ne parlons pas l'anglais.", "On ne parle pas l'anglais."],
             explanation: "Ne... pas goes around the verb: nous ne parlons pas, or on ne parle pas in everyday speech.",
           },
           {
@@ -1245,14 +1231,7 @@ export const A1_PART1: Unit[] = [
           {
             kind: "translate",
             prompt: "Do you speak French? (use vous)",
-            answers: [
-              "Vous parlez français ?",
-              "Est-ce que vous parlez français ?",
-              "Parlez-vous français ?",
-              "Vous parlez le français ?",
-              "Est-ce que vous parlez le français ?",
-              "Parlez-vous le français ?",
-            ],
+            answers: ["Vous parlez français ?", "Est-ce que vous parlez français ?", "Parlez-vous français ?", "Vous parlez le français ?", "Est-ce que vous parlez le français ?", "Parlez-vous le français ?"],
             explanation: "Intonation, est-ce que or inversion are all correct. There is no word for do.",
           },
           {
@@ -1365,16 +1344,7 @@ export const A1_PART1: Unit[] = [
           {
             kind: "translate",
             prompt: "I have an appointment on Tuesday at 10 a.m.",
-            answers: [
-              "J'ai un rendez-vous mardi à 10 h.",
-              "J'ai un rendez-vous mardi à dix heures.",
-              "J'ai un rendez-vous mardi à 10 h du matin.",
-              "J'ai un rendez-vous mardi à dix heures du matin.",
-              "J'ai rendez-vous mardi à 10 h.",
-              "J'ai rendez-vous mardi à dix heures.",
-              "J'ai rendez-vous mardi à 10 h du matin.",
-              "J'ai rendez-vous mardi à dix heures du matin.",
-            ],
+            answers: ["J'ai un rendez-vous mardi à 10 h.", "J'ai un rendez-vous mardi à dix heures.", "J'ai un rendez-vous mardi à 10 h du matin.", "J'ai un rendez-vous mardi à dix heures du matin.", "J'ai rendez-vous mardi à 10 h.", "J'ai rendez-vous mardi à dix heures.", "J'ai rendez-vous mardi à 10 h du matin.", "J'ai rendez-vous mardi à dix heures du matin."],
             explanation: "On Tuesday = mardi (no word for on, no article for this Tuesday); at 10 = à 10 h.",
           },
           {
@@ -1728,12 +1698,7 @@ export const A1_PART1: Unit[] = [
           {
             kind: "translate",
             prompt: "We don't like the cold at all.",
-            answers: [
-              "Nous n'aimons pas du tout le froid.",
-              "On n'aime pas du tout le froid.",
-              "Nous n'aimons pas le froid du tout.",
-              "On n'aime pas le froid du tout.",
-            ],
+            answers: ["Nous n'aimons pas du tout le froid.", "On n'aime pas du tout le froid.", "Nous n'aimons pas le froid du tout.", "On n'aime pas le froid du tout."],
             explanation: "Ne... pas goes around aimer (n' before the vowel), du tout adds at all, and le froid keeps its article.",
           },
           {
