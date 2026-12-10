@@ -31,7 +31,8 @@ export default function PrivacyPage() {
         <p>
           <strong className="text-text">Learning data:</strong> your profile answers (exam date, study time, languages, self-ratings), the
           exercises you were given, everything you write or answer, the errors found in your answers, your mastery estimates, review schedule,
-          your place on the learning path (which lessons you started and finished), and writing assessments.
+          your place on the learning path (which lessons you started and finished), your word flashcards and how you rated them, and
+          writing assessments.
         </p>
         <p>
           <strong className="text-text">AI usage records:</strong> for each AI request, its purpose, model, token counts, latency, cost, and
@@ -62,6 +63,11 @@ export default function PrivacyPage() {
           <strong className="text-text">Your browser&apos;s speech synthesis</strong> reads lesson examples aloud when you press a listen button.
           Only the lesson&apos;s own text is spoken, never what you write. Some browsers use an online voice service for this (for example,
           Chrome&apos;s Google voices), so that lesson text may leave your device through your browser.
+        </p>
+        <p>
+          <strong className="text-text">Wikimedia Commons</strong> serves the native-speaker word recordings (from Lingua Libre). When you play
+          one, your browser downloads it from upload.wikimedia.org, so Wikimedia sees your IP address, as with any website. Nothing about your
+          account is sent.
         </p>
         <p>
           <strong className="text-text">Vercel</strong> hosts the website and <strong className="text-text">Neon</strong> hosts the database (United

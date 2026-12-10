@@ -118,6 +118,14 @@ export async function submitExerciseAttempt(
     const correct = Number(response) === content.correctOption;
     evaluation = deterministicEvaluation(correct, correct ? "Correct." : `The correct answer was: ${content.options[content.correctOption]}`);
     pipeline.transition("matched", "mcq");
+  } else if (content.type === "dictation") {
+    // Dictation is about hearing the exact words: an answer key is the right judge, never the model.
+    const match = matchAcceptedAnswer(content, response);
+    evaluation = deterministicEvaluation(
+      match === "exact",
+      match === "exact" ? "Correct." : match === "accent_only" ? "Almost: you heard the words, only the accents differ." : `You heard: « ${content.audioText} »`,
+    );
+    pipeline.transition("matched", `dictation_${match}`);
   } else if (hasAcceptedAnswers(content) && matchAcceptedAnswer(content, response) === "exact") {
     evaluation = deterministicEvaluation(true, "Correct.");
     pipeline.transition("matched", "exact_match");
@@ -206,7 +214,7 @@ export async function submitExerciseAttempt(
   return buildFeedback(row, content, {
     reveal: !selfCorrect,
     canRevise: selfCorrect,
-    message: selfCorrect ? "Some parts need attention. Try correcting them yourself before seeing the answers." : fallback ? finalEvaluation.feedbackSummary : null,
+    message: selfCorrect ? "Some parts need attention. Try correcting them yourself before seeing the answers." : fallback || (content.type === "dictation" && !finalEvaluation.isCorrect) ? finalEvaluation.feedbackSummary : null,
   });
 }
 

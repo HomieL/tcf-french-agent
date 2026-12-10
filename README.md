@@ -54,5 +54,7 @@ with a rubric score range and an NCLC range from the IRCC table. Exam facts live
 rule store (`src/lib/content/official-rules.ts`). A **learning path** takes complete beginners from zero to B2:
 63 original lessons in 19 units (explanation, examples with browser speech, vocabulary, tips, curated practice),
 taught one at a time inside the daily sessions and gated on mastery; onboarding places learners who already know
-some French. The lessons are author-written and not yet teacher-reviewed. Audio exercises, a timed full-section
-mode and weekly reports are not built yet. No usage or accuracy metrics have been measured.
+some French. The lessons are author-written and not yet teacher-reviewed. **Words**: 3,584 core words A1–B2 as
+spaced-repetition flashcards with native-speaker recordings, built from open datasets and reviewed
+([docs/vocabulary.md](docs/vocabulary.md)). **Listening**: dictation and listen-and-choose items with the browser's voice.
+Speaking practice, a timed full-section mode and weekly reports are not built yet. No usage or accuracy metrics have been measured.

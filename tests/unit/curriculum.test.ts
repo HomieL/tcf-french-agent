@@ -98,6 +98,8 @@ describe("learning-path decisions", () => {
   it("moves on only when the latest lesson is mastered, or after enough practice", () => {
     const progress = [done("a", 1)];
     expect(decideLesson(path, "none", progress, [{ key: "a", mean: 0.4, evidence: 5 }])).toEqual({ kind: "consolidate", key: "a" });
+    // A whole lesson block answered wrong is not enough practice to move on.
+    expect(decideLesson(path, "none", progress, [{ key: "a", mean: 0.1, evidence: 10 }])).toEqual({ kind: "consolidate", key: "a" });
     expect(decideLesson(path, "none", progress, [{ key: "a", mean: GATE.minMean, evidence: GATE.minEvidence }])).toEqual({ kind: "new", key: "b" });
     expect(decideLesson(path, "none", progress, [{ key: "a", mean: 0.2, evidence: GATE.moveOnEvidence }])).toEqual({ kind: "new", key: "b" });
     expect(isReadyToMoveOn(undefined)).toBe(false);

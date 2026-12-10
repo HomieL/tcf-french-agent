@@ -6,7 +6,7 @@ export type SkillConfidence = Record<Skill, number>;
 export const SESSION_LENGTHS = [15, 30, 45] as const;
 export type SessionLength = (typeof SESSION_LENGTHS)[number];
 
-export type BlockType = "retrieval_review" | "lesson" | "targeted_drill" | "reading" | "writing" | "reflection";
+export type BlockType = "retrieval_review" | "lesson" | "targeted_drill" | "reading" | "listening" | "writing" | "reflection";
 
 export interface PlannedBlock {
   type: BlockType;

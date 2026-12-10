@@ -1,7 +1,7 @@
 import { and, eq } from "drizzle-orm";
 import { beforeEach, describe, expect, it } from "vitest";
 
-import { PATH } from "@/lib/content/curriculum";
+import { PATH, lessonItemCount } from "@/lib/content/curriculum";
 import type { Db } from "@/lib/db/client";
 import { exercises, lessonProgress, masteryStates } from "@/lib/db/schema";
 import type { ExerciseContent } from "@/lib/domain/exercise";
@@ -23,12 +23,12 @@ beforeEach(async () => {
 const beginner = (userId = USER, startingLevel: string = "none") => upsertProfile(db, userId, { ...PROFILE, startingLevel }, T0);
 
 function rightAnswer(c: ExerciseContent): string {
-  if (c.type === "multiple_choice" || c.type === "reading_mcq") return String(c.correctOption);
+  if ("options" in c) return String(c.correctOption);
   if ("acceptedAnswers" in c) return c.acceptedAnswers[0];
   return "Je pense que c'est une bonne idée.";
 }
 function wrongAnswer(c: ExerciseContent): string {
-  if (c.type === "multiple_choice" || c.type === "reading_mcq") return String((c.correctOption + 1) % c.options.length);
+  if ("options" in c) return String((c.correctOption + 1) % c.options.length);
   return "zzz";
 }
 
@@ -53,9 +53,9 @@ describe("learning path: complete beginner", () => {
     const view = await planSession(db, provider, USER, { minutes: 30 }, T0);
     expect(view.blocks.map((b) => b.type)).toEqual(["lesson", "reflection"]);
     const lesson = view.blocks[0];
-    expect(lesson.lesson).toMatchObject({ key: PATH[0].key, level: "A1", practiceCount: PATH[0].practice.length });
+    expect(lesson.lesson).toMatchObject({ key: PATH[0].key, level: "A1", practiceCount: lessonItemCount(PATH[0].key) });
     expect(lesson.lesson).not.toHaveProperty("practice");
-    expect(lesson.items).toHaveLength(PATH[0].practice.length);
+    expect(lesson.items).toHaveLength(lessonItemCount(PATH[0].key));
     for (const it of lesson.items) {
       expect(it.kind).toBe("exercise");
       if (it.kind === "exercise") {
@@ -75,7 +75,7 @@ describe("learning path: complete beginner", () => {
     await answerBlock(first, "lesson", rightAnswer);
     expect(await progressOf(PATH[0].key)).toMatchObject({ status: "completed" });
     const [m] = await db.select().from(masteryStates).where(and(eq(masteryStates.userId, USER), eq(masteryStates.conceptKey, PATH[0].key)));
-    expect(m.evidenceCount).toBe(PATH[0].practice.length);
+    expect(m.evidenceCount).toBe(lessonItemCount(PATH[0].key));
 
     const second = await planSession(db, provider, USER, { minutes: 30 }, days(1));
     expect(second.blocks.map((b) => b.type)).toEqual(["lesson", "targeted_drill", "reflection"]);
@@ -112,7 +112,7 @@ describe("learning path: complete beginner", () => {
     const second = await planSession(db, provider, USER, { minutes: 30 }, days(1));
     expect(second.blocks[0]).toMatchObject({ type: "lesson", rationale: expect.stringMatching(/started/) });
     expect(second.blocks[0].lesson?.key).toBe(PATH[0].key);
-    expect(second.blocks[0].items).toHaveLength(PATH[0].practice.length);
+    expect(second.blocks[0].items).toHaveLength(lessonItemCount(PATH[0].key));
   });
 
   it("multiple-choice items are graded exactly, with the curated explanation", async () => {

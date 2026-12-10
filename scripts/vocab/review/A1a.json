@@ -1,0 +1,1441 @@
+{
+ "gloss": {
+  "être": [
+   "to be"
+  ],
+  "avoir": [
+   "to have"
+  ],
+  "aller": [
+   "to go"
+  ],
+  "pouvoir": [
+   "to be able to (can)",
+   "to be allowed to (may)"
+  ],
+  "savoir": [
+   "to know",
+   "to know how to"
+  ],
+  "devoir": [
+   "to have to (must)",
+   "to owe"
+  ],
+  "venir": [
+   "to come",
+   "to have just (venir de + verb)"
+  ],
+  "suivre": [
+   "to follow",
+   "to take (a course)"
+  ],
+  "falloir": [
+   "to be necessary (il faut)",
+   "to have to",
+   "to need"
+  ],
+  "bon": [
+   "good",
+   "tasty",
+   "correct"
+  ],
+  "penser": [
+   "to think"
+  ],
+  "jour": [
+   "day",
+   "daytime"
+  ],
+  "trouver": [
+   "to find",
+   "to think (find that)"
+  ],
+  "tenir": [
+   "to hold",
+   "to keep"
+  ],
+  "connaître": [
+   "to know (be familiar with)",
+   "to meet"
+  ],
+  "sûr": [
+   "sure",
+   "safe",
+   "reliable"
+  ],
+  "mourir": [
+   "to die"
+  ],
+  "seul": [
+   "alone",
+   "only",
+   "single"
+  ],
+  "oh": [
+   "oh"
+  ],
+  "comprendre": [
+   "to understand",
+   "to include"
+  ],
+  "monde": [
+   "world",
+   "people (du monde)"
+  ],
+  "nuit": [
+   "night"
+  ],
+  "entendre": [
+   "to hear",
+   "to get along (s'entendre)"
+  ],
+  "essayer": [
+   "to try",
+   "to try on"
+  ],
+  "juste": [
+   "fair",
+   "correct",
+   "just (only)"
+  ],
+  "gens": [
+   "people"
+  ],
+  "nom": [
+   "name",
+   "noun"
+  ],
+  "bonjour": [
+   "hello",
+   "good morning",
+   "good day"
+  ],
+  "rue": [
+   "street"
+  ],
+  "finir": [
+   "to finish",
+   "to end"
+  ],
+  "perdre": [
+   "to lose",
+   "to waste"
+  ],
+  "rentrer": [
+   "to go home",
+   "to come back",
+   "to go in"
+  ],
+  "argent": [
+   "money",
+   "silver"
+  ],
+  "vieux": [
+   "old"
+  ],
+  "vivre": [
+   "to live"
+  ],
+  "rendre": [
+   "to give back",
+   "to make (+ adjective)",
+   "to visit (rendre visite à)"
+  ],
+  "ouvrir": [
+   "to open",
+   "to turn on"
+  ],
+  "bras": [
+   "arm"
+  ],
+  "pied": [
+   "foot",
+   "on foot (à pied)"
+  ],
+  "noir": [
+   "black",
+   "dark"
+  ],
+  "corps": [
+   "body",
+   "corpse"
+  ],
+  "écouter": [
+   "to listen",
+   "to listen to"
+  ],
+  "place": [
+   "place",
+   "seat",
+   "square"
+  ],
+  "raison": [
+   "reason",
+   "to be right (avoir raison)"
+  ],
+  "manger": [
+   "to eat"
+  ],
+  "mort": [
+   "death",
+   "dead (adjective)"
+  ],
+  "eau": [
+   "water"
+  ],
+  "amour": [
+   "love"
+  ],
+  "mal": [
+   "badly",
+   "wrong",
+   "pain (avoir mal)"
+  ],
+  "terre": [
+   "earth",
+   "land",
+   "ground"
+  ],
+  "tomber": [
+   "to fall",
+   "to drop"
+  ],
+  "tant": [
+   "so much",
+   "so many"
+  ],
+  "blanc": [
+   "white",
+   "blank"
+  ],
+  "payer": [
+   "to pay"
+  ],
+  "retrouver": [
+   "to find (again)",
+   "to meet (up with)"
+  ],
+  "chambre": [
+   "bedroom",
+   "room"
+  ],
+  "fait": [
+   "fact",
+   "in fact (en fait)"
+  ],
+  "poser": [
+   "to put (down)",
+   "to ask (a question)"
+  ],
+  "monter": [
+   "to go up",
+   "to get on (bus, train)",
+   "to climb"
+  ],
+  "peine": [
+   "trouble, effort",
+   "sorrow",
+   "sentence (penalty)"
+  ],
+  "bout": [
+   "end",
+   "bit, piece",
+   "tip"
+  ],
+  "asseoir": [
+   "to sit down (s'asseoir)",
+   "to seat"
+  ],
+  "affaire": [
+   "business",
+   "matter",
+   "belongings (les affaires)"
+  ],
+  "frère": [
+   "brother"
+  ],
+  "fond": [
+   "bottom",
+   "back (of a room)",
+   "background"
+  ],
+  "année": [
+   "year"
+  ],
+  "marcher": [
+   "to walk",
+   "to work (function)"
+  ],
+  "autour": [
+   "around"
+  ],
+  "histoire": [
+   "story",
+   "history"
+  ],
+  "gros": [
+   "big",
+   "fat",
+   "thick"
+  ],
+  "doute": [
+   "doubt"
+  ],
+  "reprendre": [
+   "to take back",
+   "to resume",
+   "to take again"
+  ],
+  "lit": [
+   "bed"
+  ],
+  "type": [
+   "type, kind",
+   "guy"
+  ],
+  "mec": [
+   "guy",
+   "dude"
+  ],
+  "lire": [
+   "to read"
+  ],
+  "point": [
+   "point",
+   "dot",
+   "period (punctuation)"
+  ],
+  "fou": [
+   "crazy",
+   "mad"
+  ],
+  "rire": [
+   "to laugh"
+  ],
+  "souvenir": [
+   "to remember"
+  ],
+  "prêt": [
+   "ready"
+  ],
+  "fin": [
+   "end"
+  ],
+  "prier": [
+   "to pray",
+   "to beg",
+   "you're welcome (je vous en prie)"
+  ],
+  "servir": [
+   "to serve",
+   "to be used for",
+   "to use (se servir de)"
+  ],
+  "tour": [
+   "turn",
+   "tour, trip",
+   "tower (la tour)"
+  ],
+  "désoler": [
+   "sorry",
+   "to upset"
+  ],
+  "gagner": [
+   "to win",
+   "to earn"
+  ],
+  "retourner": [
+   "to go back",
+   "to return",
+   "to turn over"
+  ],
+  "semaine": [
+   "week"
+  ],
+  "acheter": [
+   "to buy"
+  ],
+  "train": [
+   "train"
+  ],
+  "livre": [
+   "book"
+  ],
+  "bouche": [
+   "mouth"
+  ],
+  "rappeler": [
+   "to call back",
+   "to remind"
+  ],
+  "plutôt": [
+   "rather",
+   "quite"
+  ],
+  "cas": [
+   "case"
+  ],
+  "salut": [
+   "hi",
+   "bye"
+  ],
+  "pièce": [
+   "room",
+   "piece",
+   "coin"
+  ],
+  "suite": [
+   "continuation, rest",
+   "right away (tout de suite)",
+   "suite (hotel)"
+  ],
+  "face": [
+   "face",
+   "opposite (en face de)"
+  ],
+  "lieu": [
+   "place",
+   "to take place (avoir lieu)"
+  ],
+  "mari": [
+   "husband"
+  ],
+  "envie": [
+   "desire, wish (avoir envie de)",
+   "envy"
+  ],
+  "manquer": [
+   "to miss",
+   "to lack"
+  ],
+  "ensemble": [
+   "together"
+  ],
+  "général": [
+   "general",
+   "in general (en général)"
+  ],
+  "plaisir": [
+   "pleasure",
+   "with pleasure (avec plaisir)"
+  ],
+  "ombre": [
+   "shadow",
+   "shade"
+  ],
+  "important": [
+   "important"
+  ],
+  "reconnaître": [
+   "to recognize",
+   "to admit"
+  ],
+  "chien": [
+   "dog"
+  ],
+  "genre": [
+   "kind, type",
+   "gender",
+   "genre"
+  ],
+  "marier": [
+   "to marry",
+   "to get married (se marier)"
+  ],
+  "agir": [
+   "to act",
+   "to be about (il s'agit de)"
+  ],
+  "cause": [
+   "cause",
+   "because of (à cause de)"
+  ],
+  "reste": [
+   "rest, remainder"
+  ],
+  "nouveau": [
+   "new"
+  ],
+  "pardon": [
+   "sorry",
+   "excuse me",
+   "pardon"
+  ],
+  "arbre": [
+   "tree"
+  ],
+  "bleu": [
+   "blue",
+   "bruise"
+  ],
+  "droit": [
+   "right",
+   "law",
+   "straight (tout droit)"
+  ],
+  "propre": [
+   "clean",
+   "own"
+  ],
+  "coin": [
+   "corner"
+  ],
+  "couleur": [
+   "colour"
+  ],
+  "coucher": [
+   "to put to bed",
+   "to go to bed (se coucher)",
+   "to lie down"
+  ],
+  "gentil": [
+   "kind",
+   "nice"
+  ],
+  "effet": [
+   "effect",
+   "indeed (en effet)"
+  ],
+  "bébé": [
+   "baby"
+  ],
+  "image": [
+   "picture",
+   "image"
+  ],
+  "service": [
+   "service",
+   "favour",
+   "department"
+  ],
+  "bas": [
+   "low",
+   "downstairs (en bas)"
+  ],
+  "partout": [
+   "everywhere",
+   "all over"
+  ],
+  "cheval": [
+   "horse"
+  ],
+  "parole": [
+   "word (promise)",
+   "speech",
+   "lyrics (les paroles)"
+  ],
+  "d'abord": [
+   "first",
+   "at first"
+  ],
+  "premier": [
+   "first"
+  ],
+  "enlever": [
+   "to take off",
+   "to remove"
+  ],
+  "conduire": [
+   "to drive",
+   "to lead"
+  ],
+  "mariage": [
+   "wedding",
+   "marriage"
+  ],
+  "rouler": [
+   "to drive (a vehicle)",
+   "to roll"
+  ],
+  "bonheur": [
+   "happiness"
+  ],
+  "casser": [
+   "to break"
+  ],
+  "prochain": [
+   "next",
+   "following"
+  ],
+  "remonter": [
+   "to go back up",
+   "to get back in",
+   "to cheer up"
+  ],
+  "copain": [
+   "friend",
+   "boyfriend"
+  ],
+  "ressembler": [
+   "to look like",
+   "to resemble"
+  ],
+  "ignorer": [
+   "to not know",
+   "to ignore"
+  ],
+  "lentement": [
+   "slowly"
+  ],
+  "fête": [
+   "party",
+   "holiday, celebration",
+   "festival"
+  ],
+  "couper": [
+   "to cut",
+   "to cut off"
+  ],
+  "super": [
+   "great",
+   "super"
+  ],
+  "taire": [
+   "to be quiet",
+   "to keep quiet"
+  ],
+  "marche": [
+   "walk",
+   "step (stair)",
+   "march"
+  ],
+  "dame": [
+   "lady"
+  ],
+  "tromper": [
+   "to be mistaken (se tromper)",
+   "to deceive",
+   "to cheat on"
+  ],
+  "plan": [
+   "plan",
+   "map (city map)"
+  ],
+  "vert": [
+   "green"
+  ],
+  "église": [
+   "church"
+  ],
+  "vue": [
+   "view",
+   "sight"
+  ],
+  "grave": [
+   "serious",
+   "grave"
+  ],
+  "patron": [
+   "boss",
+   "employer"
+  ],
+  "amuser": [
+   "to amuse",
+   "to have fun (s'amuser)"
+  ],
+  "fixer": [
+   "to fix (attach)",
+   "to set (a date)",
+   "to stare at"
+  ],
+  "fort": [
+   "strong",
+   "loud",
+   "hard (adverb)"
+  ],
+  "gauche": [
+   "left",
+   "clumsy"
+  ],
+  "boîte": [
+   "box",
+   "can (tin)"
+  ],
+  "hôpital": [
+   "hospital"
+  ],
+  "chat": [
+   "cat",
+   "chat (online)"
+  ],
+  "or": [
+   "gold"
+  ],
+  "doucement": [
+   "gently",
+   "slowly",
+   "softly"
+  ],
+  "langue": [
+   "language",
+   "tongue"
+  ],
+  "dent": [
+   "tooth"
+  ],
+  "détester": [
+   "to hate",
+   "to detest"
+  ],
+  "faux": [
+   "false",
+   "wrong",
+   "fake"
+  ],
+  "sujet": [
+   "subject",
+   "topic"
+  ],
+  "épouser": [
+   "to marry"
+  ],
+  "tante": [
+   "aunt"
+  ],
+  "chaise": [
+   "chair"
+  ],
+  "réfléchir": [
+   "to think (it over)",
+   "to reflect"
+  ],
+  "passé": [
+   "past"
+  ],
+  "neuf": [
+   "brand new",
+   "new"
+  ],
+  "oiseau": [
+   "bird"
+  ],
+  "côte": [
+   "coast",
+   "rib",
+   "hill (slope)"
+  ],
+  "quartier": [
+   "neighbourhood",
+   "district",
+   "quarter"
+  ],
+  "humain": [
+   "human",
+   "humane"
+  ],
+  "dépêcher": [
+   "to hurry"
+  ],
+  "jaune": [
+   "yellow"
+  ],
+  "classe": [
+   "class",
+   "classroom"
+  ],
+  "accident": [
+   "accident"
+  ],
+  "direction": [
+   "direction",
+   "management"
+  ],
+  "amoureux": [
+   "in love",
+   "lover"
+  ],
+  "large": [
+   "wide",
+   "broad"
+  ],
+  "moyen": [
+   "way, means",
+   "average"
+  ],
+  "télé": [
+   "TV"
+  ],
+  "occasion": [
+   "opportunity",
+   "occasion",
+   "second-hand (d'occasion)"
+  ],
+  "enfance": [
+   "childhood"
+  ],
+  "soirée": [
+   "evening",
+   "party"
+  ],
+  "prince": [
+   "prince"
+  ],
+  "camarade": [
+   "classmate (camarade de classe)",
+   "friend, pal",
+   "comrade"
+  ],
+  "professeur": [
+   "teacher",
+   "professor"
+  ],
+  "retirer": [
+   "to remove",
+   "to withdraw (money)",
+   "to take off"
+  ],
+  "promener": [
+   "to go for a walk (se promener)",
+   "to walk (a dog)"
+  ],
+  "rôle": [
+   "role",
+   "part"
+  ],
+  "reposer": [
+   "to rest (se reposer)",
+   "to put back down"
+  ],
+  "vif": [
+   "lively",
+   "bright (colour)",
+   "quick"
+  ],
+  "engager": [
+   "to hire",
+   "to commit (s'engager)"
+  ],
+  "diable": [
+   "devil"
+  ],
+  "appartenir": [
+   "to belong"
+  ],
+  "gamin": [
+   "kid"
+  ],
+  "profiter": [
+   "to enjoy",
+   "to take advantage of"
+  ],
+  "poste": [
+   "job, position",
+   "post (station)",
+   "post office (la poste)"
+  ],
+  "tableau": [
+   "painting, picture",
+   "board (blackboard)",
+   "table (chart)"
+  ],
+  "cousin": [
+   "cousin"
+  ],
+  "allonger": [
+   "to lie down (s'allonger)",
+   "to lengthen"
+  ],
+  "regretter": [
+   "to regret",
+   "to miss"
+  ],
+  "dîner": [
+   "dinner (France)",
+   "lunch (Québec)",
+   "supper"
+  ],
+  "chapeau": [
+   "hat"
+  ],
+  "passion": [
+   "passion"
+  ],
+  "repartir": [
+   "to leave again",
+   "to start again"
+  ],
+  "plage": [
+   "beach"
+  ],
+  "régler": [
+   "to pay (a bill)",
+   "to settle, sort out",
+   "to adjust"
+  ],
+  "souhaiter": [
+   "to wish",
+   "to hope for"
+  ],
+  "billet": [
+   "ticket",
+   "banknote"
+  ],
+  "vacance": [
+   "vacation",
+   "holidays"
+  ],
+  "vol": [
+   "flight",
+   "theft"
+  ],
+  "pomme": [
+   "apple"
+  ],
+  "bière": [
+   "beer"
+  ],
+  "course": [
+   "race",
+   "errands, shopping (les courses)",
+   "run"
+  ],
+  "bande": [
+   "band, group",
+   "strip, tape",
+   "comic strip (bande dessinée)"
+  ],
+  "justement": [
+   "exactly",
+   "precisely",
+   "as it happens"
+  ],
+  "quart": [
+   "quarter"
+  ],
+  "commun": [
+   "common",
+   "shared"
+  ],
+  "planter": [
+   "to plant"
+  ],
+  "étranger": [
+   "foreign",
+   "foreigner",
+   "stranger"
+  ],
+  "roman": [
+   "novel"
+  ],
+  "allemand": [
+   "German (language)",
+   "German"
+  ]
+ },
+ "gender": {
+  "enfant": "m/f"
+ },
+ "display": {
+  "souvenir": "se souvenir",
+  "taire": "se taire",
+  "dépêcher": "se dépêcher",
+  "promener": "se promener",
+  "asseoir": "s'asseoir",
+  "désoler": "désolé",
+  "cheveu": "les cheveux",
+  "vacance": "les vacances",
+  "est": "l'est",
+  "allemand": "l'allemand",
+  "madame": "madame",
+  "bonjour": "bonjour",
+  "merci": "merci",
+  "salut": "salut",
+  "premier": "premier"
+ },
+ "level": {
+  "apercevoir": "B1",
+  "aussitôt": "B1",
+  "lointain": "B1"
+ },
+ "drop": [
+  "oh",
+  "ah",
+  "eh",
+  "hé",
+  "euh",
+  "tiens"
+ ],
+ "dropExample": {
+  "donner": [
+   9020388
+  ],
+  "gens": [
+   1801938,
+   1801939
+  ],
+  "mourir": [
+   1086259
+  ],
+  "corps": [
+   6461103
+  ],
+  "porter": [
+   965819
+  ],
+  "tête": [
+   14036357
+  ],
+  "vie": [
+   638734
+  ],
+  "vrai": [
+   15555
+  ],
+  "nuit": [
+   11707
+  ],
+  "rendre": [
+   2109556
+  ],
+  "pied": [
+   1219655
+  ],
+  "amour": [
+   1533918
+  ],
+  "tomber": [
+   14259
+  ],
+  "tirer": [
+   4767844,
+   4767845
+  ],
+  "plein": [
+   1472815
+  ],
+  "bout": [
+   2993695,
+   531704
+  ],
+  "famille": [
+   1559913
+  ],
+  "envoyer": [
+   1339624
+  ],
+  "promener": [
+   1339624
+  ],
+  "pourtant": [
+   7110276
+  ],
+  "instant": [
+   1778550
+  ],
+  "salut": [
+   1623695
+  ],
+  "là-bas": [
+   1623695
+  ],
+  "façon": [
+   560949
+  ],
+  "quitter": [
+   7074102
+  ],
+  "fin": [
+   12194954
+  ],
+  "prier": [
+   1343877
+  ],
+  "servir": [
+   4888630
+  ],
+  "tour": [
+   806497
+  ],
+  "ciel": [
+   7562823
+  ],
+  "sang": [
+   2724302
+  ],
+  "descendre": [
+   1078186
+  ],
+  "bois": [
+   1311083,
+   6756223
+  ],
+  "désoler": [
+   1040373,
+   1040347
+  ],
+  "mari": [
+   8718814
+  ],
+  "envie": [
+   127725,
+   2415946
+  ],
+  "milieu": [
+   6287743
+  ],
+  "mauvais": [
+   2560695
+  ],
+  "général": [
+   12368354
+  ],
+  "plaisir": [
+   10500002
+  ],
+  "part": [
+   1066796,
+   976054
+  ],
+  "marier": [
+   559532
+  ],
+  "arme": [
+   561423
+  ],
+  "endroit": [
+   2287900
+  ],
+  "salle": [
+   968835,
+   1942153
+  ],
+  "reste": [
+   11181,
+   135006
+  ],
+  "dos": [
+   9941713
+  ],
+  "partie": [
+   134220,
+   2307645
+  ],
+  "bleu": [
+   1635901
+  ],
+  "coin": [
+   10700293
+  ],
+  "arbre": [
+   1410432
+  ],
+  "coucher": [
+   1410432
+  ],
+  "odeur": [
+   1188748
+  ],
+  "vérité": [
+   135243
+  ],
+  "bas": [
+   129440
+  ],
+  "cheval": [
+   1313983
+  ],
+  "au-dessus": [
+   4594029
+  ],
+  "disparaître": [
+   5684377
+  ],
+  "premier": [
+   1090401
+  ],
+  "numéro": [
+   11958772
+  ],
+  "frapper": [
+   4758195
+  ],
+  "rouler": [
+   774728
+  ],
+  "jeunesse": [
+   774728
+  ],
+  "installer": [
+   12419527
+  ],
+  "téléphone": [
+   4320567
+  ],
+  "remonter": [
+   5058702
+  ],
+  "présenter": [
+   12184869
+  ],
+  "près": [
+   5240712
+  ],
+  "couper": [
+   1803619
+  ],
+  "impression": [
+   334526
+  ],
+  "gris": [
+   7142142
+  ],
+  "marche": [
+   517043,
+   1258030
+  ],
+  "refuser": [
+   1880159,
+   1880161
+  ],
+  "maître": [
+   482480
+  ],
+  "cour": [
+   1099903
+  ],
+  "plan": [
+   474399
+  ],
+  "accompagner": [
+   474399
+  ],
+  "entier": [
+   5802904
+  ],
+  "lourd": [
+   2269871
+  ],
+  "doux": [
+   3435083
+  ],
+  "paix": [
+   7693759
+  ],
+  "vue": [
+   2008100,
+   2527556
+  ],
+  "président": [
+   8571694
+  ],
+  "sec": [
+   2222292,
+   15339
+  ],
+  "grave": [
+   12052456
+  ],
+  "embrasser": [
+   1128855
+  ],
+  "mener": [
+   10009439,
+   1176349
+  ],
+  "cuisine": [
+   1134692
+  ],
+  "annoncer": [
+   1140647
+  ],
+  "siècle": [
+   4115569
+  ],
+  "or": [
+   3521173
+  ],
+  "faim": [
+   10146
+  ],
+  "genou": [
+   1830880
+  ],
+  "dent": [
+   2031116
+  ],
+  "été": [
+   8483300
+  ],
+  "objet": [
+   2228833
+  ],
+  "départ": [
+   920559,
+   920574
+  ],
+  "hésiter": [
+   6203948
+  ],
+  "énorme": [
+   14035160
+  ],
+  "naître": [
+   133557
+  ],
+  "réfléchir": [
+   452317,
+   1495695
+  ],
+  "étonner": [
+   4235392
+  ],
+  "fer": [
+   10970881,
+   14013762
+  ],
+  "passé": [
+   957979,
+   957980
+  ],
+  "chaud": [
+   1629774
+  ],
+  "quartier": [
+   5290008
+  ],
+  "garde": [
+   1073973
+  ],
+  "séparer": [
+   2226559
+  ],
+  "classe": [
+   10632084
+  ],
+  "île": [
+   7966069
+  ],
+  "direction": [
+   4592075
+  ],
+  "large": [
+   8602462,
+   11936283
+  ],
+  "coller": [
+   3679656
+  ],
+  "enfance": [
+   1628880
+  ],
+  "placer": [
+   13251607
+  ],
+  "prince": [
+   7556165,
+   10282525
+  ],
+  "colère": [
+   2070680
+  ],
+  "attaquer": [
+   4104962,
+   4104963
+  ],
+  "appartement": [
+   1300811
+  ],
+  "camarade": [
+   6003532,
+   9025688
+  ],
+  "silence": [
+   9025688
+  ],
+  "sable": [
+   13003865
+  ],
+  "vif": [
+   2413188,
+   2413189
+  ],
+  "diable": [
+   12369922,
+   12369925
+  ],
+  "sonner": [
+   2021844
+  ],
+  "lointain": [
+   12262079
+  ],
+  "pont": [
+   1011348
+  ],
+  "dîner": [
+   792224,
+   1579690
+  ],
+  "terrible": [
+   1767871
+  ],
+  "capable": [
+   459526
+  ],
+  "gare": [
+   9416317,
+   9416319
+  ],
+  "souffler": [
+   5278243
+  ],
+  "coûter": [
+   994707
+  ],
+  "rencontre": [
+   13737
+  ],
+  "argent": [
+   9149
+  ],
+  "roi": [
+   9149
+  ],
+  "est": [
+   9149,
+   10191
+  ],
+  "poisson": [
+   9762938
+  ],
+  "devant": [
+   13897461,
+   11846487
+  ],
+  "dessiner": [
+   131752
+  ],
+  "moitié": [
+   7578608
+  ],
+  "nombre": [
+   991580
+  ],
+  "justement": [
+   483270
+  ],
+  "amitié": [
+   10641191
+  ],
+  "quart": [
+   574155
+  ],
+  "recherche": [
+   6321,
+   1281581
+  ],
+  "blond": [
+   2022253
+  ],
+  "taille": [
+   8465034
+  ],
+  "sortie": [
+   2300123,
+   2923478
+  ],
+  "neige": [
+   2384003
+  ]
+ }
+}

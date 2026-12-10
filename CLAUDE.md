@@ -36,7 +36,12 @@ Eaquals/CIEP CEFR inventory + MIFI programme-cadre; original text, not teacher-r
 mastery), a `lesson` block in sessions with the lesson's curated practice, `/learn` pages, browser speech on lesson text only.
 Drills, reading and writing only use unlocked concepts. Closed items fall back to their answer key (weaker evidence) when the model
 is unavailable. Check content with `npx tsx scripts/check-curriculum.ts [file]`.
-Not yet: audio (listening/speaking), full 60-minute section mode, weekly reports, eval runner, deployment itself.
+Words (`docs/vocabulary.md`): 3,584 core words A1–B2 built by `scripts/vocab/build_vocab.py` from FLELex (levels, CC BY-NC-SA),
+Lexique, WikDict, Tatoeba examples and Lingua Libre native recordings, corrected by review files in `scripts/vocab/review/`
+(per-lemma; reviewed examples frozen); three data files in `content/vocab/`, one per licence. Learner cards in `vocab_cards`
+(FSRS, learner data), lesson words carded when a lesson is taught, core words opened level by level (`domain/vocab.ts`), `/words`.
+Listening: `listen_choice` and `dictation` items derived from lesson examples, graded deterministically, browser voice only.
+Not yet: speaking practice, real listening audio for sentences, full 60-minute section mode, weekly reports, eval runner.
 
 ## Layout
 

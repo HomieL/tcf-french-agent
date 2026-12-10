@@ -33,7 +33,8 @@ export function validateResponse(content: ExerciseContent, response: string): De
 
   switch (content.type) {
     case "reading_mcq":
-    case "multiple_choice": {
+    case "multiple_choice":
+    case "listen_choice": {
       const idx = Number(text);
       checks.push({
         name: "option_selected",
@@ -59,6 +60,14 @@ export function validateResponse(content: ExerciseContent, response: string): De
       break;
     case "reflection":
       checks.push({ name: "min_words", passed: wordCount >= 3, severity: "block", detail: "Write at least a short sentence." });
+      break;
+    case "dictation":
+      checks.push({
+        name: "short_answer",
+        passed: text.length <= Math.max(200, content.audioText.length * 2),
+        severity: "block",
+        detail: "Type only the sentence you heard.",
+      });
       break;
     case "fill_blank":
       checks.push({

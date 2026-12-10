@@ -14,6 +14,8 @@ import {
   masteryStates,
   modelRuns,
   reviewItems,
+  vocabCards,
+  vocabReviews,
   reviewLogs,
   writingAssessments,
 } from "@/lib/db/schema";
@@ -22,6 +24,8 @@ import {
 const LEARNER_TABLES = [
   learnerProfiles,
   lessonProgress,
+  vocabCards,
+  vocabReviews,
   lessonSessions,
   exercises,
   attempts,
@@ -47,6 +51,8 @@ export async function deleteLearnerData(tx: Tx, userId: string, opts: { keepMode
   await tx.delete(learnerErrors).where(eq(learnerErrors.userId, userId));
   await tx.delete(masteryStates).where(eq(masteryStates.userId, userId));
   await tx.delete(lessonProgress).where(eq(lessonProgress.userId, userId));
+  await tx.delete(vocabReviews).where(eq(vocabReviews.userId, userId));
+  await tx.delete(vocabCards).where(eq(vocabCards.userId, userId));
   await tx.delete(attempts).where(eq(attempts.userId, userId));
   await tx.delete(exercises).where(eq(exercises.userId, userId));
   await tx.delete(lessonSessions).where(eq(lessonSessions.userId, userId));
@@ -110,6 +116,8 @@ export async function exportLearnerData(db: Db, userId: string) {
     errorOccurrences: errorIds.length ? await db.select().from(errorOccurrences).where(inArray(errorOccurrences.errorId, errorIds)) : [],
     mastery: await db.select().from(masteryStates).where(eq(masteryStates.userId, userId)),
     lessonProgress: await db.select().from(lessonProgress).where(eq(lessonProgress.userId, userId)),
+    vocabCards: await db.select().from(vocabCards).where(eq(vocabCards.userId, userId)),
+    vocabReviews: await db.select().from(vocabReviews).where(eq(vocabReviews.userId, userId)),
     reviews,
     reviewLogs: reviewIds.length ? await db.select().from(reviewLogs).where(inArray(reviewLogs.reviewItemId, reviewIds)) : [],
     writingAssessments: await db.select().from(writingAssessments).where(eq(writingAssessments.userId, userId)),

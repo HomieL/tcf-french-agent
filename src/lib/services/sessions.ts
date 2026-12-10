@@ -3,11 +3,11 @@ import { z } from "zod";
 
 import type { Db } from "@/lib/db/client";
 import { attempts, exercises, knowledgePoints, lessonSessions, reviewItems } from "@/lib/db/schema";
-import { CURRICULUM_BANK, pathLesson } from "@/lib/content/curriculum";
+import { CURRICULUM_BANK, lessonItemCount, pathLesson } from "@/lib/content/curriculum";
 import { REFLECTION_CONTENT, WRITING_BANK } from "@/lib/content/exercise-bank";
 import type { StartingLevel } from "@/lib/domain/curriculum";
 import { assertSessionTransition } from "@/lib/domain/attempt-pipeline";
-import { toPublicContent, type ExerciseType, type PublicExerciseContent } from "@/lib/domain/exercise";
+import { isListening, toPublicContent, type ExerciseType, type PublicExerciseContent } from "@/lib/domain/exercise";
 import { PLANNER_VERSION, planLesson, type PlannedLesson } from "@/lib/domain/planner";
 import type { BlockType, PlannedBlock, SessionLength } from "@/lib/domain/types";
 import { BadRequestError, NotFoundError } from "@/lib/errors";
@@ -25,10 +25,9 @@ export const PlanInputSchema = z.object({
   replace: z.boolean().optional(),
 });
 
-/** Calendar date in the server's local time zone (YYYY-MM-DD). */
-export function localDate(now: Date): string {
-  return now.toLocaleDateString("en-CA");
-}
+import { localDate } from "@/lib/dates";
+
+export { localDate };
 
 const DRILL_TYPES: ExerciseType[] = ["fill_blank", "translation", "sentence_correction", "multiple_choice"];
 
@@ -80,7 +79,7 @@ export async function planSession(db: Db, provider: LlmProvider, userId: string,
   let lesson: PlannedLesson | null = null;
   if (decision.kind === "new" || decision.kind === "resume") {
     const l = pathLesson(decision.key);
-    if (l) lesson = { key: l.key, title: l.title, itemCount: l.practice.length, kind: decision.kind };
+    if (l) lesson = { key: l.key, title: l.title, itemCount: lessonItemCount(l.key), kind: decision.kind };
   }
 
   const plan = planLesson({
@@ -94,13 +93,13 @@ export async function planSession(db: Db, provider: LlmProvider, userId: string,
   });
 
   // Fan out generation: one model call per (block, concept), run concurrently.
-  const jobs: { blockIndex: number; conceptKey: string; count: number; types: ExerciseType[] }[] = [];
+  const jobs: { blockIndex: number; conceptKey: string; count: number; types: ExerciseType[]; bankOnly?: boolean }[] = [];
   plan.blocks.forEach((b, blockIndex) => {
     const types = blockTypes(b.type);
     if (!types) return;
     b.concepts.forEach((conceptKey, i) => {
       const count = Math.floor(b.itemCount / b.concepts.length) + (i < b.itemCount % b.concepts.length ? 1 : 0);
-      if (count > 0) jobs.push({ blockIndex, conceptKey, count, types });
+      if (count > 0) jobs.push({ blockIndex, conceptKey, count, types, bankOnly: b.type === "listening" });
     });
   });
   const prepared = await Promise.all(
@@ -150,7 +149,7 @@ export async function planSession(db: Db, provider: LlmProvider, userId: string,
     };
     for (const { job, items } of prepared) {
       const skill = plan.blocks[job.blockIndex].type === "reading" ? "reading" : "writing";
-      items.forEach((p) => push(job.blockIndex, p, skill));
+      items.forEach((p) => push(job.blockIndex, p, isListening(p.content) ? "listening" : skill));
     }
     // Lesson blocks: the lesson's own curated practice, in authored order (never generated).
     for (const [blockIndex, b] of plan.blocks.entries()) {
@@ -158,7 +157,7 @@ export async function planSession(db: Db, provider: LlmProvider, userId: string,
       await introduceLesson(tx, userId, b.lessonKey, sessionId, now);
       const skill = pathLesson(b.lessonKey)?.category === "comprehension" ? "reading" : "writing";
       for (const item of CURRICULUM_BANK.filter((x) => x.concept === b.lessonKey)) {
-        push(blockIndex, { conceptKey: item.concept, content: item.content, cefrLevel: item.cefrLevel, difficulty: item.difficulty, sourceType: "bank", bankId: item.id, modelRunId: null, promptVersion: null }, skill);
+        push(blockIndex, { conceptKey: item.concept, content: item.content, cefrLevel: item.cefrLevel, difficulty: item.difficulty, sourceType: "bank", bankId: item.id, modelRunId: null, promptVersion: null }, isListening(item.content) ? "listening" : skill);
       }
     }
     plan.blocks.forEach((b, blockIndex) => {
@@ -190,6 +189,8 @@ function blockTypes(type: BlockType): ExerciseType[] | null {
       return DRILL_TYPES;
     case "reading":
       return ["reading_mcq"];
+    case "listening":
+      return ["listen_choice", "dictation"];
     case "writing":
       return ["short_writing"];
     default:

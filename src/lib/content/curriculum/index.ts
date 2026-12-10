@@ -4,7 +4,7 @@ import { A1_PART2 } from "./a1-part2";
 import { A2_UNITS } from "./a2";
 import { B1_UNITS } from "./b1";
 import { B2_UNITS } from "./b2";
-import { practiceToContent } from "./practice";
+import { listeningItems, practiceToContent } from "./practice";
 import type { Lesson, PathLevel, Unit } from "./types";
 
 export * from "./types";
@@ -38,13 +38,28 @@ export function pathLesson(key: string): PathLesson | null {
 
 const DEFAULT_DIFFICULTY: Record<PathLevel, number> = { A1: 0.25, A2: 0.35, B1: 0.45, B2: 0.55 };
 
-/** Lesson practice as bank items: served in the lesson block, and as fallback for later drills. */
-export const CURRICULUM_BANK: BankExercise[] = PATH.flatMap((l) =>
-  l.practice.map((p, i) => ({
+/**
+ * Lesson practice as bank items: served in the lesson block (curated items, then listening items derived
+ * from the lesson's examples), and as fallback for later drills and listening blocks.
+ */
+export const CURRICULUM_BANK: BankExercise[] = PATH.flatMap((l) => [
+  ...l.practice.map((p, i) => ({
     id: `${l.key}-p${i + 1}`,
     concept: l.key,
     cefrLevel: l.level,
     difficulty: p.difficulty ?? DEFAULT_DIFFICULTY[l.level],
     content: practiceToContent(p),
   })),
-);
+  ...listeningItems(l.examples, l.level, l.order).map((content, i) => ({
+    id: `${l.key}-l${i + 1}`,
+    concept: l.key,
+    cefrLevel: l.level,
+    difficulty: DEFAULT_DIFFICULTY[l.level],
+    content,
+  })),
+]);
+
+/** Number of items a lesson block serves (curated practice plus derived listening). */
+export function lessonItemCount(key: string): number {
+  return CURRICULUM_BANK.filter((b) => b.concept === key).length;
+}

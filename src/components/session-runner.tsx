@@ -13,6 +13,7 @@ const BLOCK_LABEL: Record<string, string> = {
   lesson: "Lesson",
   targeted_drill: "Targeted drill",
   reading: "Reading",
+  listening: "Listening",
   writing: "Writing",
   reflection: "Reflection",
 };

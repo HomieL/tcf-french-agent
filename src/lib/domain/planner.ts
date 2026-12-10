@@ -1,6 +1,6 @@
 import type { PlannedBlock, SessionLength, SessionPlan } from "./types";
 
-export const PLANNER_VERSION = "planner-v2";
+export const PLANNER_VERSION = "planner-v3";
 
 export interface ConceptState {
   key: string;
@@ -44,17 +44,19 @@ interface LengthConfig {
   drillItemsWithLesson: number;
   drillConcepts: number;
   readingItems: number;
+  /** Listening items (dictation, listen-and-choose) on lessons already reached. */
+  listeningItems: number;
   writing: { minutes: number } | null;
   reflection: boolean;
 }
 
 const CONFIG: Record<SessionLength, LengthConfig> = {
-  15: { reviewCap: 3, drillItems: 4, drillItemsWithLesson: 0, drillConcepts: 1, readingItems: 0, writing: null, reflection: false },
-  30: { reviewCap: 5, drillItems: 5, drillItemsWithLesson: 3, drillConcepts: 2, readingItems: 1, writing: { minutes: 8 }, reflection: true },
-  45: { reviewCap: 8, drillItems: 6, drillItemsWithLesson: 4, drillConcepts: 2, readingItems: 2, writing: { minutes: 14 }, reflection: true },
+  15: { reviewCap: 3, drillItems: 4, drillItemsWithLesson: 0, drillConcepts: 1, readingItems: 0, listeningItems: 0, writing: null, reflection: false },
+  30: { reviewCap: 5, drillItems: 5, drillItemsWithLesson: 3, drillConcepts: 2, readingItems: 1, listeningItems: 2, writing: { minutes: 8 }, reflection: true },
+  45: { reviewCap: 8, drillItems: 6, drillItemsWithLesson: 4, drillConcepts: 2, readingItems: 2, listeningItems: 3, writing: { minutes: 14 }, reflection: true },
 };
 
-const MINUTES_PER = { review: 1, drill: 1.5, reading: 3, reflection: 2, lessonStudy: 5 };
+const MINUTES_PER = { review: 1, drill: 1.5, reading: 3, listening: 1.5, reflection: 2, lessonStudy: 5 };
 const CEFR_ORDER: Record<string, number> = { A1: 0, A2: 1, B1: 2, B2: 3, C1: 4 };
 
 /**
@@ -142,6 +144,19 @@ export function planLesson(input: PlannerInput): SessionPlan {
       concepts: [target.key],
       itemCount: cfg.readingItems,
       rationale: `Reading practice on ${describe(target)}.`,
+    });
+  }
+
+  // Listening on what has been learned. A lesson block brings its own listening items, so 30-minute sessions with a
+  // lesson skip this block.
+  const listenTargets = grammar.slice(0, 2);
+  if (cfg.listeningItems > 0 && listenTargets.length > 0 && (!lesson || input.minutes === 45)) {
+    blocks.push({
+      type: "listening",
+      minutes: cfg.listeningItems * MINUTES_PER.listening,
+      concepts: listenTargets.map((c) => c.key),
+      itemCount: cfg.listeningItems,
+      rationale: `Listening practice on ${listenTargets.map((c) => c.title).join(" and ")}: hear the sentence, then choose its meaning or write it.`,
     });
   }
 
