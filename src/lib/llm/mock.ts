@@ -198,7 +198,8 @@ function heuristicWritingErrors(text: string): RawEvaluation["errors"] {
 
 function toGenerated(c: ExerciseContent, cefr: GeneratedExercise["cefr_level"], difficulty: number): GeneratedExercise {
   const base: GeneratedExercise = {
-    type: c.type === "reflection" ? "short_writing" : c.type,
+    // Only generatable types are ever requested from generation; listening items are served from the bank directly.
+    type: (c.type === "reflection" ? "short_writing" : c.type) as GeneratedExercise["type"],
     cefr_level: cefr,
     difficulty,
     instructions: c.instructions,

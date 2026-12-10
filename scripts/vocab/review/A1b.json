@@ -1,0 +1,2222 @@
+{
+ "gloss": {
+  "terrain": [
+   "land",
+   "ground",
+   "field (sports)"
+  ],
+  "laver": [
+   "to wash",
+   "to wash oneself (se laver)"
+  ],
+  "terrasse": [
+   "terrace",
+   "patio",
+   "outdoor seating (café)"
+  ],
+  "adresse": [
+   "address",
+   "skill"
+  ],
+  "riche": [
+   "rich",
+   "wealthy"
+  ],
+  "évoquer": [
+   "to mention",
+   "to bring up",
+   "to evoke"
+  ],
+  "déclarer": [
+   "to declare",
+   "to report"
+  ],
+  "endormir": [
+   "to put to sleep",
+   "to fall asleep (s'endormir)"
+  ],
+  "blague": [
+   "joke",
+   "prank"
+  ],
+  "liste": [
+   "list"
+  ],
+  "réaliser": [
+   "to carry out",
+   "to make (a film, project)",
+   "to realize"
+  ],
+  "titre": [
+   "title",
+   "heading",
+   "headline"
+  ],
+  "moquer": [
+   "to make fun of (se moquer de)",
+   "to mock"
+  ],
+  "attacher": [
+   "to tie",
+   "to attach",
+   "to fasten"
+  ],
+  "presser": [
+   "to squeeze",
+   "to press",
+   "to hurry (se presser)"
+  ],
+  "également": [
+   "also",
+   "too",
+   "equally"
+  ],
+  "politique": [
+   "political",
+   "politics",
+   "policy"
+  ],
+  "enfermer": [
+   "to lock up",
+   "to shut in"
+  ],
+  "inventer": [
+   "to invent",
+   "to make up"
+  ],
+  "mignon": [
+   "cute",
+   "sweet"
+  ],
+  "horreur": [
+   "horror",
+   "dread",
+   "awful thing"
+  ],
+  "caisse": [
+   "checkout",
+   "cash register",
+   "crate"
+  ],
+  "recouvrir": [
+   "to cover",
+   "to cover up"
+  ],
+  "thé": [
+   "tea"
+  ],
+  "produire": [
+   "to produce",
+   "to make",
+   "to happen (se produire)"
+  ],
+  "immeuble": [
+   "building",
+   "apartment building"
+  ],
+  "pauvre": [
+   "poor",
+   "poor person"
+  ],
+  "brun": [
+   "brown",
+   "dark-haired"
+  ],
+  "nécessaire": [
+   "necessary",
+   "needed"
+  ],
+  "ranger": [
+   "to tidy up",
+   "to put away"
+  ],
+  "son": [
+   "sound"
+  ],
+  "saluer": [
+   "to greet",
+   "to say hello to",
+   "to wave to"
+  ],
+  "bar": [
+   "bar",
+   "pub"
+  ],
+  "habiller": [
+   "to dress",
+   "to get dressed (s'habiller)"
+  ],
+  "téléphoner": [
+   "to phone",
+   "to call"
+  ],
+  "juge": [
+   "judge"
+  ],
+  "contrôle": [
+   "check",
+   "control",
+   "test (at school)"
+  ],
+  "curieux": [
+   "curious",
+   "inquisitive",
+   "strange"
+  ],
+  "désirer": [
+   "to want",
+   "to desire",
+   "to wish for"
+  ],
+  "directeur": [
+   "director",
+   "manager",
+   "principal (school)"
+  ],
+  "demande": [
+   "request",
+   "application",
+   "demand"
+  ],
+  "couple": [
+   "couple"
+  ],
+  "élément": [
+   "element",
+   "part",
+   "component"
+  ],
+  "étude": [
+   "study",
+   "(les études) studies, education"
+  ],
+  "toilette": [
+   "(les toilettes) toilet",
+   "restroom",
+   "washing (faire sa toilette)"
+  ],
+  "déposer": [
+   "to drop off",
+   "to put down",
+   "to deposit"
+  ],
+  "rapidement": [
+   "quickly",
+   "rapidly",
+   "fast"
+  ],
+  "ennuyer": [
+   "to bore",
+   "to bother",
+   "to annoy"
+  ],
+  "assister": [
+   "to attend (assister à)",
+   "to witness",
+   "to assist"
+  ],
+  "inconnu": [
+   "unknown",
+   "unfamiliar",
+   "stranger (noun)"
+  ],
+  "plat": [
+   "dish",
+   "course (of a meal)",
+   "flat (adj.)"
+  ],
+  "boule": [
+   "ball",
+   "scoop (of ice cream)"
+  ],
+  "boulevard": [
+   "boulevard",
+   "avenue"
+  ],
+  "personnel": [
+   "personal",
+   "staff (noun)"
+  ],
+  "aile": [
+   "wing"
+  ],
+  "félicitation": [
+   "congratulations"
+  ],
+  "déjeuner": [
+   "lunch",
+   "breakfast (Québec)"
+  ],
+  "qualité": [
+   "quality"
+  ],
+  "finalement": [
+   "finally",
+   "in the end",
+   "after all"
+  ],
+  "sort": [
+   "fate",
+   "spell"
+  ],
+  "malheureux": [
+   "unhappy",
+   "unfortunate"
+  ],
+  "parfait": [
+   "perfect"
+  ],
+  "matière": [
+   "subject (at school)",
+   "material",
+   "matter"
+  ],
+  "promenade": [
+   "walk",
+   "stroll"
+  ],
+  "queue": [
+   "line, queue (faire la queue)",
+   "tail"
+  ],
+  "chaîne": [
+   "chain",
+   "channel (TV)",
+   "stereo"
+  ],
+  "grâce": [
+   "grace",
+   "(grâce à) thanks to"
+  ],
+  "marre": [
+   "(en avoir marre) to be fed up",
+   "to have had enough"
+  ],
+  "vain": [
+   "futile",
+   "(en vain) in vain",
+   "vain"
+  ],
+  "réunir": [
+   "to gather",
+   "to bring together",
+   "to reunite"
+  ],
+  "immédiatement": [
+   "immediately",
+   "right away"
+  ],
+  "véritable": [
+   "real",
+   "true",
+   "genuine"
+  ],
+  "conserver": [
+   "to keep",
+   "to preserve"
+  ],
+  "sauvage": [
+   "wild",
+   "savage"
+  ],
+  "plateau": [
+   "tray",
+   "plateau",
+   "(TV) set"
+  ],
+  "charmant": [
+   "charming",
+   "lovely"
+  ],
+  "formidable": [
+   "great",
+   "wonderful",
+   "fantastic"
+  ],
+  "indiquer": [
+   "to indicate",
+   "to show",
+   "to point out"
+  ],
+  "zone": [
+   "zone",
+   "area"
+  ],
+  "charme": [
+   "charm",
+   "appeal"
+  ],
+  "superbe": [
+   "superb",
+   "gorgeous",
+   "magnificent"
+  ],
+  "valeur": [
+   "value",
+   "worth"
+  ],
+  "visiter": [
+   "to visit (a place)",
+   "to tour"
+  ],
+  "piste": [
+   "track",
+   "trail",
+   "lead, clue"
+  ],
+  "mode": [
+   "fashion",
+   "(le mode) mode, way"
+  ],
+  "appareil": [
+   "device",
+   "appliance",
+   "(appareil photo) camera"
+  ],
+  "violent": [
+   "violent"
+  ],
+  "nerveux": [
+   "nervous",
+   "tense"
+  ],
+  "restaurant": [
+   "restaurant"
+  ],
+  "social": [
+   "social"
+  ],
+  "gras": [
+   "fatty",
+   "greasy",
+   "bold (type)"
+  ],
+  "russe": [
+   "Russian"
+  ],
+  "montre": [
+   "watch",
+   "wristwatch"
+  ],
+  "corde": [
+   "rope",
+   "string"
+  ],
+  "voile": [
+   "sail",
+   "sailing (faire de la voile)",
+   "(le voile) veil"
+  ],
+  "louer": [
+   "to rent",
+   "to hire",
+   "to praise"
+  ],
+  "composer": [
+   "to dial (a number)",
+   "to compose",
+   "to make up"
+  ],
+  "fabriquer": [
+   "to make",
+   "to manufacture"
+  ],
+  "sommet": [
+   "top",
+   "summit",
+   "peak"
+  ],
+  "fleuve": [
+   "(large) river",
+   "river flowing to the sea"
+  ],
+  "explication": [
+   "explanation"
+  ],
+  "domaine": [
+   "field, area",
+   "domain",
+   "estate"
+  ],
+  "rive": [
+   "bank (of a river)",
+   "shore"
+  ],
+  "responsable": [
+   "responsible",
+   "in charge",
+   "person in charge (noun)"
+  ],
+  "artiste": [
+   "artist",
+   "performer"
+  ],
+  "presse": [
+   "press (newspapers)",
+   "press (machine)"
+  ],
+  "joyeux": [
+   "happy",
+   "joyful",
+   "merry"
+  ],
+  "accent": [
+   "accent",
+   "stress (emphasis)"
+  ],
+  "rechercher": [
+   "to look for",
+   "to search for",
+   "to research"
+  ],
+  "inspirer": [
+   "to inspire",
+   "to breathe in"
+  ],
+  "libération": [
+   "liberation",
+   "release"
+  ],
+  "utile": [
+   "useful",
+   "helpful"
+  ],
+  "botte": [
+   "boot",
+   "bunch (of vegetables)"
+  ],
+  "noter": [
+   "to write down",
+   "to note",
+   "to grade"
+  ],
+  "nul": [
+   "useless, rubbish (informal)",
+   "zero, nil",
+   "no (none)"
+  ],
+  "loup": [
+   "wolf"
+  ],
+  "cimetière": [
+   "cemetery",
+   "graveyard"
+  ],
+  "complet": [
+   "full",
+   "complete",
+   "suit (noun)"
+  ],
+  "parc": [
+   "park"
+  ],
+  "rivière": [
+   "river"
+  ],
+  "alcool": [
+   "alcohol",
+   "liquor"
+  ],
+  "inscrire": [
+   "to register, to sign up (s'inscrire)",
+   "to write down",
+   "to enroll"
+  ],
+  "lycée": [
+   "high school",
+   "secondary school"
+  ],
+  "goûter": [
+   "to taste",
+   "to try",
+   "to have an afternoon snack"
+  ],
+  "coupe": [
+   "cup (trophy)",
+   "haircut",
+   "glass (of champagne)"
+  ],
+  "disque": [
+   "record (music)",
+   "disc",
+   "disk"
+  ],
+  "planche": [
+   "board",
+   "plank"
+  ],
+  "baigner": [
+   "to bathe",
+   "to go swimming (se baigner)"
+  ],
+  "université": [
+   "university",
+   "college"
+  ],
+  "retraite": [
+   "retirement",
+   "pension",
+   "retreat"
+  ],
+  "participer": [
+   "to participate",
+   "to take part"
+  ],
+  "infirmier": [
+   "nurse"
+  ],
+  "raide": [
+   "stiff",
+   "steep",
+   "straight (hair)"
+  ],
+  "innocent": [
+   "innocent",
+   "not guilty"
+  ],
+  "directement": [
+   "directly",
+   "straight"
+  ],
+  "sensible": [
+   "sensitive",
+   "noticeable"
+  ],
+  "étudiant": [
+   "student",
+   "university student"
+  ],
+  "consacrer": [
+   "to devote",
+   "to dedicate",
+   "to spend (time)"
+  ],
+  "exposer": [
+   "to exhibit",
+   "to display",
+   "to expose"
+  ],
+  "situer": [
+   "to locate",
+   "to be located (se situer)"
+  ],
+  "prof": [
+   "teacher (informal)",
+   "professor"
+  ],
+  "responsabilité": [
+   "responsibility"
+  ],
+  "propriétaire": [
+   "owner",
+   "landlord"
+  ],
+  "ordinateur": [
+   "computer"
+  ],
+  "tiroir": [
+   "drawer"
+  ],
+  "bâtiment": [
+   "building"
+  ],
+  "carrière": [
+   "career",
+   "quarry"
+  ],
+  "futur": [
+   "future"
+  ],
+  "chevalier": [
+   "knight"
+  ],
+  "portable": [
+   "cell phone (noun)",
+   "laptop (ordinateur portable)",
+   "portable"
+  ],
+  "marrant": [
+   "funny",
+   "odd"
+  ],
+  "messe": [
+   "Mass (church service)"
+  ],
+  "vallée": [
+   "valley"
+  ],
+  "visiteur": [
+   "visitor"
+  ],
+  "journaliste": [
+   "journalist",
+   "reporter"
+  ],
+  "religion": [
+   "religion",
+   "faith"
+  ],
+  "brave": [
+   "brave",
+   "nice, decent (before the noun)"
+  ],
+  "identité": [
+   "identity"
+  ],
+  "fonder": [
+   "to found",
+   "to establish",
+   "to base on (fonder sur)"
+  ],
+  "animer": [
+   "to host, to lead (a show, meeting)",
+   "to liven up",
+   "to animate"
+  ],
+  "discussion": [
+   "discussion",
+   "conversation",
+   "argument"
+  ],
+  "assurance": [
+   "insurance",
+   "self-confidence",
+   "assurance"
+  ],
+  "décevoir": [
+   "to disappoint",
+   "to let down"
+  ],
+  "ménage": [
+   "housework",
+   "household"
+  ],
+  "épée": [
+   "sword"
+  ],
+  "pré": [
+   "meadow"
+  ],
+  "déménager": [
+   "to move (house)",
+   "to move out"
+  ],
+  "émission": [
+   "(TV, radio) show",
+   "program",
+   "emission"
+  ],
+  "serpent": [
+   "snake"
+  ],
+  "gardien": [
+   "guard",
+   "keeper",
+   "caretaker"
+  ],
+  "assistant": [
+   "assistant"
+  ],
+  "concert": [
+   "concert"
+  ],
+  "motif": [
+   "pattern",
+   "reason, motive",
+   "motif"
+  ],
+  "foyer": [
+   "home",
+   "household",
+   "hearth"
+  ],
+  "âgé": [
+   "old",
+   "elderly"
+  ],
+  "union": [
+   "union"
+  ],
+  "commerce": [
+   "shop, business",
+   "trade",
+   "commerce"
+  ],
+  "chut": [
+   "shh",
+   "hush"
+  ],
+  "sévère": [
+   "strict",
+   "harsh",
+   "severe"
+  ],
+  "station": [
+   "(metro, bus) station",
+   "resort (ski)",
+   "stop"
+  ],
+  "fac": [
+   "university, college (informal)"
+  ],
+  "habitant": [
+   "inhabitant",
+   "resident"
+  ],
+  "royal": [
+   "royal"
+  ],
+  "casque": [
+   "helmet",
+   "headphones"
+  ],
+  "monnaie": [
+   "change (coins)",
+   "currency",
+   "money"
+  ],
+  "produit": [
+   "product"
+  ],
+  "courageux": [
+   "brave",
+   "courageous"
+  ],
+  "bicyclette": [
+   "bicycle",
+   "bike"
+  ],
+  "joueur": [
+   "player",
+   "gambler",
+   "playful (adj.)"
+  ],
+  "maire": [
+   "mayor"
+  ],
+  "degré": [
+   "degree"
+  ],
+  "ouest": [
+   "west"
+  ],
+  "adulte": [
+   "adult",
+   "grown-up"
+  ],
+  "bistrot": [
+   "bistro",
+   "café, bar"
+  ],
+  "exercice": [
+   "exercise",
+   "practice"
+  ],
+  "fantastique": [
+   "fantastic",
+   "great"
+  ],
+  "collège": [
+   "middle school (France)",
+   "college, CEGEP (Québec)"
+  ],
+  "ouverture": [
+   "opening",
+   "overture"
+  ],
+  "panneau": [
+   "sign",
+   "panel"
+  ],
+  "cuisinier": [
+   "cook",
+   "chef"
+  ],
+  "sapin": [
+   "fir tree",
+   "Christmas tree"
+  ],
+  "tente": [
+   "tent"
+  ],
+  "ascenseur": [
+   "elevator",
+   "lift"
+  ],
+  "adolescent": [
+   "teenager",
+   "adolescent"
+  ],
+  "chinois": [
+   "Chinese"
+  ],
+  "coutume": [
+   "custom",
+   "tradition"
+  ],
+  "timide": [
+   "shy",
+   "timid"
+  ],
+  "espagnol": [
+   "Spanish",
+   "Spaniard (noun)"
+  ],
+  "office": [
+   "(faire office de) to serve as",
+   "official agency, bureau",
+   "religious service"
+  ],
+  "document": [
+   "document"
+  ],
+  "pâte": [
+   "dough",
+   "paste",
+   "(les pâtes) pasta"
+  ],
+  "écoute": [
+   "listening"
+  ],
+  "féliciter": [
+   "to congratulate"
+  ],
+  "gratuit": [
+   "free (of charge)",
+   "gratuitous, unfounded"
+  ],
+  "renseigner": [
+   "to inform",
+   "to ask, to inquire (se renseigner)"
+  ],
+  "salade": [
+   "salad",
+   "lettuce"
+  ],
+  "kilo": [
+   "kilo"
+  ],
+  "foot": [
+   "soccer",
+   "football (European)"
+  ],
+  "cité": [
+   "(historic) city",
+   "housing estate"
+  ],
+  "perle": [
+   "pearl",
+   "bead"
+  ],
+  "économie": [
+   "economy",
+   "(les économies) savings",
+   "economics"
+  ],
+  "généreux": [
+   "generous"
+  ],
+  "maternel": [
+   "maternal",
+   "motherly",
+   "(langue maternelle) native, mother tongue"
+  ],
+  "piscine": [
+   "swimming pool",
+   "pool"
+  ],
+  "médecine": [
+   "medicine (the field)",
+   "medical studies"
+  ],
+  "légume": [
+   "vegetable"
+  ],
+  "serveur": [
+   "waiter",
+   "server (computer)"
+  ],
+  "jus": [
+   "juice",
+   "gravy (meat juices)"
+  ],
+  "local": [
+   "local",
+   "premises, room (noun)"
+  ],
+  "enchanter": [
+   "to delight",
+   "to enchant",
+   "to be pleased to meet (enchanté)"
+  ],
+  "richesse": [
+   "wealth",
+   "richness"
+  ],
+  "rédiger": [
+   "to write (a text)",
+   "to draft",
+   "to draw up"
+  ],
+  "indice": [
+   "clue",
+   "hint",
+   "index"
+  ],
+  "rock": [
+   "rock (music)"
+  ],
+  "congé": [
+   "leave, time off",
+   "day off",
+   "holiday"
+  ],
+  "romain": [
+   "Roman"
+  ],
+  "chanteur": [
+   "singer"
+  ],
+  "classique": [
+   "classic",
+   "classical"
+  ],
+  "loisir": [
+   "leisure",
+   "hobby",
+   "free time"
+  ],
+  "tomate": [
+   "tomato"
+  ],
+  "chèvre": [
+   "goat",
+   "goat cheese"
+  ],
+  "ennuyeux": [
+   "boring",
+   "annoying"
+  ],
+  "notamment": [
+   "notably",
+   "in particular",
+   "especially"
+  ],
+  "célébrer": [
+   "to celebrate"
+  ],
+  "chic": [
+   "chic",
+   "stylish",
+   "smart"
+  ],
+  "inscription": [
+   "registration",
+   "enrollment",
+   "inscription"
+  ],
+  "croissant": [
+   "croissant",
+   "crescent"
+  ],
+  "vendeur": [
+   "salesperson",
+   "seller",
+   "sales clerk"
+  ],
+  "âne": [
+   "donkey"
+  ],
+  "riz": [
+   "rice"
+  ],
+  "fidélité": [
+   "loyalty",
+   "faithfulness",
+   "fidelity"
+  ],
+  "passionner": [
+   "to fascinate",
+   "to thrill",
+   "to be passionate about (se passionner pour)"
+  ],
+  "réception": [
+   "reception",
+   "front desk"
+  ],
+  "désespérer": [
+   "to despair",
+   "to lose hope"
+  ],
+  "auberge": [
+   "inn",
+   "(auberge de jeunesse) hostel"
+  ],
+  "site": [
+   "website",
+   "site"
+  ],
+  "scientifique": [
+   "scientific",
+   "scientist (noun)"
+  ],
+  "déguiser": [
+   "to disguise",
+   "to dress up (se déguiser)"
+  ],
+  "plastique": [
+   "plastic"
+  ],
+  "tartine": [
+   "slice of bread with a spread",
+   "open sandwich"
+  ],
+  "pratique": [
+   "practical",
+   "handy",
+   "practice (noun)"
+  ],
+  "pâté": [
+   "pâté",
+   "(pâté de maisons) block"
+  ],
+  "basket": [
+   "basketball",
+   "(les baskets) sneakers"
+  ],
+  "commerçant": [
+   "shopkeeper",
+   "merchant"
+  ],
+  "parapluie": [
+   "umbrella"
+  ],
+  "sympathique": [
+   "nice",
+   "friendly",
+   "likeable"
+  ],
+  "amateur": [
+   "amateur",
+   "(amateur de) lover, fan of"
+  ],
+  "bac": [
+   "high school diploma (France)",
+   "bin, tub",
+   "ferry"
+  ],
+  "corriger": [
+   "to correct",
+   "to grade (papers)"
+  ],
+  "musicien": [
+   "musician"
+  ],
+  "mairie": [
+   "town hall",
+   "city hall"
+  ],
+  "européen": [
+   "European"
+  ],
+  "fermeture": [
+   "closing",
+   "closure",
+   "(fermeture éclair) zipper"
+  ],
+  "invention": [
+   "invention",
+   "made-up story"
+  ],
+  "vexer": [
+   "to offend",
+   "to upset",
+   "to take offence (se vexer)"
+  ],
+  "département": [
+   "department",
+   "section"
+  ],
+  "confiture": [
+   "jam"
+  ],
+  "conte": [
+   "tale",
+   "story",
+   "(conte de fées) fairy tale"
+  ],
+  "commissariat": [
+   "police station"
+  ],
+  "micro": [
+   "microphone",
+   "mic"
+  ],
+  "autoroute": [
+   "highway",
+   "freeway",
+   "motorway"
+  ],
+  "polonais": [
+   "Polish"
+  ],
+  "menu": [
+   "menu"
+  ],
+  "exposition": [
+   "exhibition",
+   "exposure"
+  ],
+  "football": [
+   "soccer",
+   "football (European)"
+  ],
+  "écharpe": [
+   "scarf",
+   "sling"
+  ],
+  "farine": [
+   "flour"
+  ],
+  "marron": [
+   "brown",
+   "chestnut"
+  ],
+  "actif": [
+   "active",
+   "working (population)"
+  ],
+  "cultiver": [
+   "to grow",
+   "to cultivate"
+  ],
+  "célibataire": [
+   "single",
+   "unmarried",
+   "bachelor"
+  ],
+  "baguette": [
+   "baguette",
+   "(les baguettes) chopsticks",
+   "stick"
+  ],
+  "adapter": [
+   "to adapt",
+   "to adjust (s'adapter)"
+  ],
+  "tennis": [
+   "tennis",
+   "(les tennis) sneakers"
+  ],
+  "commercial": [
+   "commercial",
+   "shopping (centre commercial)",
+   "salesperson (noun)"
+  ],
+  "équipement": [
+   "equipment"
+  ],
+  "éclairage": [
+   "lighting"
+  ],
+  "rhum": [
+   "rum"
+  ],
+  "ambiance": [
+   "atmosphere",
+   "mood"
+  ],
+  "cantine": [
+   "cafeteria",
+   "canteen"
+  ],
+  "déguster": [
+   "to taste",
+   "to savour",
+   "to enjoy (food, drink)"
+  ],
+  "évoluer": [
+   "to evolve",
+   "to change",
+   "to progress"
+  ],
+  "illustrer": [
+   "to illustrate"
+  ],
+  "domestique": [
+   "domestic",
+   "household (adj.)",
+   "servant (noun)"
+  ],
+  "indépendant": [
+   "independent",
+   "self-employed"
+  ],
+  "artifice": [
+   "(feu d'artifice) fireworks",
+   "trick, artifice"
+  ],
+  "resto": [
+   "restaurant (informal)"
+  ],
+  "pharmacie": [
+   "pharmacy",
+   "drugstore"
+  ],
+  "critiquer": [
+   "to criticize"
+  ],
+  "jean": [
+   "jeans",
+   "denim"
+  ],
+  "orange": [
+   "orange (colour)",
+   "orange (fruit)"
+  ],
+  "spécialité": [
+   "specialty",
+   "major (at university)"
+  ],
+  "architecte": [
+   "architect"
+  ],
+  "demi": [
+   "half",
+   "half-pint (of beer)"
+  ],
+  "continu": [
+   "continuous"
+  ],
+  "addition": [
+   "bill (restaurant)",
+   "check",
+   "addition"
+  ],
+  "apéritif": [
+   "aperitif",
+   "pre-dinner drink"
+  ],
+  "crèche": [
+   "daycare, nursery (France)",
+   "nativity scene"
+  ],
+  "sportif": [
+   "athletic",
+   "sporty",
+   "sports (adj.)"
+  ],
+  "dinde": [
+   "turkey"
+  ],
+  "gendarmerie": [
+   "gendarmerie (French police)",
+   "police station (France)"
+  ],
+  "restaurer": [
+   "to restore",
+   "to have a bite to eat (se restaurer)"
+  ],
+  "éplucher": [
+   "to peel"
+  ],
+  "solde": [
+   "(les soldes) sales",
+   "balance (of an account)"
+  ],
+  "horaire": [
+   "schedule",
+   "timetable",
+   "hourly (adj.)"
+  ],
+  "bise": [
+   "kiss (on the cheek)"
+  ],
+  "solaire": [
+   "solar"
+  ],
+  "arrondissement": [
+   "district",
+   "borough"
+  ],
+  "sardine": [
+   "sardine"
+  ],
+  "animation": [
+   "activities, entertainment",
+   "animation",
+   "liveliness"
+  ],
+  "sirop": [
+   "syrup",
+   "cough syrup"
+  ],
+  "saucisson": [
+   "dry sausage",
+   "salami"
+  ],
+  "moyenne": [
+   "average"
+  ],
+  "balade": [
+   "walk",
+   "stroll",
+   "ride, drive"
+  ],
+  "grillé": [
+   "grilled",
+   "toasted"
+  ],
+  "mathématique": [
+   "mathematics",
+   "math"
+  ],
+  "coopération": [
+   "cooperation"
+  ],
+  "cultivé": [
+   "cultured",
+   "educated",
+   "cultivated (land)"
+  ],
+  "aliment": [
+   "food",
+   "foodstuff"
+  ],
+  "antiquité": [
+   "antique",
+   "antiquity"
+  ],
+  "stage": [
+   "internship",
+   "training course"
+  ],
+  "saumon": [
+   "salmon"
+  ],
+  "gramme": [
+   "gram"
+  ],
+  "collectionner": [
+   "to collect"
+  ],
+  "alimentation": [
+   "diet",
+   "food",
+   "nutrition"
+  ],
+  "charcuterie": [
+   "cold cuts",
+   "deli meats",
+   "charcuterie"
+  ],
+  "réveillon": [
+   "Christmas or New Year's Eve dinner",
+   "Christmas Eve"
+  ],
+  "céréale": [
+   "cereal",
+   "grain"
+  ],
+  "randonnée": [
+   "hike",
+   "hiking"
+  ],
+  "informatique": [
+   "computer science",
+   "IT",
+   "computing"
+  ],
+  "maquette": [
+   "(scale) model",
+   "mock-up"
+  ],
+  "châtain": [
+   "light brown (hair)",
+   "chestnut-haired"
+  ],
+  "camping": [
+   "campground",
+   "camping"
+  ],
+  "universitaire": [
+   "university (adj.)",
+   "academic"
+  ],
+  "console": [
+   "(game) console",
+   "console table"
+  ],
+  "touristique": [
+   "tourist (adj.)",
+   "touristy"
+  ],
+  "secrétariat": [
+   "secretary's office",
+   "administrative office"
+  ],
+  "mail": [
+   "email",
+   "e-mail message"
+  ],
+  "mural": [
+   "wall (adj.)",
+   "mural"
+  ],
+  "recomposer": [
+   "to redial",
+   "to recompose"
+  ],
+  "inauguration": [
+   "inauguration",
+   "opening"
+  ],
+  "privilégier": [
+   "to favour",
+   "to prioritize"
+  ],
+  "présentateur": [
+   "presenter",
+   "host",
+   "news anchor"
+  ],
+  "animateur": [
+   "host (TV, radio)",
+   "activity leader",
+   "animator"
+  ],
+  "dynamique": [
+   "dynamic",
+   "energetic"
+  ],
+  "tchao": [
+   "bye",
+   "ciao"
+  ],
+  "bis": [
+   "encore!",
+   "bis (in addresses: 12 bis)"
+  ],
+  "férié": [
+   "(jour férié) public holiday",
+   "non-working (day)"
+  ],
+  "piéton": [
+   "pedestrian"
+  ],
+  "auprès": [
+   "(auprès de) next to, with",
+   "(se renseigner auprès de) at, from"
+  ],
+  "linguistique": [
+   "linguistic",
+   "linguistics (noun)"
+  ],
+  "laitier": [
+   "dairy",
+   "milk (adj.)",
+   "milkman (noun)"
+  ],
+  "informaticien": [
+   "computer scientist",
+   "IT specialist",
+   "programmer"
+  ],
+  "créole": [
+   "Creole"
+  ]
+ },
+ "gender": {
+  "voile": "f",
+  "architecte": "m/f",
+  "juge": "m/f"
+ },
+ "display": {
+  "moquer": "se moquer",
+  "toilette": "les toilettes",
+  "félicitation": "les félicitations",
+  "marre": "en avoir marre",
+  "pauvre": "pauvre",
+  "voile": "une voile",
+  "juge": "un/une juge",
+  "maths": "les maths",
+  "mathématique": "les mathématiques",
+  "artifice": "un feu d'artifice",
+  "exclamer": "s'exclamer",
+  "auprès": "auprès de",
+  "architecte": "un/une architecte",
+  "beaux-arts": "les beaux-arts",
+  "céréale": "les céréales"
+ },
+ "level": {
+  "évoquer": "B1",
+  "recouvrir": "B1",
+  "sort": "B1",
+  "vain": "B2",
+  "pendre": "B1",
+  "libération": "B1",
+  "consacrer": "B1",
+  "exposer": "B1",
+  "dévorer": "B1",
+  "luire": "B2",
+  "chevalier": "B1",
+  "messe": "B1",
+  "animer": "B1",
+  "épée": "B1",
+  "pré": "B1",
+  "motif": "B1",
+  "union": "B1",
+  "cité": "B1",
+  "royaume": "B1",
+  "secteur": "B1",
+  "office": "B2",
+  "enchanter": "B1",
+  "notamment": "B1",
+  "illuminer": "B1",
+  "pape": "B1",
+  "moulin": "B1",
+  "exclamer": "B1",
+  "fidélité": "B1",
+  "désespérer": "B1",
+  "cire": "B1",
+  "raide": "B1",
+  "élire": "B1",
+  "écurie": "B1",
+  "éclairage": "B1",
+  "tapisserie": "B1",
+  "métropole": "B1",
+  "mule": "B1",
+  "gendarmerie": "B1",
+  "animation": "B1",
+  "vestige": "B2",
+  "héler": "B2",
+  "recomposer": "B1",
+  "inauguration": "B1",
+  "privilégier": "B1",
+  "bis": "B1",
+  "auprès": "B1",
+  "créole": "B1"
+ },
+ "drop": [
+  "ben",
+  "hum",
+  "moi",
+  "mi",
+  "ré",
+  "écu",
+  "mistral"
+ ],
+ "dropExample": {
+  "américain": [
+   130693
+  ],
+  "marché": [
+   764660,
+   2285398
+  ],
+  "calme": [
+   575127
+  ],
+  "endormir": [
+   947416,
+   2172825
+  ],
+  "interroger": [
+   893544
+  ],
+  "nord": [
+   499073
+  ],
+  "rapide": [
+   3676903
+  ],
+  "réaliser": [
+   559094
+  ],
+  "titre": [
+   8984187
+  ],
+  "attacher": [
+   1337253,
+   3644826
+  ],
+  "enfermer": [
+   1588309,
+   1064606
+  ],
+  "inventer": [
+   9020297
+  ],
+  "caisse": [
+   7704131
+  ],
+  "brun": [
+   590073
+  ],
+  "son": [
+   127725,
+   131330
+  ],
+  "succès": [
+   127725
+  ],
+  "saluer": [
+   333323
+  ],
+  "juge": [
+   11297779
+  ],
+  "désirer": [
+   2024871,
+   2024873
+  ],
+  "demande": [
+   3904,
+   508007
+  ],
+  "paysage": [
+   1356218
+  ],
+  "étude": [
+   11305448
+  ],
+  "lait": [
+   3288215
+  ],
+  "anglais": [
+   8738885,
+   1760838
+  ],
+  "plat": [
+   6210357
+  ],
+  "boule": [
+   14132772,
+   7093312
+  ],
+  "printemps": [
+   497002
+  ],
+  "remplacer": [
+   5179130
+  ],
+  "aile": [
+   1074588
+  ],
+  "déjeuner": [
+   1314948,
+   1314949
+  ],
+  "émotion": [
+   4557622
+  ],
+  "double": [
+   757090
+  ],
+  "parfait": [
+   1706493
+  ],
+  "palais": [
+   1466089
+  ],
+  "perdu": [
+   1342104
+  ],
+  "échanger": [
+   1603427
+  ],
+  "promenade": [
+   1340687
+  ],
+  "pendre": [
+   6892327,
+   6892328
+  ],
+  "enquête": [
+   465665
+  ],
+  "élève": [
+   6566
+  ],
+  "grâce": [
+   6402459
+  ],
+  "vain": [
+   1387461,
+   3940898
+  ],
+  "colline": [
+   4710935
+  ],
+  "sauvage": [
+   8823553
+  ],
+  "plateau": [
+   1353835
+  ],
+  "indiquer": [
+   1924938
+  ],
+  "mystérieux": [
+   14020365
+  ],
+  "visiter": [
+   9353767,
+   10282534
+  ],
+  "capitale": [
+   10282534
+  ],
+  "danse": [
+   8690519,
+   8984320
+  ],
+  "social": [
+   12361155
+  ],
+  "bravo": [
+   4542092
+  ],
+  "gras": [
+   1121071,
+   2261681
+  ],
+  "montre": [
+   1453883
+  ],
+  "voile": [
+   2993763
+  ],
+  "organiser": [
+   1053229,
+   12818912
+  ],
+  "composer": [
+   1124959,
+   12131753
+  ],
+  "fleuve": [
+   4711224
+  ],
+  "presse": [
+   2308511
+  ],
+  "décor": [
+   1356215,
+   1356216
+  ],
+  "rechercher": [
+   6575404
+  ],
+  "atelier": [
+   6560072
+  ],
+  "inspirer": [
+   1422483
+  ],
+  "libération": [
+   2963049
+  ],
+  "botte": [
+   1340308
+  ],
+  "complet": [
+   8678601
+  ],
+  "rivière": [
+   4704561
+  ],
+  "texte": [
+   12397024
+  ],
+  "roue": [
+   829741
+  ],
+  "coupe": [
+   3657877,
+   5368012
+  ],
+  "disque": [
+   1302570
+  ],
+  "période": [
+   952772
+  ],
+  "planche": [
+   10986127
+  ],
+  "baigner": [
+   4270
+  ],
+  "invité": [
+   1902569,
+   1902570
+  ],
+  "infirmier": [
+   540860
+  ],
+  "raide": [
+   605834
+  ],
+  "directement": [
+   3666151
+  ],
+  "exposer": [
+   2334365,
+   2334364
+  ],
+  "dévorer": [
+   334759
+  ],
+  "luire": [
+   2695273
+  ],
+  "tiroir": [
+   2390128
+  ],
+  "particulièrement": [
+   1542671
+  ],
+  "douche": [
+   5798204,
+   5798205
+  ],
+  "italien": [
+   716949
+  ],
+  "religion": [
+   2416093,
+   2416094
+  ],
+  "plante": [
+   8718794
+  ],
+  "fonder": [
+   1628462
+  ],
+  "publier": [
+   598003
+  ],
+  "animer": [
+   10212713
+  ],
+  "célèbre": [
+   7110313
+  ],
+  "merveille": [
+   809767
+  ],
+  "désespérer": [
+   1921470
+  ],
+  "gardien": [
+   3628887
+  ],
+  "concours": [
+   1038162
+  ],
+  "mars": [
+   13168933
+  ],
+  "sévère": [
+   133270
+  ],
+  "découverte": [
+   6115304
+  ],
+  "parisien": [
+   2201135
+  ],
+  "union": [
+   2156203,
+   8844
+  ],
+  "commerce": [
+   1118080
+  ],
+  "royal": [
+   823519
+  ],
+  "produit": [
+   7563059,
+   8664773
+  ],
+  "culture": [
+   1818392
+  ],
+  "joueur": [
+   1838868
+  ],
+  "beurre": [
+   793177
+  ],
+  "degré": [
+   4198409
+  ],
+  "royaume": [
+   335769
+  ],
+  "poupée": [
+   134366
+  ],
+  "bistrot": [
+   2732704
+  ],
+  "exercice": [
+   1684830,
+   1684845
+  ],
+  "panneau": [
+   1542660
+  ],
+  "secteur": [
+   4573582
+  ],
+  "tente": [
+   12961877,
+   1843056
+  ],
+  "blouson": [
+   6819009
+  ],
+  "espagnol": [
+   1542303
+  ],
+  "auberge": [
+   1542303,
+   1696432
+  ],
+  "office": [
+   929030,
+   1899802
+  ],
+  "document": [
+   955261
+  ],
+  "écoute": [
+   627722,
+   828777
+  ],
+  "féliciter": [
+   10127833
+  ],
+  "cité": [
+   334294
+  ],
+  "perle": [
+   4284259
+  ],
+  "écran": [
+   1505437
+  ],
+  "foie": [
+   2285494,
+   2423647
+  ],
+  "souriant": [
+   8984475,
+   8984476
+  ],
+  "agence": [
+   334724
+  ],
+  "enchanter": [
+   3485849,
+   11107212
+  ],
+  "république": [
+   3259863
+  ],
+  "cuire": [
+   1230166
+  ],
+  "romain": [
+   7166358
+  ],
+  "chèvre": [
+   1801944,
+   1801945
+  ],
+  "âne": [
+   2196382
+  ],
+  "version": [
+   11017730
+  ],
+  "illuminer": [
+   13615622
+  ],
+  "chic": [
+   2287900
+  ],
+  "pape": [
+   12057188
+  ],
+  "moulin": [
+   11701444,
+   5210565
+  ],
+  "croissant": [
+   4900509,
+   11453509
+  ],
+  "fidélité": [
+   12434740
+  ],
+  "passionner": [
+   337718
+  ],
+  "date": [
+   1340009
+  ],
+  "dater": [
+   1340009
+  ],
+  "déguiser": [
+   1347244
+  ],
+  "commerçant": [
+   3424590
+  ],
+  "mondial": [
+   856933
+  ],
+  "amateur": [
+   14116155
+  ],
+  "bac": [
+   1392998
+  ],
+  "cire": [
+   7007318,
+   12321183
+  ],
+  "profession": [
+   130337
+  ],
+  "conte": [
+   4595481
+  ],
+  "spécialement": [
+   1903240
+  ],
+  "menu": [
+   11883954
+  ],
+  "scolaire": [
+   1631109
+  ],
+  "élire": [
+   938933
+  ],
+  "tarte": [
+   2270005
+  ],
+  "écurie": [
+   6381923
+  ],
+  "éclairage": [
+   12424253
+  ],
+  "rhum": [
+   13355583
+  ],
+  "héritage": [
+   967889
+  ],
+  "africain": [
+   13626897
+  ],
+  "illustrer": [
+   464020
+  ],
+  "domestique": [
+   1083030
+  ],
+  "comédien": [
+   808126,
+   4543043
+  ],
+  "itinéraire": [
+   5546166
+  ],
+  "jean": [
+   10467672,
+   1159718
+  ],
+  "pyramide": [
+   5998419
+  ],
+  "demi": [
+   2034327,
+   470662
+  ],
+  "exotique": [
+   12493617
+  ],
+  "passionnant": [
+   1077886
+  ],
+  "moyenne": [
+   5552198,
+   11731758
+  ],
+  "grillé": [
+   1788151
+  ],
+  "ouf": [
+   3894442,
+   14130503
+  ],
+  "épice": [
+   5662801
+  ],
+  "petite-fille": [
+   6175479
+  ],
+  "gramme": [
+   1445239
+  ],
+  "marocain": [
+   10962976
+  ],
+  "céréale": [
+   10687020
+  ],
+  "informatique": [
+   839761
+  ],
+  "linguistique": [
+   839761,
+   13223358
+  ],
+  "collectionneur": [
+   12915398
+  ],
+  "console": [
+   8609247
+  ],
+  "touristique": [
+   5800076
+  ],
+  "privilégier": [
+   12493550
+  ],
+  "présentateur": [
+   13555072
+  ],
+  "canadien": [
+   2774702
+  ],
+  "bis": [
+   12254789
+  ],
+  "auprès": [
+   1910234,
+   1910279
+  ],
+  "informaticien": [
+   2219180
+  ]
+ }
+}

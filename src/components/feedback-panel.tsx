@@ -1,6 +1,10 @@
 import type { AttemptFeedback } from "@/lib/services/feedback";
 
 import { ReportProblem } from "./report-problem";
+import { SpeakButton } from "./speak-button";
+
+/** Exercise types whose expected answer is French (worth hearing). */
+const FRENCH_ANSWER = new Set(["fill_blank", "translation", "sentence_correction", "dictation"]);
 
 export function FeedbackPanel({ fb, exerciseType }: { fb: AttemptFeedback; exerciseType?: string }) {
   if (fb.status === "rejected") {
@@ -84,6 +88,11 @@ export function FeedbackPanel({ fb, exerciseType }: { fb: AttemptFeedback; exerc
         <p>
           <span className="text-muted">Expected: </span>
           <span className="font-medium">{fb.expectedAnswers.join(" / ")}</span>
+          {exerciseType && FRENCH_ANSWER.has(exerciseType) && (
+            <span className="ml-1 inline-block align-middle">
+              <SpeakButton text={fb.expectedAnswers[0]} />
+            </span>
+          )}
         </p>
       )}
       {fb.expectedAnswers && fb.isCorrect && fb.expectedAnswers.length > 1 && (

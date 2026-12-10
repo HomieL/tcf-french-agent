@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 
 import { countWords } from "@/lib/domain/text";
+import { speakFrench, useFrenchVoice } from "@/lib/speech";
 import type { AttemptFeedback } from "@/lib/services/feedback";
 import type { SessionExerciseView } from "@/lib/services/sessions";
 import { FeedbackPanel } from "./feedback-panel";
@@ -13,6 +14,8 @@ const TYPE_LABEL: Record<string, string> = {
   sentence_correction: "Correction",
   reading_mcq: "Reading",
   multiple_choice: "Multiple choice",
+  listen_choice: "Listening",
+  dictation: "Dictation",
   short_writing: "Writing",
   reflection: "Reflection",
 };
@@ -22,6 +25,36 @@ async function postJson<T>(url: string, body: unknown): Promise<T> {
   const data = await res.json();
   if (!res.ok) throw new Error(data.error ?? `Request failed (${res.status})`);
   return data as T;
+}
+
+/** Play controls for listening items. The text appears once answered, or right away if the browser has no French voice. */
+function ListenPanel({ text, reveal }: { text: string; reveal: boolean }) {
+  const voice = useFrenchVoice();
+  if (voice === false) {
+    return (
+      <div className="space-y-1 rounded-lg bg-warn-soft p-3 text-sm text-warn" data-testid="no-voice">
+        <p>Your browser has no French voice, so this listening item is shown as text:</p>
+        <p lang="fr" className="text-base font-medium text-text">
+          {text}
+        </p>
+      </div>
+    );
+  }
+  return (
+    <div className="flex flex-wrap items-center gap-2" data-testid="listen-panel">
+      <button type="button" className="btn-primary" onClick={() => speakFrench(text, 0.9)} data-testid="play">
+        ▶ Play
+      </button>
+      <button type="button" className="btn-ghost" onClick={() => speakFrench(text, 0.65)}>
+        Slower
+      </button>
+      {reveal && (
+        <p lang="fr" className="font-medium" data-testid="heard-text">
+          {text}
+        </p>
+      )}
+    </div>
+  );
 }
 
 export function ExerciseCard({ item, index, onChanged }: { item: SessionExerciseView; index: number; onChanged: () => void }) {
@@ -76,7 +109,7 @@ export function ExerciseCard({ item, index, onChanged }: { item: SessionExercise
   const words = countWords(response);
 
   return (
-    <article className="card space-y-4" data-testid="exercise" data-type={c.type} data-status={locked ? "done" : "open"}>
+    <article className="card space-y-4" data-testid="exercise" data-id={item.id} data-type={c.type} data-status={locked ? "done" : "open"}>
       <header className="flex flex-wrap items-center gap-2 text-xs text-muted">
         <span className="font-medium text-text">
           {index + 1}. {TYPE_LABEL[c.type] ?? c.type}
@@ -93,6 +126,7 @@ export function ExerciseCard({ item, index, onChanged }: { item: SessionExercise
       <div className="space-y-2">
         <p className="text-sm text-muted">{c.instructions}</p>
         {c.type === "reading_mcq" && <p className="whitespace-pre-wrap rounded-lg bg-surface-2 p-3 leading-relaxed">{c.passage}</p>}
+        {(c.type === "listen_choice" || c.type === "dictation") && <ListenPanel text={c.audioText} reveal={locked} />}
         <p className="text-lg leading-relaxed" data-testid="prompt">
           {c.prompt}
         </p>
@@ -118,7 +152,7 @@ export function ExerciseCard({ item, index, onChanged }: { item: SessionExercise
             void submit(awaitingRevision && feedback ? { parentAttemptId: feedback.attemptId } : {});
           }}
         >
-          {c.type === "reading_mcq" || c.type === "multiple_choice" ? (
+          {c.type === "reading_mcq" || c.type === "multiple_choice" || c.type === "listen_choice" ? (
             <fieldset className="space-y-2">
               {c.options.map((o, i) => (
                 <label key={i} className="flex cursor-pointer items-center gap-3 rounded-lg border border-line px-3 py-2 hover:bg-surface-2">
@@ -136,7 +170,7 @@ export function ExerciseCard({ item, index, onChanged }: { item: SessionExercise
                 </label>
               ))}
             </fieldset>
-          ) : c.type === "fill_blank" ? (
+          ) : c.type === "fill_blank" || c.type === "dictation" ? (
             <input
               className="input"
               aria-label="Your answer"
@@ -145,7 +179,7 @@ export function ExerciseCard({ item, index, onChanged }: { item: SessionExercise
                 touch();
                 setResponse(e.target.value);
               }}
-              placeholder="Missing word(s)"
+              placeholder={c.type === "dictation" ? "Ce que vous entendez" : "Missing word(s)"}
               autoComplete="off"
               spellCheck={false}
             />

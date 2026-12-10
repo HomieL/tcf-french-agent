@@ -11,9 +11,27 @@ function bankAnswer(prompt: string): string | null {
   return null;
 }
 
+/** Listening prompts are all alike: find the answer from the exercise's audio text, read from the session API. */
+async function listeningAnswer(page: Page, card: Locator): Promise<string> {
+  const sessionId = page.url().split("/session/")[1];
+  const view = await (await page.request.get(`/api/sessions/${sessionId}`)).json();
+  const id = await card.getAttribute("data-id");
+  const item = view.blocks.flatMap((b: { items: { id: string; content?: { audioText?: string } }[] }) => b.items).find((i: { id: string }) => i.id === id);
+  const text: string = item.content.audioText;
+  const bank = ALL_BANK.find((b) => "audioText" in b.content && b.content.audioText === text)!;
+  if (bank.content.type === "listen_choice") return String(bank.content.correctOption);
+  return text;
+}
+
+async function rightAnswer(page: Page, card: Locator): Promise<string> {
+  const type = await card.getAttribute("data-type");
+  if (type === "dictation" || type === "listen_choice") return listeningAnswer(page, card);
+  return bankAnswer((await card.getByTestId("prompt").textContent())!)!;
+}
+
 async function answerCard(card: Locator, value: string) {
   const type = await card.getAttribute("data-type");
-  if (type === "reading_mcq" || type === "multiple_choice") {
+  if (type === "reading_mcq" || type === "multiple_choice" || type === "listen_choice") {
     await card.getByRole("radio").nth(Number(value)).check();
   } else {
     await card.getByLabel("Your answer").fill(value);
@@ -84,8 +102,9 @@ test.describe.serial("learning loop in the browser", () => {
         continue;
       }
 
-      const answer = bankAnswer(prompt);
-      if (!wrongDone && type !== "reading_mcq" && type !== "multiple_choice") {
+      const listening = type === "dictation" || type === "listen_choice";
+      const answer = listening ? await listeningAnswer(page, card) : bankAnswer(prompt);
+      if (!wrongDone && !listening && type !== "reading_mcq" && type !== "multiple_choice") {
         await answerCard(card, "je ne sais pas");
         await expect(card.getByTestId("verdict")).toHaveText("Not quite");
         await expect(card.getByText("Expected:")).toBeVisible();
@@ -349,8 +368,7 @@ test.describe("learning path for a complete beginner", () => {
     expect(count).toBeGreaterThanOrEqual(5);
     for (let i = 0; i < count; i++) {
       const card = cards.nth(i);
-      const prompt = (await card.getByTestId("prompt").textContent())!;
-      await answerCard(card, bankAnswer(prompt)!);
+      await answerCard(card, await rightAnswer(page, card));
       await expect(card.getByTestId("verdict")).toHaveText("Correct");
       await expect(card.getByTestId("explanation")).toBeVisible();
     }
@@ -362,5 +380,37 @@ test.describe("learning path for a complete beginner", () => {
     // Locked lessons cannot be opened.
     await page.goto("/learn/a1_etre");
     await expect(page).toHaveURL(/\/learn$/);
+  });
+});
+
+test.describe("words", () => {
+  test.use({ storageState: { cookies: [], origins: [] } });
+
+  test("a beginner learns new words with flashcards and the queue empties", async ({ page }) => {
+    await page.goto("/");
+    await page.getByTestId("guest-start").click();
+    await page.getByLabel("Name").fill("Ana");
+    await page.getByLabel("Native and working languages").fill("Spanish");
+    await page.getByLabel("French experience").fill("None");
+    await page.getByRole("button", { name: "Create my profile" }).click();
+    await expect(page.getByTestId("words-card")).toContainText("No words due");
+
+    await page.getByRole("link", { name: "Words", exact: true }).click();
+    await expect(page.getByRole("heading", { name: "Words" })).toBeVisible();
+    await expect(page.getByTestId("words-level")).toHaveCount(4);
+    await page.getByTestId("learn-words").click();
+    const card = page.getByTestId("word-card");
+    await expect(card).toBeVisible();
+    for (let i = 0; i < 10; i++) {
+      await expect(card.getByTestId("word")).not.toBeEmpty();
+      await card.getByRole("button", { name: "Show meaning" }).click();
+      await expect(card.getByTestId("gloss")).not.toBeEmpty();
+      await card.getByRole("button", { name: "Good" }).click();
+    }
+    await expect(page.getByText("Round finished: 10 reviewed.")).toBeVisible();
+    await expect(page.getByTestId("words-total")).toHaveText("10");
+    await expect(page.getByTestId("words-due")).toHaveText("0");
+    await page.goto("/credits");
+    await expect(page.getByRole("link", { name: "Lingua Libre (Wikimedia France)" })).toBeVisible();
   });
 });

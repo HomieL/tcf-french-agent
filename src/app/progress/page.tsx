@@ -49,6 +49,12 @@ export default async function ProgressPage() {
         <Stat label="Mastered errors" value={p.errors.mastered} />
         <Stat label="Reviews due" value={p.reviews.due} />
       </section>
+      {p.listening.answered > 0 && (
+        <p className="text-sm text-muted" data-testid="listening-stats">
+          Listening items answered: {p.listening.answered}, {Math.round((p.listening.correct / p.listening.answered) * 100)}% correct. They use your
+          browser&apos;s synthetic voice, so they are counted here rather than turned into a listening estimate.
+        </p>
+      )}
 
       <section className="card space-y-3">
         <h2 className="font-semibold">Skills</h2>

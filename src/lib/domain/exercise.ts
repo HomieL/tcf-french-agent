@@ -6,6 +6,8 @@ export const EXERCISE_TYPES = [
   "sentence_correction",
   "reading_mcq",
   "multiple_choice",
+  "listen_choice",
+  "dictation",
   "short_writing",
   "reflection",
 ] as const;
@@ -55,6 +57,20 @@ export const ExerciseContentSchema = z.discriminatedUnion("type", [
     correctOption: z.number().int().min(0),
   }),
   z.object({
+    type: z.literal("listen_choice"),
+    ...base,
+    /** French text read aloud by the browser; shown only after answering (or when no French voice exists). */
+    audioText: z.string().min(1),
+    options: z.array(z.string().min(1)).min(2).max(5),
+    correctOption: z.number().int().min(0),
+  }),
+  z.object({
+    type: z.literal("dictation"),
+    ...base,
+    audioText: z.string().min(1),
+    acceptedAnswers: z.array(z.string().min(1)).min(1),
+  }),
+  z.object({
     type: z.literal("short_writing"),
     ...base,
     minWords: z.number().int().min(1),
@@ -79,10 +95,10 @@ export function parseExerciseContent(input: unknown): ExerciseContent {
   if (c.type === "fill_blank" && !c.prompt.includes("___")) {
     throw new InvalidExerciseError("fill_blank prompt must contain a ___ blank");
   }
-  if ((c.type === "reading_mcq" || c.type === "multiple_choice") && c.correctOption >= c.options.length) {
+  if (isChoice(c) && c.correctOption >= c.options.length) {
     throw new InvalidExerciseError(`${c.type} correctOption out of range`);
   }
-  if ((c.type === "reading_mcq" || c.type === "multiple_choice") && new Set(c.options.map((o) => o.trim().toLowerCase())).size !== c.options.length) {
+  if (isChoice(c) && new Set(c.options.map((o) => o.trim().toLowerCase())).size !== c.options.length) {
     throw new InvalidExerciseError(`${c.type} options must be distinct`);
   }
   if (c.type === "short_writing" && c.minWords > c.maxWords) {
@@ -99,7 +115,12 @@ export function hasAcceptedAnswers(
 
 /** Option-based types: graded by index, never by the model. */
 export function isChoice(c: ExerciseContent): c is Extract<ExerciseContent, { options: string[] }> {
-  return c.type === "reading_mcq" || c.type === "multiple_choice";
+  return c.type === "reading_mcq" || c.type === "multiple_choice" || c.type === "listen_choice";
+}
+
+/** Listening items: the French is heard, not read. */
+export function isListening(c: { type: string }): boolean {
+  return c.type === "listen_choice" || c.type === "dictation";
 }
 
 /** Content sent to the browser: never includes answers. */
@@ -120,6 +141,11 @@ export function toPublicContent(c: ExerciseContent) {
       };
     case "multiple_choice":
       return { type: c.type, instructions: c.instructions, prompt: c.prompt, hint: c.hint ?? null, options: c.options };
+    // The browser needs the text to speak it; the card keeps it hidden until the learner has answered.
+    case "listen_choice":
+      return { type: c.type, instructions: c.instructions, prompt: c.prompt, hint: c.hint ?? null, options: c.options, audioText: c.audioText };
+    case "dictation":
+      return { type: c.type, instructions: c.instructions, prompt: c.prompt, hint: c.hint ?? null, audioText: c.audioText };
     case "short_writing":
       return {
         type: c.type,

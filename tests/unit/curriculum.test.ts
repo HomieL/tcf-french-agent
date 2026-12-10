@@ -98,6 +98,8 @@ describe("learning-path decisions", () => {
   it("moves on only when the latest lesson is mastered, or after enough practice", () => {
     const progress = [done("a", 1)];
     expect(decideLesson(path, "none", progress, [{ key: "a", mean: 0.4, evidence: 5 }])).toEqual({ kind: "consolidate", key: "a" });
+    // A whole lesson block answered wrong is not enough practice to move on.
+    expect(decideLesson(path, "none", progress, [{ key: "a", mean: 0.1, evidence: 10 }])).toEqual({ kind: "consolidate", key: "a" });
     expect(decideLesson(path, "none", progress, [{ key: "a", mean: GATE.minMean, evidence: GATE.minEvidence }])).toEqual({ kind: "new", key: "b" });
     expect(decideLesson(path, "none", progress, [{ key: "a", mean: 0.2, evidence: GATE.moveOnEvidence }])).toEqual({ kind: "new", key: "b" });
     expect(isReadyToMoveOn(undefined)).toBe(false);
@@ -164,5 +166,23 @@ describe("planner with a lesson", () => {
     const drill = plan.blocks.find((b) => b.type === "targeted_drill")!;
     expect(drill.concepts[0]).toBe("latest");
     expect(drill.rationale).toMatch(/Before the next lesson/);
+  });
+});
+
+describe("source hygiene", () => {
+  it("no source, script or doc contains stray control characters (a backspace once replaced a regex \b)", async () => {
+    const { readdirSync, readFileSync, statSync } = await import("node:fs");
+    const { join } = await import("node:path");
+    const bad: string[] = [];
+    const walk = (dir: string) => {
+      for (const name of readdirSync(dir)) {
+        if (name === "node_modules" || name.startsWith(".") || name === "__pycache__") continue;
+        const p = join(dir, name);
+        if (statSync(p).isDirectory()) walk(p);
+        else if (/\.(ts|tsx|py|md|json|sql)$/.test(name) && /[\x07\x08\x0b\x0c]/.test(readFileSync(p, "utf8"))) bad.push(p);
+      }
+    };
+    for (const d of ["src", "scripts", "docs", "tests"]) walk(d);
+    expect(bad).toEqual([]);
   });
 });

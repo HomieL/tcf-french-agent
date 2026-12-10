@@ -36,6 +36,9 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
             <Link href="/privacy" className="hover:text-text">
               Privacy
             </Link>
+            <Link href="/credits" className="hover:text-text">
+              Credits
+            </Link>
           </div>
           {user && <ReportProblem />}
         </footer>

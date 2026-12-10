@@ -79,7 +79,8 @@ export const DRILL_BANK: BankExercise[] = [
   translate("aa3", "accord_adjectifs", "A2", 0.45, "They are small white houses.", ["Ce sont de petites maisons blanches.", "Ce sont des petites maisons blanches."]),
   // futur_simple
   fill("fs1", "futur_simple", "A2", 0.3, "Demain, nous ___ (être) à Montréal.", ["serons"]),
-  fill("fs2", "futur_simple", "A2", 0.45, "Je te ___ (envoyer) le document ce soir.", ["enverrai"]),
+  // A blank after "je" or "te" forces a wrong non-elided form (« te enverrai »): the subject here does not elide. Found by LanguageTool.
+  fill("fs2", "futur_simple", "A2", 0.45, "Ce soir, nous ___ (envoyer) le document à Marie.", ["enverrons"]),
   translate("fs3", "futur_simple", "A2", 0.4, "They will come next week.", ["Ils viendront la semaine prochaine.", "Elles viendront la semaine prochaine."]),
   // connecteurs_logiques
   fill("cl1", "connecteurs_logiques", "B1", 0.45, "Le loyer est cher ; ___, l'appartement est bien situé.", ["cependant", "pourtant", "en revanche", "toutefois", "néanmoins"], "Il faut exprimer une opposition."),

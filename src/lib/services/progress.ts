@@ -1,7 +1,7 @@
 import { and, asc, eq, gte, sql } from "drizzle-orm";
 
 import type { Db } from "@/lib/db/client";
-import { attempts, knowledgePoints, learnerErrors, lessonSessions, masteryStates, modelRuns, reviewItems } from "@/lib/db/schema";
+import { attempts, exercises, knowledgePoints, learnerErrors, lessonSessions, masteryStates, modelRuns, reviewItems } from "@/lib/db/schema";
 import { aggregate, summarize, type MasterySummary } from "@/lib/domain/mastery";
 import { SKILLS, type Skill } from "@/lib/domain/types";
 
@@ -54,6 +54,16 @@ export async function getProgress(db: Db, userId: string, now = new Date()) {
     .from(attempts)
     .where(eq(attempts.userId, userId));
 
+  // Listening items (dictation, listen-and-choose) use the browser's synthetic voice: reported as counts, not a skill estimate.
+  const [listening] = await db
+    .select({
+      answered: sql<number>`count(*)::int`,
+      correct: sql<number>`count(*) filter (where ${attempts.isCorrect})::int`,
+    })
+    .from(attempts)
+    .innerJoin(exercises, eq(exercises.id, attempts.exerciseId))
+    .where(and(eq(attempts.userId, userId), eq(attempts.status, "applied"), eq(exercises.skill, "listening")));
+
   const [sessions] = await db
     .select({
       completed: sql<number>`count(*) filter (where ${lessonSessions.status} = 'completed')::int`,
@@ -87,6 +97,7 @@ export async function getProgress(db: Db, userId: string, now = new Date()) {
     concepts: conceptViews,
     weakest,
     activity: { ...activity, sessionsCompleted: sessions.completed, sessionsTotal: sessions.total },
+    listening,
     errors: errorsAgg,
     reviews,
     telemetry,

@@ -45,8 +45,11 @@ export interface ConceptEvidence {
 
 export type LessonStatus = "placed" | "completed" | "in_progress" | "next" | "locked";
 
-/** A lesson is mastered enough to move on at mean ≥ 0.6 over ≥ 3 answers, or after 8 answers regardless. */
-export const GATE = { minMean: 0.6, minEvidence: 3, moveOnEvidence: 8 } as const;
+/**
+ * A lesson is mastered enough to move on at mean ≥ 0.6 over ≥ 3 answers, or after 14 answers regardless: more
+ * than a lesson block holds (up to 10 items), so a lesson answered badly always gets at least one round of drills.
+ */
+export const GATE = { minMean: 0.6, minEvidence: 3, moveOnEvidence: 14 } as const;
 
 export function isReadyToMoveOn(c: ConceptEvidence | undefined): boolean {
   if (!c) return false;

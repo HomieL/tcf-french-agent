@@ -1,6 +1,7 @@
 import type Anthropic from "@anthropic-ai/sdk";
 import { describe, expect, it } from "vitest";
 
+import { forcesWrongElision } from "@/lib/content/curriculum/check";
 import { ALL_BANK, DRILL_BANK, WRITING_BANK } from "@/lib/content/exercise-bank";
 import { ALL_KNOWLEDGE_POINT_KEYS } from "@/lib/content/knowledge";
 import { KNOWLEDGE_POINT_KEYS } from "@/lib/content/knowledge-points";
@@ -19,6 +20,10 @@ describe("seed content integrity", () => {
     }
     expect(new Set(ALL_BANK.map((b) => b.id)).size).toBe(ALL_BANK.length);
   });
+  it("no fill-in item forces a wrong non-elided form (Je te ___ → « te enverrai »)", () => {
+    for (const b of ALL_BANK) if (b.content.type === "fill_blank") expect(forcesWrongElision(b.content.prompt, b.content.acceptedAnswers), b.id).toBe(false);
+  });
+
   it("every accepted answer matches itself deterministically", () => {
     for (const b of ALL_BANK) {
       if (!hasAcceptedAnswers(b.content)) continue;

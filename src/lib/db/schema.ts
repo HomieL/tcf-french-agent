@@ -68,6 +68,40 @@ export const lessonProgress = pgTable(
   (t) => [primaryKey({ columns: [t.userId, t.lessonKey] })],
 );
 
+/** Learner data: one spaced-repetition card per word the learner has met (word content in src/lib/content/vocab). */
+export const vocabCards = pgTable(
+  "vocab_cards",
+  {
+    userId: text("user_id").notNull(),
+    wordKey: text("word_key").notNull(),
+    /** Head word, so the same word is never carded twice from two sources. */
+    lemma: text("lemma").notNull(),
+    /** lesson: introduced with a learning-path lesson | core: added from the core word list */
+    source: text("source").notNull(),
+    card: jsonb("card").$type<Record<string, unknown>>().notNull(),
+    due: ts("due").notNull(),
+    reps: integer("reps").notNull().default(0),
+    lapses: integer("lapses").notNull().default(0),
+    lastReviewedAt: ts("last_reviewed_at"),
+    introducedAt: ts("introduced_at").notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.userId, t.wordKey] }), index("vocab_cards_due_idx").on(t.userId, t.due)],
+);
+
+export const vocabReviews = pgTable(
+  "vocab_reviews",
+  {
+    id: text("id").primaryKey(),
+    userId: text("user_id").notNull(),
+    wordKey: text("word_key").notNull(),
+    rating: integer("rating").notNull(),
+    previousDue: ts("previous_due").notNull(),
+    nextDue: ts("next_due").notNull(),
+    reviewedAt: ts("reviewed_at").notNull(),
+  },
+  (t) => [index("vocab_reviews_user_idx").on(t.userId, t.reviewedAt)],
+);
+
 export const lessonSessions = pgTable(
   "lesson_sessions",
   {
