@@ -16,3 +16,6 @@ export class BadRequestError extends Error {
 export class UnauthorizedError extends Error {
   readonly status = 401;
 }
+export class TooManyRequestsError extends Error {
+  readonly status = 429;
+}

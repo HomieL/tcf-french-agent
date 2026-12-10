@@ -369,3 +369,26 @@ export const appErrors = pgTable(
   },
   (t) => [index("app_errors_created_idx").on(t.createdAt)],
 );
+
+/**
+ * Problems learners report from inside the app: wrong feedback on an answer, bugs, ideas. Learner
+ * data (exported, moved on sign-up, deleted with the account). `attemptId` links a "wrong feedback"
+ * report to the graded answer, so a reviewer can see exactly what the model said.
+ */
+export const feedbackReports = pgTable(
+  "feedback_reports",
+  {
+    id: text("id").primaryKey(),
+    userId: text("user_id").notNull(),
+    /** wrong_feedback | bug | idea | other */
+    kind: text("kind").notNull(),
+    message: text("message").notNull(),
+    /** Path the report was sent from, without query string. */
+    pagePath: text("page_path"),
+    attemptId: text("attempt_id").references(() => attempts.id, { onDelete: "set null" }),
+    /** open | resolved */
+    status: text("status").notNull().default("open"),
+    createdAt: ts("created_at").notNull().defaultNow(),
+  },
+  (t) => [index("feedback_reports_user_idx").on(t.userId, t.createdAt), index("feedback_reports_created_idx").on(t.createdAt)],
+);

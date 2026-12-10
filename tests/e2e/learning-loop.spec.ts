@@ -244,6 +244,12 @@ test.describe("TCF writing practice", () => {
     await expect(page.getByRole("heading", { name: "Rubric" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Language corrections" })).toBeVisible();
 
+    // Wrong feedback can be reported right under the corrections, tied to that answer.
+    await page.getByRole("button", { name: "Report wrong feedback" }).first().click();
+    await page.getByLabel("What is wrong with this feedback?").fill("This correction changed a word I used correctly.");
+    await page.getByRole("button", { name: "Send report" }).click();
+    await expect(page.getByText("Thanks, your report was sent.")).toBeVisible();
+
     // Reloading shows the saved result, not a blank editor.
     await page.reload();
     await expect(page.getByTestId("score-range")).toBeVisible();
@@ -282,6 +288,13 @@ test.describe("account basics", () => {
     await expect(page.getByTestId("planning-status")).toContainText("Choosing what to practice");
     await expect(page).toHaveURL(/\/session\//);
 
+    // The footer report form sends the page path along with the message.
+    await page.getByRole("button", { name: "Report a problem" }).click();
+    await page.getByLabel("What kind of problem?").selectOption("idea");
+    await page.getByLabel("What happened?").fill("Please add a dark mode.");
+    await page.getByRole("button", { name: "Send report" }).click();
+    await expect(page.getByText("Thanks, your report was sent.")).toBeVisible();
+
     await page.getByTestId("account-link").click();
     await expect(page.getByRole("heading", { name: "Your account" })).toBeVisible();
     const exported = await page.request.get("/api/account/export");
@@ -289,6 +302,8 @@ test.describe("account basics", () => {
     const data = await exported.json();
     expect(data.profile.displayName).toBe("Noé");
     expect(data.sessions).toHaveLength(1);
+    expect(data.feedbackReports).toEqual([expect.objectContaining({ kind: "idea", message: "Please add a dark mode." })]);
+    expect(data.feedbackReports[0].pagePath).toMatch(/^\/session\//);
 
     await expect(page.getByTestId("delete-account")).toBeDisabled();
     await page.getByLabel(/I understand this permanently deletes/).check();

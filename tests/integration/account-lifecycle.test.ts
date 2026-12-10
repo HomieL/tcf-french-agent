@@ -10,6 +10,7 @@ import {
   authUsers,
   errorOccurrences,
   exercises,
+  feedbackReports,
   learnerErrors,
   learnerProfiles,
   lessonSessions,
@@ -21,6 +22,7 @@ import {
 import { DELETED_USER_ID, deleteLearnerData, exportLearnerData } from "@/lib/services/accounts";
 import { submitExerciseAttempt } from "@/lib/services/attempts";
 import { recordAppError } from "@/lib/services/error-log";
+import { submitFeedbackReport } from "@/lib/services/feedback-reports";
 import { startWritingTask, submitWritingTask } from "@/lib/services/tcf-writing";
 import { ScriptedProvider, T0, evaluation, freshDb, insertExercises, onboard } from "./helpers";
 
@@ -42,10 +44,11 @@ async function fullLearner(userId: string) {
   await submitExerciseAttempt(db, provider, userId, { exerciseId: ids[0], response: "avons allé" }, T0);
   const { exerciseId } = await startWritingTask(db, userId, "t1-nouveau-voisin", T0);
   await submitWritingTask(db, provider, userId, { exerciseId, text: "Bonjour, je suis votre voisine." }, T0);
+  await submitFeedbackReport(db, userId, { kind: "bug", message: "The timer froze.", pagePath: "/session" }, T0);
 }
 
 async function counts(userId: string) {
-  const n = async (table: typeof learnerProfiles | typeof lessonSessions | typeof exercises | typeof attempts | typeof learnerErrors | typeof masteryStates | typeof reviewItems | typeof writingAssessments | typeof modelRuns) =>
+  const n = async (table: typeof learnerProfiles | typeof lessonSessions | typeof exercises | typeof attempts | typeof learnerErrors | typeof masteryStates | typeof reviewItems | typeof writingAssessments | typeof feedbackReports | typeof modelRuns) =>
     (await db.select().from(table).where(eq(table.userId, userId))).length;
   return {
     profiles: await n(learnerProfiles),
@@ -56,6 +59,7 @@ async function counts(userId: string) {
     mastery: await n(masteryStates),
     reviews: await n(reviewItems),
     writing: await n(writingAssessments),
+    reports: await n(feedbackReports),
     modelRuns: await n(modelRuns),
   };
 }
@@ -87,6 +91,7 @@ describe("exportLearnerData", () => {
     expect(data.errorOccurrences).toHaveLength(1);
     expect(data.reviews).toHaveLength(1);
     expect(data.writingAssessments).toHaveLength(1);
+    expect(data.feedbackReports).toHaveLength(1);
     expect(data.modelRuns.length).toBeGreaterThan(0);
     const json = JSON.stringify(data);
     expect(json).not.toMatch(/password|access_token|refresh_token/i);

@@ -1,6 +1,6 @@
 import { getCurrentUser, type CurrentUser } from "@/lib/auth";
 import { getDb, type Db } from "@/lib/db/client";
-import { BadRequestError, ConflictError, NotFoundError, UnauthorizedError } from "@/lib/errors";
+import { BadRequestError, ConflictError, NotFoundError, TooManyRequestsError, UnauthorizedError } from "@/lib/errors";
 import { getProvider, type LlmProvider } from "@/lib/llm";
 import { MockProvider } from "@/lib/llm/mock";
 import { checkBudget } from "@/lib/services/budget";
@@ -55,7 +55,7 @@ export async function handle(req: Request, fn: (ctx: HandlerContext) => Promise<
     return Response.json(body, { status, headers: limited ? { "x-ai-budget": "limited" } : undefined });
   } catch (err) {
     if (err instanceof BadRequestError) return Response.json({ error: err.message, details: err.details ?? null }, { status: 400 });
-    if (err instanceof NotFoundError || err instanceof ConflictError || err instanceof UnauthorizedError) {
+    if (err instanceof NotFoundError || err instanceof ConflictError || err instanceof UnauthorizedError || err instanceof TooManyRequestsError) {
       return Response.json({ error: err.message }, { status: err.status });
     }
     console.error(err);

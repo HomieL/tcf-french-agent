@@ -24,6 +24,8 @@ Account basics: /account (JSON export of all learner data; deletion via Better A
 which anonymizes model_runs instead of deleting them so spend caps cannot be reset), /privacy (must stay in sync
 with what the code sends where), planning progress status, and server-error capture in `app_errors` (from
 `handle()` 5xx and `src/instrumentation.ts` onRequestError; no headers or bodies stored; read with `npm run errors`).
+In-app problem reports (`feedback_reports`; footer "Report a problem" and "Report wrong feedback" under graded answers, linked
+to the attempt; 20/day per learner; learner data, so exported/moved/deleted with it; read with `npm run feedback`).
 Not yet: audio (listening/speaking), full 60-minute section mode, weekly reports, fixed eval set, deployment itself.
 
 ## Layout
