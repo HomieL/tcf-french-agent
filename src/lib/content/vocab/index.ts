@@ -32,6 +32,8 @@ export interface VocabWord {
   /** Order within the level (1 = most useful first). */
   rank: number;
   source: "core" | "lesson";
+  /** "canada": from the life-in-Canada supplement (words of public-service texts that textbooks lack). */
+  topic: string | null;
   lessonKey: string | null;
   examples: WordExample[];
   /** Native speaker recording on Wikimedia Commons (Lingua Libre, CC BY-SA 4.0). */
@@ -46,6 +48,7 @@ interface RawWord {
   display: string;
   gloss: string[];
   audio: { file: string; speaker: string } | null;
+  topic?: string;
 }
 
 /** Commons serves an mp3 transcode of each recording at a path derived from the md5 of the file name. */
@@ -79,6 +82,7 @@ export const CORE_WORDS: VocabWord[] = raw
     level: levels[w.key].level,
     rank: levels[w.key].rank,
     source: "core" as const,
+    topic: w.topic ?? null,
     lessonKey: null,
     examples: (examples[w.key] ?? []).map((e) => ({ fr: e.fr, en: e.en, source: { id: e.id, author: e.author } })),
     audio: audioOf(w.audio),
@@ -87,10 +91,11 @@ export const CORE_WORDS: VocabWord[] = raw
 
 const coreByLemma = new Map(CORE_WORDS.map((w) => [w.lemma, w]));
 
-/** "le café" → "café", "l'eau (f.)" → "eau", "s'il vous plaît" stays a phrase. */
+/** "le café" → "café", "l'eau (f.)" → "eau", "oui / non" → "oui", "s'il vous plaît" stays a phrase. */
 export function headWord(fr: string): string {
   return fr
     .toLowerCase()
+    .split(" / ")[0]
     .replace(/\(.*?\)/g, "")
     .replace(/^(le|la|les|un|une|des)\s+/, "")
     .replace(/^l['’]/, "")
@@ -119,6 +124,7 @@ export const LESSON_WORDS: VocabWord[] = PATH.flatMap((l) => {
       level: l.level,
       rank: l.order * 100 + i,
       source: "lesson" as const,
+      topic: null,
       lessonKey: l.key,
       // A lesson word that is also a core word borrows its examples and its native recording.
       examples: core?.examples ?? [],

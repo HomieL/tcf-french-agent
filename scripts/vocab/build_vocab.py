@@ -178,10 +178,23 @@ def main():
     glosses = load_glosses(f"{data}/wikdict/fr-en.sqlite3")
     audio = load_audio(f"{data}/linguallibre/titles.txt")
 
-    # 1. Select words and assign levels.
-    chosen = []
+    # 1. Select words and assign levels. The TreeTagger version is the base; it mis-lemmatizes invariable nouns
+    # ending in -s (mois -> moi, cours -> cour, fils -> fil), so lemmas missing from it come from the CRF version.
+    rows = []
     with open(f"{data}/flelex/FleLex_TT.csv", encoding="utf-8") as f:
+        rows += list(csv.DictReader(f, delimiter="\t"))
+    tt_lemmas = {norm(r["word"]) for r in rows}
+    crf_tags = {"N": "NOM", "V": "VER", "ADJ": "ADJ", "ADV": "ADV", "INT": "INT"}
+    with open(f"{data}/flelex/FleLex_CRF.csv", encoding="utf-8") as f:
         for r in csv.DictReader(f, delimiter="\t"):
+            w = norm(r["word"])
+            # Only what the TreeTagger bug loses: nouns ending in -s/-x that are common in general French.
+            if w in tt_lemmas or r["tag"] != "N" or not w.endswith(("s", "x")) or lexique.get((w, "NOM"), {}).get("freq", 0) < 10:
+                continue
+            rows.append({"word": r["word"], "tag": crf_tags[r["tag"]], **{f"freq_{lv}": r[f"freq_{lv.lower()}"] for lv in LEVELS}})
+    chosen = []
+    if rows:
+        for r in rows:
             tag, lemma = r["tag"], norm(r["word"])
             if lemma in GRAMMAR_WORDS or lemma in WORD_BLOCKLIST or lemma in overrides["drop"]:
                 continue
@@ -212,6 +225,27 @@ def main():
             gloss = overrides["gloss"].get(lemma, gloss)
             level = overrides["level"].get(lemma, level)
             chosen.append({"lemma": lemma, "pos": pos, "level": level, "freq": freq, "gender": gender, "display": disp, "gloss": gloss})
+
+    # 1b. Life-in-Canada supplement: words frequent in authentic public-service texts that FLELex (built from
+    # textbooks) lacks. Candidates come from scripts/quality (corpus coverage); reviewers keep, level or drop them.
+    have = {w["lemma"] for w in chosen}
+    with open(os.path.join(here, "supplement-candidates.json"), encoding="utf-8") as f:
+        supplement = json.load(f)["candidates"]
+    for c in supplement:
+        lemma, cg = c["lemma"], c["pos"]
+        if lemma in have or lemma in overrides["drop"] or lemma in WORD_BLOCKLIST or (lemma, cg) not in lexique:
+            continue
+        lex = lexique[(lemma, cg)]
+        pos = overrides["pos"].get(lemma, POS[cg])
+        gloss = overrides["gloss"].get(lemma) or gloss_for(lemma, pos, glosses)
+        if not gloss:
+            continue
+        genders = set(overrides["gender"][lemma].split("/")) if pos == "noun" and lemma in overrides["gender"] else lex["genders"]
+        disp, gender = display_for(lemma, pos, genders if pos == "noun" else set())
+        # Provisional level from general frequency; the review sets the final one.
+        level = overrides["level"].get(lemma) or ("A2" if lex["freq"] >= 40 else "B1" if lex["freq"] >= 10 else "B2")
+        chosen.append({"lemma": lemma, "pos": pos, "level": level, "freq": lex["freq"], "gender": gender,
+                       "display": overrides["display"].get(lemma, disp), "gloss": gloss, "topic": "canada"})
 
     # One card per lemma: the part of speech taught earliest (then the most frequent); order within a level by frequency.
     best = {}
@@ -304,6 +338,7 @@ def main():
         words_out.append({
             "key": key, "lemma": w["lemma"], "pos": w["pos"], "gender": w["gender"], "display": w["display"],
             "gloss": w["gloss"], "audio": {"file": a[1], "speaker": a[0]} if a else None,
+            **({"topic": w["topic"]} if w.get("topic") else {}),
         })
         levels_out[key] = {"level": w["level"], "rank": rank[w["level"]]}
 

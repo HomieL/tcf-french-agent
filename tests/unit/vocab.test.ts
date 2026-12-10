@@ -39,6 +39,13 @@ describe("core vocabulary data", () => {
     }
   });
 
+  it("includes the life-in-Canada supplement and the -s nouns FLELex's TreeTagger version loses", () => {
+    const lemmas = new Set(CORE_WORDS.map((w) => w.lemma));
+    for (const w of ["mois", "fois", "cours", "fils", "renseignement", "admissible", "prestation", "délai"]) expect(lemmas, w).toContain(w);
+    expect(CORE_WORDS.filter((w) => w.topic === "canada").length).toBeGreaterThan(300);
+    expect(lemmas.has("cégep")).toBe(false);
+  });
+
   it("most words have a native recording and an example", () => {
     const withAudio = CORE_WORDS.filter((w) => w.audio).length / CORE_WORDS.length;
     const withExample = CORE_WORDS.filter((w) => w.examples.length > 0).length / CORE_WORDS.length;

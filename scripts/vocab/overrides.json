@@ -68,10 +68,13 @@
   "psychiatre": "m/f",
   "aubergiste": "m/f",
   "tchèque": "m",
-  "gens": "m"
+  "gens": "m",
+  "cours": "m",
+  "sens": "m"
  },
  "display": {
-  "gens": "les gens"
+  "gens": "les gens",
+  "arrivant": "un nouvel arrivant / une nouvelle arrivante"
  },
  "drop": [
   "gosse",
@@ -79,7 +82,11 @@
   "môme"
  ],
  "gloss": {},
- "level": {},
+ "level": {
+  "fois": "A1",
+  "deuxième": "A1",
+  "troisième": "A1"
+ },
  "pos": {
   "cocher": "verb",
   "désoler": "adjective"

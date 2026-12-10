@@ -29,6 +29,11 @@ function WordCard({ card, onRate, busy }: { card: WordCardView; onRate: (rating:
         {card.gender && <span className="chip">{GENDER[card.gender] ?? card.gender}</span>}
         {card.isNew && <span className="chip border-accent text-accent">new</span>}
         {card.source === "lesson" && <span className="chip">from a lesson</span>}
+        {card.topic === "canada" && (
+          <span className="chip" title="Frequent in public-service texts (health, housing, work, government) but rare in textbooks">
+            life in Canada
+          </span>
+        )}
       </div>
       <div className="flex items-center gap-3">
         <p lang="fr" className="text-3xl font-semibold tracking-tight" data-testid="word">
