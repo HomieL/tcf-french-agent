@@ -59,6 +59,7 @@ export function checkCurriculum(units: Unit[]): string[] {
         if (prompts.has(normalizeAnswer(p.prompt))) problems.push(`${pat}: duplicate prompt`);
         prompts.add(normalizeAnswer(p.prompt));
         if (!p.explanation.trim()) problems.push(`${pat}: explanation is empty`);
+        if (p.rule !== undefined && !(Number.isInteger(p.rule) && p.rule >= 0 && p.rule < l.explanation.length)) problems.push(`${pat}: rule must index an explanation paragraph`);
         if (p.difficulty !== undefined && (p.difficulty < 0 || p.difficulty > 1)) problems.push(`${pat}: difficulty must be 0..1`);
         try {
           parseExerciseContent(practiceToContent(p));

@@ -59,6 +59,13 @@ export const CURRICULUM_BANK: BankExercise[] = PATH.flatMap((l) => [
   })),
 ]);
 
+/** The rule a curated lesson item checks, from its bank id (`<lesson>-p<n>`), or null. */
+export function practiceRule(bankId: string | null | undefined): number | null {
+  const m = bankId ? /^(.+)-p(\d+)$/.exec(bankId) : null;
+  if (!m) return null;
+  return pathLesson(m[1])?.practice[Number(m[2]) - 1]?.rule ?? null;
+}
+
 /** Number of items a lesson block serves (curated practice plus derived listening). */
 export function lessonItemCount(key: string): number {
   return CURRICULUM_BANK.filter((b) => b.concept === key).length;

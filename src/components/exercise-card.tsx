@@ -83,6 +83,7 @@ export function ExerciseCard({
   onChanged,
   onContinue,
   showConcept = true,
+  inline = false,
 }: {
   item: SessionExerciseView;
   index: number;
@@ -90,6 +91,8 @@ export function ExerciseCard({
   onContinue?: () => void;
   /** Off inside a lesson's practice, where the concept is the lesson itself. */
   showConcept?: boolean;
+  /** Inside a rule card (quick check): no numbering, a smaller prompt. */
+  inline?: boolean;
 }) {
   const c = item.content;
   const initial = item.lastAttempt?.canRevise ? item.lastAttempt.response : c.type === "sentence_correction" ? c.prompt : "";
@@ -172,7 +175,7 @@ export function ExerciseCard({
       <div className="space-y-4">
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
           <span className="font-semibold text-accent">
-            {onContinue ? "" : `${index + 1}. `}
+            {onContinue || inline ? "" : `${index + 1}. `}
             {TYPE_LABEL[c.type] ?? c.type}
           </span>
           <span lang="fr" className="text-muted">
@@ -187,7 +190,7 @@ export function ExerciseCard({
         </div>
         {c.type === "reading_mcq" && <p className="whitespace-pre-wrap rounded-xl bg-surface-2 p-4 leading-relaxed">{c.passage}</p>}
         {(c.type === "listen_choice" || c.type === "dictation") && <ListenPanel text={c.audioText} reveal={locked} />}
-        <p className="text-2xl font-semibold leading-snug text-balance sm:text-[1.75rem]" data-testid="prompt">
+        <p className={`font-semibold leading-snug text-balance ${inline ? "text-xl" : "text-2xl sm:text-[1.75rem]"}`} data-testid="prompt">
           {c.prompt}
         </p>
         {c.type === "short_writing" && (

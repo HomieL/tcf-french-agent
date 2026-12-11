@@ -6,7 +6,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { PublicLesson } from "@/lib/services/curriculum";
 import type { SessionExerciseView, SessionReviewView, SessionView } from "@/lib/services/sessions";
 import { ExerciseCard, TYPE_LABEL } from "./exercise-card";
-import { ArrowRightIcon, BookIcon, CardsIcon, CheckIcon, CloseIcon, RepeatIcon } from "./icons";
+import { ArrowRightIcon, BookIcon, CardsIcon, CheckIcon, CloseIcon, PencilIcon, RepeatIcon } from "./icons";
 import {
   LessonContent,
   LessonExamples,
@@ -42,19 +42,66 @@ type Item = SessionExerciseView | SessionReviewView;
 
 const itemDone = (it: Item) => (it.kind === "review" ? it.done : it.status === "completed");
 
+/** The final quiz always keeps at least this many of a lesson's questions. */
+const MIN_QUIZ = 4;
+const checkKey = (blockIndex: number, rule: number) => `${blockIndex}:${rule}`;
+
+/**
+ * One quick check per rule, chosen when the session opens: the lesson's first item that names the rule.
+ * At most (items − MIN_QUIZ) checks, in rule order, so the final quiz still tests the lesson.
+ */
+function chooseChecks(view: SessionView): Map<string, string> {
+  const checks = new Map<string, string>();
+  for (const b of view.blocks) {
+    if (!b.lesson) continue;
+    const budget = Math.max(0, b.items.length - MIN_QUIZ);
+    const tagged = b.items.filter((it): it is SessionExerciseView => it.kind === "exercise" && it.ruleIndex !== null).sort((a, c) => a.ruleIndex! - c.ruleIndex!);
+    for (const it of tagged) {
+      const k = checkKey(b.index, it.ruleIndex!);
+      if (checks.size >= budget) break;
+      if (!checks.has(k)) checks.set(k, it.id);
+    }
+  }
+  return checks;
+}
+
 /** Steps are fixed when the session opens, so refreshing the view after each answer never reshuffles them. */
-function buildSteps(view: SessionView): Step[] {
+function buildSteps(view: SessionView, checkIds: Set<string>): Step[] {
   const steps: Step[] = [];
   for (const b of view.blocks) {
-    // Teach the lesson only before its practice has started; afterwards it stays available as notes.
-    if (b.lesson && !b.items.some(itemDone)) {
+    // Teach the lesson until its final quiz has started (quick checks don't count); afterwards it stays as notes.
+    const quizStarted = b.items.some((it) => itemDone(it) && !checkIds.has(it.id));
+    if (b.lesson && !quizStarted) {
       const lesson = b.lesson;
       steps.push(...learnParts(lesson).map((p): Step => ({ kind: "learn", blockIndex: b.index, lesson, ...p })));
     }
-    for (const it of b.items) steps.push({ kind: "item", blockIndex: b.index, id: it.id });
+    // The quiz: the lesson's other questions, then any quick check that was skipped.
+    const ordered = [...b.items.filter((it) => !checkIds.has(it.id)), ...b.items.filter((it) => checkIds.has(it.id))];
+    for (const it of ordered) steps.push({ kind: "item", blockIndex: b.index, id: it.id });
   }
   steps.push({ kind: "summary" });
   return steps;
+}
+
+/** A rule's quick check: one question on the same card, opened on demand. */
+function QuickCheck({ item, onAnswered }: { item: SessionExerciseView; onAnswered: () => void }) {
+  const [open, setOpen] = useState(item.status === "completed");
+  if (!open) {
+    return (
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-2xl border border-dashed border-accent/50 bg-accent-soft/50 px-4 py-3" data-testid="quick-check">
+        <button className="btn-secondary border border-accent/30 bg-surface" onClick={() => setOpen(true)} data-testid="open-check">
+          <PencilIcon className="h-4 w-4" /> Check yourself
+        </button>
+        <p className="text-sm text-muted">One question on this rule. If you skip it, it comes back in the final quiz.</p>
+      </div>
+    );
+  }
+  return (
+    <section className="space-y-4 rounded-2xl border border-accent/30 bg-surface p-5 animate-rise" data-testid="quick-check" aria-label="Check yourself">
+      <p className="eyebrow text-accent">Check yourself</p>
+      <ExerciseCard item={item} index={0} onChanged={onAnswered} showConcept={false} inline />
+    </section>
+  );
 }
 
 /** What a question is about, for the outline: its own prompt, not just its type. */
@@ -108,7 +155,25 @@ function LessonStepper({ steps, position }: { steps: LearnStepT[]; position: num
   );
 }
 
-function LearnStep({ step, steps, position, onContinue, onBack }: { step: LearnStepT; steps: LearnStepT[]; position: number; onContinue: () => void; onBack: (() => void) | null }) {
+function LearnStep({
+  step,
+  steps,
+  position,
+  onContinue,
+  onBack,
+  check,
+  checkRules,
+  onCheckAnswered,
+}: {
+  step: LearnStepT;
+  steps: LearnStepT[];
+  position: number;
+  onContinue: () => void;
+  onBack: (() => void) | null;
+  check: SessionExerciseView | null;
+  checkRules: Set<number>;
+  onCheckAnswered: (id: string) => void;
+}) {
   const ref = useRef<HTMLButtonElement>(null);
   useEffect(() => ref.current?.focus({ preventScroll: true }), [step]);
   useArrowKeys(onContinue, onBack);
@@ -120,10 +185,15 @@ function LearnStep({ step, steps, position, onContinue, onBack }: { step: LearnS
       {step.part === "intro" && (
         <div className="space-y-8">
           <LessonIntro lesson={lesson} as="h2" />
-          <LessonOverview lesson={lesson} />
+          <LessonOverview lesson={lesson} checkRules={checkRules} />
         </div>
       )}
-      {step.part === "explain" && <RuleCard lesson={lesson} index={step.index} size="lg" as="h2" />}
+      {step.part === "explain" && (
+        <div className="space-y-4">
+          <RuleCard lesson={lesson} index={step.index} size="lg" as="h2" />
+          {check && <QuickCheck key={check.id} item={check} onAnswered={() => onCheckAnswered(check.id)} />}
+        </div>
+      )}
       {step.part === "table" && <LessonTable lesson={lesson} />}
       {step.part === "examples" && <LessonExamples lesson={lesson} />}
       {step.part === "vocab" && <LessonVocabulary lesson={lesson} />}
@@ -135,7 +205,7 @@ function LearnStep({ step, steps, position, onContinue, onBack }: { step: LearnS
           </button>
         )}
         <button ref={ref} className="btn-primary btn-lg flex-1 sm:flex-none" onClick={onContinue} data-testid="continue">
-          {step.part === "intro" ? "Start the lesson" : last ? "Start practice" : "Continue"} <ArrowRightIcon className="h-5 w-5" />
+          {step.part === "intro" ? "Start the lesson" : last ? "Start the final quiz" : "Continue"} <ArrowRightIcon className="h-5 w-5" />
         </button>
         <p className="hidden text-sm text-muted sm:block">
           <span className="kbd">Enter</span> or <span className="kbd">→</span>
@@ -221,7 +291,21 @@ function StatusDot({ state, n }: { state: "done" | "wrong" | "current" | "todo";
   );
 }
 
-function Outline({ view, steps, index, go }: { view: SessionView; steps: Step[]; index: number; go: (i: number) => void }) {
+function Outline({
+  view,
+  steps,
+  index,
+  go,
+  quizItems,
+  learnCheck,
+}: {
+  view: SessionView;
+  steps: Step[];
+  index: number;
+  go: (i: number) => void;
+  quizItems: (b: SessionView["blocks"][number]) => Item[];
+  learnCheck: (s: LearnStepT) => SessionExerciseView | null;
+}) {
   const current = steps[index];
   return (
     <nav aria-label="Session outline" className="space-y-6" data-testid="session-outline">
@@ -238,6 +322,8 @@ function Outline({ view, steps, index, go }: { view: SessionView; steps: Step[];
                 <ol className="ml-4 space-y-0.5 border-l border-line pl-2">
                   {learn.map(([s, at], n) => {
                     const here = at === index;
+                    const check = learnCheck(s);
+                    const checkState = !check ? null : check.status !== "completed" ? "open" : check.lastAttempt?.isCorrect === false ? "wrong" : "right";
                     return (
                       <li key={at}>
                         <button
@@ -246,7 +332,16 @@ function Outline({ view, steps, index, go }: { view: SessionView; steps: Step[];
                           className={`flex w-full items-start gap-2 rounded-lg px-2 py-1.5 text-left text-sm ${here ? "bg-accent-soft font-semibold text-accent" : "text-text hover:bg-surface-2"}`}
                         >
                           <StatusDot state={at < index ? "done" : here ? "current" : "todo"} n={n + 1} />
-                          <span className="line-clamp-2">{learnPartTitle(s.lesson, s)}</span>
+                          <span className="line-clamp-2 flex-1">{learnPartTitle(s.lesson, s)}</span>
+                          {checkState && (
+                            <span
+                              className={`mt-0.5 shrink-0 ${checkState === "right" ? "text-good" : checkState === "wrong" ? "text-bad" : "text-muted"}`}
+                              title={checkState === "open" ? "Has a quick check" : checkState === "right" ? "Quick check: correct" : "Quick check: missed"}
+                            >
+                              {checkState === "right" ? <CheckIcon className="h-4 w-4" /> : checkState === "wrong" ? <CloseIcon className="h-4 w-4" /> : <PencilIcon className="h-4 w-4" />}
+                              <span className="sr-only">{checkState === "open" ? "quick check" : checkState === "right" ? "quick check correct" : "quick check missed"}</span>
+                            </span>
+                          )}
                         </button>
                       </li>
                     );
@@ -257,11 +352,11 @@ function Outline({ view, steps, index, go }: { view: SessionView; steps: Step[];
             <div className="space-y-1">
               {b.lesson && (
                 <p className="flex items-center gap-2 px-2 text-sm font-semibold">
-                  <CheckIcon className="h-4 w-4 text-accent" /> Practice
+                  <CheckIcon className="h-4 w-4 text-accent" /> Final quiz
                 </p>
               )}
               <ol className={b.lesson ? "ml-4 space-y-0.5 border-l border-line pl-2" : "space-y-0.5"}>
-                {b.items.map((it, n) => {
+                {quizItems(b).map((it, n) => {
                   const at = steps.findIndex((s) => s.kind === "item" && s.id === it.id);
                   const here = current.kind === "item" && current.id === it.id;
                   const ok = itemDone(it);
@@ -293,12 +388,24 @@ function Outline({ view, steps, index, go }: { view: SessionView; steps: Step[];
 
 export function SessionRunner({ initial }: { initial: SessionView }) {
   const [view, setView] = useState(initial);
-  const steps = useMemo(() => buildSteps(initial), [initial]);
+  const checks = useMemo(() => chooseChecks(initial), [initial]);
+  const checkIds = useMemo(() => new Set(checks.values()), [checks]);
+  const steps = useMemo(() => buildSteps(initial, checkIds), [initial, checkIds]);
   const firstOpen = useMemo(() => {
     const items = new Map(initial.blocks.flatMap((b) => b.items).map((it) => [it.id, it]));
+    // Still reading the lesson: resume on the card of the last quick check answered.
+    let resume = -1;
+    steps.forEach((s, i) => {
+      if (s.kind !== "learn" || s.part !== "explain") return;
+      const id = checks.get(checkKey(s.blockIndex, s.index));
+      if (id && itemDone(items.get(id)!)) resume = i;
+    });
+    if (resume >= 0) return resume;
     const i = steps.findIndex((s) => s.kind === "learn" || (s.kind === "item" && !itemDone(items.get(s.id)!)));
     return i < 0 ? steps.length - 1 : i;
-  }, [initial, steps]);
+  }, [initial, steps, checks]);
+  // Quick checks opened on a rule card. Once answered there, they leave the final quiz.
+  const [touched, setTouched] = useState<Set<string>>(() => new Set(initial.blocks.flatMap((b) => b.items).filter((it) => checkIds.has(it.id) && itemDone(it)).map((it) => it.id)));
   const [index, setIndex] = useState(initial.status === "abandoned" ? steps.length - 1 : firstOpen);
   const [notesOpen, setNotesOpen] = useState(false);
   const [sideTab, setSideTab] = useState<"outline" | "notes">("outline");
@@ -320,12 +427,22 @@ export function SessionRunner({ initial }: { initial: SessionView }) {
   const cardsTotal = steps.filter((s) => s.kind === "learn").length;
   const pct = cardsTotal + view.progress.total ? Math.round(((cardsRead + view.progress.done) / (cardsTotal + view.progress.total)) * 100) : 0;
 
+  const hasLearn = (blockIndex: number) => steps.some((s) => s.kind === "learn" && s.blockIndex === blockIndex);
+  const answeredOnCard = (id: string) => touched.has(id) && Boolean(items.get(id) && itemDone(items.get(id)!));
+  /** The final quiz of a block: every question not already answered on a rule card. */
+  const quizItems = (b: SessionView["blocks"][number]) => (hasLearn(b.index) ? b.items.filter((it) => !answeredOnCard(it.id)) : b.items);
+
   const go = useCallback((i: number) => {
     setIndex(Math.max(0, Math.min(i, steps.length - 1)));
     window.scrollTo({ top: 0 });
   }, [steps.length]);
-  const next = useCallback(() => go(index + 1), [go, index]);
-  const back = useMemo(() => (step.kind === "learn" && index > 0 && steps[index - 1].kind === "learn" ? () => go(index - 1) : null), [step, index, steps, go]);
+  const next = () => {
+    let i = index + 1;
+    // A quick check answered on its rule card is not asked again in the quiz.
+    for (let s = steps[i]; s?.kind === "item" && answeredOnCard(s.id); s = steps[i]) i++;
+    go(i);
+  };
+  const back = step.kind === "learn" && index > 0 && steps[index - 1].kind === "learn" ? () => go(index - 1) : null;
 
   async function finish() {
     setEnding(true);
@@ -337,9 +454,18 @@ export function SessionRunner({ initial }: { initial: SessionView }) {
 
   let header: string | null = null;
   if (block && step.kind === "item") {
-    const n = block.items.findIndex((it) => it.id === step.id) + 1;
-    header = `${block.type === "lesson" ? "Practice" : (BLOCK_LABEL[block.type] ?? block.type)} · Question ${n} of ${block.items.length}`;
+    const quiz = quizItems(block);
+    const n = quiz.findIndex((it) => it.id === step.id) + 1;
+    header = `${block.type === "lesson" ? "Final quiz" : (BLOCK_LABEL[block.type] ?? block.type)} · Question ${n} of ${quiz.length}`;
   }
+  const learnCheck = (s: LearnStepT): SessionExerciseView | null => {
+    if (s.part !== "explain") return null;
+    const id = checks.get(checkKey(s.blockIndex, s.index));
+    const it = id ? items.get(id) : undefined;
+    return it?.kind === "exercise" ? it : null;
+  };
+  const checkRules = (blockIndex: number) =>
+    new Set([...checks.keys()].filter((k) => k.startsWith(`${blockIndex}:`)).map((k) => Number(k.split(":")[1])));
 
   return (
     <div className="min-h-dvh">
@@ -371,7 +497,22 @@ export function SessionRunner({ initial }: { initial: SessionView }) {
             </p>
           )}
 
-          {step.kind === "learn" && <LearnStep key={index} step={step} steps={learnSteps} position={learnSteps.indexOf(step) + 1} onContinue={next} onBack={back} />}
+          {step.kind === "learn" && (
+            <LearnStep
+              key={index}
+              step={step}
+              steps={learnSteps}
+              position={learnSteps.indexOf(step) + 1}
+              onContinue={next}
+              onBack={back}
+              check={learnCheck(step)}
+              checkRules={checkRules(step.blockIndex)}
+              onCheckAnswered={(id) => {
+                setTouched((t) => new Set(t).add(id));
+                void refresh();
+              }}
+            />
+          )}
 
           {step.kind === "item" &&
             (() => {
@@ -449,7 +590,7 @@ export function SessionRunner({ initial }: { initial: SessionView }) {
                 <LessonContent lesson={lesson} compact />
               </div>
             ) : (
-              <Outline view={view} steps={steps} index={index} go={go} />
+              <Outline view={view} steps={steps} index={index} go={go} quizItems={quizItems} learnCheck={learnCheck} />
             )}
           </div>
         </aside>

@@ -44,7 +44,10 @@ export interface LessonTable {
  * Practice items are written in an authoring-friendly shape and converted to exercise content.
  * Every item carries an explanation that is shown after the learner answers.
  */
-export type PracticeItem =
+/** Every practice item may name the rule it checks: the 0-based index of a paragraph in `explanation`. */
+export type PracticeItem = PracticeItemBody & { rule?: number };
+
+type PracticeItemBody =
   | {
       kind: "choice";
       /** Question in English or simple French. */

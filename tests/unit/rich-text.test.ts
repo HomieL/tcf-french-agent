@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { parseBlocks, parseParagraph, parseRich, richProblems, stripRich } from "@/lib/content/rich-text";
+import { frenchSpans, parseBlocks, parseParagraph, parseRich, richProblems, stripRich } from "@/lib/content/rich-text";
 
 describe("lesson rich text", () => {
   it("splits French spans from English prose", () => {
@@ -65,5 +65,24 @@ describe("wrong forms", () => {
       { kind: "text", text: "." },
     ]);
     expect(stripRich("Never say *{!je vais à le parc}, say {au parc}.")).toBe("Never say *je vais à le parc, say au parc.");
+  });
+});
+
+describe("rule bodies with lines and bullets", () => {
+  it("groups bullet lines into a list and keeps other lines as paragraphs", () => {
+    const blocks = parseBlocks("Some letter pairs make one sound:\n- {ou} as in {vous}\n- {oi} as in {moi}\n- {au} as in {beau}\nThe pairs never change.");
+    expect(blocks.map((b) => b.kind)).toEqual(["inline", "list", "inline"]);
+    const list = blocks[1];
+    expect(list.kind === "list" && list.items).toHaveLength(3);
+  });
+
+  it("flags malformed bullets and French that crosses a line", () => {
+    expect(richProblems("# T\nLead:\n-no space", { heading: true })).toContain('bullet must start with "- ": -no space');
+    expect(richProblems("# T\nA {b\nc}", { heading: true }).some((p) => p.startsWith("French span crosses a line"))).toBe(true);
+    expect(richProblems("A tip\non two lines", { heading: false })).toContain("tips are one line");
+  });
+
+  it("lists the French spans of a text, wrong forms included", () => {
+    expect(frenchSpans("Say {au parc}, never {!à le parc}.")).toEqual(["au parc", "!à le parc"]);
   });
 });

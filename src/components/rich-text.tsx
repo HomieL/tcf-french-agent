@@ -49,7 +49,7 @@ export function RichInline({ text }: { text: string }) {
 /** A rule body: paragraphs of prose with French highlighted, and runs of French–meaning pairs as a glossary grid. */
 export function RichBody({ text, className = "" }: { text: string; className?: string }) {
   return (
-    <div className={`space-y-4 ${className}`}>
+    <div className={`space-y-3 ${className}`}>
       {parseBlocks(text).map((b, i) =>
         b.kind === "inline" ? (
           <p key={i}>
@@ -57,6 +57,19 @@ export function RichBody({ text, className = "" }: { text: string; className?: s
               <Segment key={j} s={s} />
             ))}
           </p>
+        ) : b.kind === "list" ? (
+          <ul key={i} className="space-y-2" data-testid="rule-list">
+            {b.items.map((item, j) => (
+              <li key={j} className="flex gap-3">
+                <span className="mt-[0.7em] h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true" />
+                <span>
+                  {item.map((s, k) => (
+                    <Segment key={k} s={s} />
+                  ))}
+                </span>
+              </li>
+            ))}
+          </ul>
         ) : (
           <dl key={i} className="grid grid-cols-1 gap-2 sm:grid-cols-2" data-testid="glossary">
             {b.entries.map((e) => (

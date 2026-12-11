@@ -390,24 +390,35 @@ test.describe("learning path for a complete beginner", () => {
     await page.getByRole("link", { name: "Preview" }).click();
     await expect(page.getByRole("heading", { name: "Les sons et l'écriture", level: 1 })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Common letter groups" })).toBeVisible();
-    await expect(page.getByRole("navigation", { name: "On this page" })).toContainText("Silent final letters");
+    await expect(page.getByRole("navigation", { name: "On this page" })).toContainText("Is the final consonant heard?");
 
     await page.goto("/");
     await page.getByRole("radio", { name: "15 min" }).click();
     await page.getByTestId("start-session").click();
     await expect(page.getByTestId("lesson-step")).toHaveAttribute("data-part", "intro");
-    // The overview lists the rules by title before the first card.
-    await expect(page.getByTestId("lesson-overview")).toContainText("Silent final letters");
+    // The overview lists the rules by title, and marks the ones with a quick check.
+    await expect(page.getByTestId("lesson-overview")).toContainText("Is the final consonant heard?");
+    await expect(page.getByTestId("lesson-overview")).toContainText("quick check");
     await page.getByTestId("continue").click();
     await expect(page.getByTestId("lesson-step")).toHaveAttribute("data-part", "explain");
-    // Each rule is a card with its own heading; French in it is marked as French.
-    await expect(page.getByTestId("rule").getByRole("heading", { level: 2 })).toHaveText("Spelling is predictable");
+    // Each rule is a card with its own heading; French in it is marked as French, examples as bullets.
+    await expect(page.getByTestId("rule").getByRole("heading", { level: 2 })).toHaveText("Is French spelling predictable?");
     await page.getByTestId("continue").click();
     await expect(page.getByTestId("rule").locator('[lang="fr"]').first()).toBeVisible();
-    // Back returns to the previous card; the outline names questions by their prompt, not their type.
-    await page.getByRole("button", { name: "Back" }).click();
-    await expect(page.getByTestId("rule").getByRole("heading", { level: 2 })).toHaveText("Spelling is predictable");
+    await expect(page.getByTestId("rule-list").first()).toBeVisible();
+    // The outline names questions by their prompt; the quick check is still in the quiz list.
     await expect(page.getByTestId("session-outline")).toContainText("which letter is silent?");
+    // A quick check opens on the rule card and is graded there.
+    await page.getByTestId("open-check").click();
+    const check = page.getByTestId("quick-check").getByTestId("exercise");
+    await answerCard(check, await rightAnswer(page, check));
+    await expect(check.getByTestId("verdict")).toHaveText("Correct");
+    await expect(page.getByTestId("session-outline")).not.toContainText("which letter is silent?");
+    // Back returns to the previous card; coming back, the answered check is still shown.
+    await page.getByRole("button", { name: "Back", exact: true }).click();
+    await expect(page.getByTestId("rule").getByRole("heading", { level: 2 })).toHaveText("Is French spelling predictable?");
+    await page.getByTestId("continue").click();
+    await expect(page.getByTestId("quick-check").getByTestId("verdict")).toHaveText("Correct");
 
     const answered = await runSession(page, async (card) => {
       await answerCard(card, await rightAnswer(page, card));
@@ -424,9 +435,10 @@ test.describe("learning path for a complete beginner", () => {
         await page.getByTestId("side-outline-tab").click();
       }
     });
+    // The quick check answered on its card is not asked again: the quiz holds the other questions.
     expect(answered).toBeGreaterThanOrEqual(5);
     await expect(page.getByTestId("session-complete")).toBeVisible();
-    await expect(page.getByTestId("session-summary")).toContainText(`${answered}/${answered}`);
+    await expect(page.getByTestId("session-summary")).toContainText(`${answered + 1}/${answered + 1}`);
 
     await page.goto("/learn");
     await expect(page.getByTestId("path-lesson").filter({ hasText: "Les sons et l'écriture" })).toHaveAttribute("data-status", "completed");

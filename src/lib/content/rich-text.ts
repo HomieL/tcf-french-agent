@@ -7,6 +7,8 @@
  * - `{!…}` marks a WRONG French form (a mistake being warned about): shown struck through, never played.
  *   A `*` written just before it (the linguists' mark for an ungrammatical form) is folded into that style.
  * - An explanation paragraph starts with `# Title\n`: a short English heading for its rule card.
+ * - After the heading, the body is one or more lines. A line starting with `- ` is a bullet; consecutive
+ *   bullets form a list. Other lines are short paragraphs.
  *
  * Pure functions, no I/O: used by the renderer and by the curriculum checker.
  */
@@ -19,7 +21,10 @@ export interface GlossaryEntry {
   en: string;
 }
 
-export type RichBlock = { kind: "inline"; segments: RichSegment[] } | { kind: "glossary"; entries: GlossaryEntry[] };
+export type RichBlock =
+  | { kind: "inline"; segments: RichSegment[] }
+  | { kind: "glossary"; entries: GlossaryEntry[] }
+  | { kind: "list"; items: RichSegment[][] };
 
 export function parseRich(text: string): RichSegment[] {
   const out: RichSegment[] = [];
@@ -53,12 +58,12 @@ const SEP = /(?:,\s*(?:and\s+)?|;\s*|\s+and\s+)/y;
 const MIN_GLOSSARY = 3;
 
 /**
- * Splits a body into inline text and glossary grids. A glossary is a run of at least three
- * `{fr} (meaning)` pairs separated only by commas, semicolons or "and", starting the paragraph, a sentence
+ * Splits one line into inline text and glossary grids. A glossary is a run of at least three
+ * `{fr} (meaning)` pairs separated only by commas, semicolons or "and", starting the line, a sentence
  * or right after a colon (so a grid never starts halfway through a list). Anything else stays inline,
  * so the text a learner sees is never reordered or lost.
  */
-export function parseBlocks(body: string): RichBlock[] {
+function parseLine(body: string): RichBlock[] {
   const blocks: RichBlock[] = [];
   let inlineStart = 0;
   let i = 0;
@@ -79,7 +84,7 @@ export function parseBlocks(body: string): RichBlock[] {
       if (!s) break;
       pos = SEP.lastIndex;
     }
-    // Only a whole list becomes a grid: it must start the paragraph, a sentence, or follow a colon.
+    // Only a whole list becomes a grid: it must start the line, a sentence, or follow a colon.
     const lead = body.slice(inlineStart, open).trimEnd();
     const startsList = lead === "" || /[:.!?]$/.test(lead);
     if (entries.length >= MIN_GLOSSARY && startsList) {
@@ -97,6 +102,31 @@ export function parseBlocks(body: string): RichBlock[] {
   const tail = body.slice(inlineStart);
   if (tail.trim()) blocks.push({ kind: "inline", segments: parseRich(tail) });
   return blocks;
+}
+
+const BULLET = /^- /;
+
+/** A rule body: short paragraphs (each may hold a glossary run) and bullet lists, in order. */
+export function parseBlocks(body: string): RichBlock[] {
+  const blocks: RichBlock[] = [];
+  for (const raw of body.split("\n")) {
+    const line = raw.trim();
+    if (!line) continue;
+    if (BULLET.test(line)) {
+      const item = parseRich(line.slice(2).trim());
+      const last = blocks.at(-1);
+      if (last?.kind === "list") last.items.push(item);
+      else blocks.push({ kind: "list", items: [item] });
+    } else {
+      blocks.push(...parseLine(line));
+    }
+  }
+  return blocks;
+}
+
+/** The French spans of a text (correct and wrong), in order: used to check that a rewrite kept every example. */
+export function frenchSpans(text: string): string[] {
+  return [...text.matchAll(/\{(!?[^{}]+)\}/g)].map((m) => m[1]);
 }
 
 /** Problems with the markup of one string (unbalanced or nested braces, empty spans, bad heading). */
@@ -121,6 +151,13 @@ export function richProblems(text: string, opts: { heading: boolean }): string[]
       if (/[{}]/.test(title)) problems.push("heading must be plain text");
     }
     if (!body.trim()) problems.push("empty paragraph body");
-  } else if (title) problems.push("heading only allowed in explanation paragraphs");
+    for (const line of body.split("\n")) {
+      if (/^\s*[-*•]/.test(line) && !/^- \S/.test(line)) problems.push(`bullet must start with "- ": ${line.slice(0, 40)}`);
+      if ((line.match(/\{/g) ?? []).length !== (line.match(/\}/g) ?? []).length) problems.push(`French span crosses a line: ${line.slice(0, 40)}`);
+    }
+  } else {
+    if (title) problems.push("heading only allowed in explanation paragraphs");
+    if (text.includes("\n")) problems.push("tips are one line");
+  }
   return problems;
 }

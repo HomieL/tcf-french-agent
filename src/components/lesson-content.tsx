@@ -77,17 +77,26 @@ export function LessonIntro({ lesson, as = "h2", compact = false }: { lesson: Pu
 }
 
 /** What the lesson holds, in order: the learner sees the whole path before the first card. */
-export function LessonOverview({ lesson }: { lesson: PublicLesson }) {
+export function LessonOverview({ lesson, checkRules }: { lesson: PublicLesson; checkRules?: Set<number> }) {
   const rows: { icon: React.ReactNode; label: React.ReactNode }[] = [
     ...lesson.explanation.map((_, i) => ({
       icon: <span className="text-xs font-bold tabular-nums">{i + 1}</span>,
-      label: ruleTitle(lesson, i),
+      label: (
+        <span className="flex flex-wrap items-center gap-x-2">
+          {ruleTitle(lesson, i)}
+          {checkRules?.has(i) && (
+            <span className="chip">
+              <PencilIcon className="h-3 w-3" /> quick check
+            </span>
+          )}
+        </span>
+      ),
     })),
     ...(lesson.table ? [{ icon: <TableIcon className="h-4 w-4" />, label: lesson.table.caption }] : []),
     { icon: <ChatIcon className="h-4 w-4" />, label: `${lesson.examples.length} examples to listen to` },
     ...(lesson.vocabulary.length ? [{ icon: <CardsIcon className="h-4 w-4" />, label: `${lesson.vocabulary.length} words, added to your flashcards` }] : []),
     ...(lesson.tips.length ? [{ icon: <AlertIcon className="h-4 w-4" />, label: `${lesson.tips.length} common mistakes to avoid` }] : []),
-    { icon: <PencilIcon className="h-4 w-4" />, label: `${lesson.practiceCount} practice questions, each one explained` },
+    { icon: <PencilIcon className="h-4 w-4" />, label: `A final quiz: ${lesson.practiceCount - (checkRules?.size ?? 0)}+ questions, each one explained` },
   ];
   return (
     <section className="space-y-3" data-testid="lesson-overview">
