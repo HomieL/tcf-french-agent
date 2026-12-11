@@ -115,6 +115,8 @@ export const lessonSessions = pgTable(
     createdAt: ts("created_at").notNull().defaultNow(),
     startedAt: ts("started_at"),
     completedAt: ts("completed_at"),
+    /** Optional note from the summary ("anything that felt hard today?"). Learner data. */
+    note: text("note"),
   },
   (t) => [index("lesson_sessions_user_date_idx").on(t.userId, t.localDate)],
 );

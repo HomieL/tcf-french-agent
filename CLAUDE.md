@@ -6,7 +6,7 @@ Full design: `docs/design.md`. Read it before making architectural decisions.
 ## Current status
 
 Phase 1 (text-only MVP) implemented: onboarding, deterministic planner, adaptive sessions (drill / reading /
-writing / reflection), attempt pipeline state machine, Claude tool-calling analysis with validated proposals,
+writing; planner-v4 dropped the required reflection for an optional summary note, `lesson_sessions.note`), attempt pipeline state machine, Claude tool-calling analysis with validated proposals,
 error library with dedupe, Beta-Bernoulli mastery, FSRS reviews, progress + model telemetry.
 Public-launch groundwork: Better Auth (email, optional Google/GitHub, anonymous guests whose data moves to
 the account on sign-up), per-request users, daily spend caps on Claude calls, landing page, hosted Postgres
@@ -42,7 +42,7 @@ Lexique, WikDict, Tatoeba examples and Lingua Libre native recordings, corrected
 (FSRS, learner data), lesson words carded when a lesson is taught, core words opened level by level (`domain/vocab.ts`), `/words`.
 Listening: `listen_choice` and `dictation` items derived from lesson examples, graded deterministically, browser voice only.
 UI (`docs/ux.md`): focus-mode sessions (lesson as short cards, one question at a time, Continue/Enter, lesson notes drawer,
-summary), app shell with a sidebar (bottom bar on phones), Today = plan card + primary button with a side rail, session side panel (outline + notes), 3-step onboarding, keyboard flashcards with
+summary), app shell with a sidebar (bottom bar on phones), Today = plan card + primary button with a side rail, session side panel (outline + notes); lesson prose marks French `{…}`, wrong forms `{!…}` and rule titles `# Title` (`content/rich-text.ts`), rendered as rule cards (lead line + `- ` bullets) with playable French and glossary grids; practice items name their `rule` and a few are `check: true` (optional collapsible quick check on that rule card), the rest form a final quiz, 3-step onboarding, keyboard flashcards with
 interval previews, Practice hub; tokens in `globals.css`, Lexend + Source Sans 3 via next/font.
 Not yet: speaking practice, real listening audio for sentences, full 60-minute section mode, weekly reports, eval runner.
 

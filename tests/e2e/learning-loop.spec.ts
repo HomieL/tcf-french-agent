@@ -36,7 +36,7 @@ async function answerCard(card: Locator, value: string) {
     await card.getByLabel("Your answer").fill(value);
   }
   await card.getByRole("button", { name: /^(Check|Submit revision)$/ }).click();
-  await expect(card.getByTestId("feedback").or(card.getByText("Reflection saved."))).toBeVisible();
+  await expect(card.getByTestId("feedback").or(card.getByTestId("retry-result")).or(card.getByText("Reflection saved."))).toBeVisible();
 }
 
 /** The three onboarding steps: starting level, daily time (+ exam date), about you. */
@@ -141,6 +141,10 @@ test.describe.serial("learning loop in the browser", () => {
         await answerCard(card, "je ne sais pas");
         await expect(card.getByTestId("verdict")).toHaveText("Not quite");
         await expect(card.getByText("Expected:")).toBeVisible();
+        // A wrong written answer is compared word by word with the closest right answer, and the offline
+        // grader (the e2e runs without a model) says so instead of posing as AI.
+        await expect(card.getByTestId("answer-diff")).toContainText("You wrote:");
+        await expect(card.getByText("No AI: compared with the answer key")).toBeVisible();
         wrongDone = true;
       } else {
         expect(answer, `bank answer for "${prompt}"`).not.toBeNull();
@@ -389,18 +393,75 @@ test.describe("learning path for a complete beginner", () => {
     await expect(page.getByTestId("path-lesson").filter({ hasText: "Les sons et l'écriture" })).toHaveAttribute("data-status", "next");
     await page.getByRole("link", { name: "Preview" }).click();
     await expect(page.getByRole("heading", { name: "Les sons et l'écriture", level: 1 })).toBeVisible();
-    await expect(page.getByText("Common letter groups")).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Common letter groups" })).toBeVisible();
+    await expect(page.getByRole("navigation", { name: "On this page" })).toContainText("Is the final consonant heard?");
 
     await page.goto("/");
     await page.getByRole("radio", { name: "15 min" }).click();
     await page.getByTestId("start-session").click();
     await expect(page.getByTestId("lesson-step")).toHaveAttribute("data-part", "intro");
+    // The overview lists the rules by title, and marks the ones with a quick check.
+    await expect(page.getByTestId("lesson-overview")).toContainText("Is the final consonant heard?");
+    await expect(page.getByTestId("lesson-overview")).toContainText("quick check");
     await page.getByTestId("continue").click();
     await expect(page.getByTestId("lesson-step")).toHaveAttribute("data-part", "explain");
+    // Each rule is a card with its own heading; French in it is marked as French, examples as bullets.
+    await expect(page.getByTestId("rule").getByRole("heading", { level: 2 })).toHaveText("Is French spelling predictable?");
+    await page.getByTestId("continue").click();
+    await expect(page.getByTestId("rule").locator('[lang="fr"]').first()).toBeVisible();
+    await expect(page.getByTestId("rule-list").first()).toBeVisible();
+    // The outline names questions by their prompt; the quick check is still in the quiz list.
+    await expect(page.getByTestId("session-outline")).toContainText("is the last letter pronounced?");
+    // A quick check opens under the rule, is graded there, and can be collapsed again.
+    await page.getByTestId("open-check").click();
+    const check = page.getByTestId("quick-check").getByTestId("exercise");
+    await expect(check.getByText("Choose the answer")).toBeHidden();
+    await answerCard(check, await rightAnswer(page, check));
+    await expect(check.getByTestId("verdict")).toHaveText("Correct");
+    await expect(page.getByTestId("session-outline")).not.toContainText("is the last letter pronounced?");
+    await page.getByTestId("open-check").click();
+    await expect(check).toBeHidden();
+    await expect(page.getByTestId("open-check")).toHaveAttribute("aria-expanded", "false");
+    // Back returns to the previous card; coming back, the answered check is still shown.
+    await page.getByRole("button", { name: "Back", exact: true }).click();
+    await expect(page.getByTestId("rule").getByRole("heading", { level: 2 })).toHaveText("Is French spelling predictable?");
+    await page.getByTestId("continue").click();
+    await page.getByTestId("open-check").click();
+    await expect(page.getByTestId("quick-check").getByTestId("verdict")).toHaveText("Correct");
+
+    // Read to the end of the lesson and answer the first quiz question.
+    while (await page.getByTestId("lesson-step").isVisible()) await page.getByTestId("continue").click();
+    const first = page.getByTestId("exercise");
+    await expect(page.getByTestId("block")).toContainText("Final quiz");
+    // A1: no French instruction to puzzle over, the English label says what to do.
+    await expect(first.getByText(/Choisissez|Complétez/)).toHaveCount(0);
+    // A wrong answer can be tried again at once (graded here, not recorded), until it is right.
+    const right = await rightAnswer(page, first);
+    const isChoice = /choice|mcq/.test((await first.getAttribute("data-type"))!);
+    const wrong = isChoice ? String((Number(right) + 1) % (await first.locator(".tile").count())) : "zzz";
+    await answerCard(first, wrong);
+    await expect(first.getByTestId("verdict")).toHaveText("Not quite");
+    await first.getByTestId("try-again").click();
+    await answerCard(first, wrong);
+    await expect(first.getByTestId("retry-result")).toContainText("Not yet");
+    await first.getByTestId("try-again").click();
+    await answerCard(first, right);
+    await expect(first.getByTestId("retry-result")).toContainText("Right this time");
+    // Reopening mid-quiz resumes on the next question, and the lesson's cards are still there to look back at.
+    await page.reload();
+    await expect(page.getByTestId("exercise")).toHaveAttribute("data-status", "open");
+    await expect(page.getByTestId("session-outline")).toContainText("Is French spelling predictable?");
+    await page.getByTestId("session-outline").getByRole("button", { name: /Is French spelling predictable/ }).click();
+    await expect(page.getByTestId("rule").getByRole("heading", { level: 2 })).toHaveText("Is French spelling predictable?");
+    await page.getByTestId("session-outline").getByRole("button", { name: /Words and phrases/ }).click();
 
     const answered = await runSession(page, async (card) => {
       await answerCard(card, await rightAnswer(page, card));
       await expect(card.getByTestId("verdict")).toHaveText("Correct");
+      if ((await card.getAttribute("data-type"))?.includes("choice")) {
+        // Choice items keep their options on screen, the right one marked.
+        await expect(card.getByTestId("answered-options")).toBeVisible();
+      }
       await expect(card.getByTestId("explanation")).toBeVisible();
       // The lesson stays one click away while practising (side panel tab on desktop).
       if (!(await page.getByTestId("lesson-notes").isVisible())) {
@@ -409,9 +470,26 @@ test.describe("learning path for a complete beginner", () => {
         await page.getByTestId("side-outline-tab").click();
       }
     });
+    // The quick check answered on its card is not asked again: the quiz holds the other questions.
+    // The first quiz question was missed (the retry is not scored), so one of them is wrong.
     expect(answered).toBeGreaterThanOrEqual(5);
     await expect(page.getByTestId("session-complete")).toBeVisible();
-    await expect(page.getByTestId("session-summary")).toContainText(`${answered}/${answered}`);
+    await expect(page.getByTestId("session-summary")).toContainText(`${answered + 1}/${answered + 2}`);
+    // The summary offers a round on what was missed.
+    await page.getByTestId("retry-missed").click();
+    await expect(page.getByTestId("block")).toHaveText("Try again · Question 1 of 1");
+    const again = page.getByTestId("exercise");
+    await expect(again).toHaveAttribute("data-retry", "on");
+    await answerCard(again, await rightAnswer(page, again));
+    await expect(again.getByTestId("retry-result")).toContainText("Right this time");
+    await again.getByTestId("continue").click();
+    await expect(page.getByTestId("session-summary")).toBeVisible();
+    // No reflection step: an optional one-line note, shown on Today next time.
+    await page.getByLabel(/Anything to remember for next time/).fill("Nasal vowels are still hard");
+    await page.getByTestId("session-note").getByRole("button", { name: "Save" }).click();
+    await expect(page.getByTestId("session-note")).toContainText("Saved");
+    await page.goto("/");
+    await expect(page.getByTestId("last-note")).toContainText("Nasal vowels are still hard");
 
     await page.goto("/learn");
     await expect(page.getByTestId("path-lesson").filter({ hasText: "Les sons et l'écriture" })).toHaveAttribute("data-status", "completed");

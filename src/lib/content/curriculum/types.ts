@@ -44,7 +44,14 @@ export interface LessonTable {
  * Practice items are written in an authoring-friendly shape and converted to exercise content.
  * Every item carries an explanation that is shown after the learner answers.
  */
-export type PracticeItem =
+/**
+ * Every practice item may name the rule it checks (`rule`: 0-based index of a paragraph in `explanation`).
+ * `check: true` offers it as the optional quick check on that rule's card: only where checking right after
+ * reading helps (a key point or a common confusion), at most 2 per lesson (3 when it has 6+ rules).
+ */
+export type PracticeItem = PracticeItemBody & { rule?: number; check?: boolean };
+
+type PracticeItemBody =
   | {
       kind: "choice";
       /** Question in English or simple French. */
@@ -103,12 +110,15 @@ export interface Lesson {
    * point, whose summary lives in knowledge-points.ts.
    */
   summary?: string;
-  /** Short paragraphs in plain English. Beginners first: one idea per paragraph. */
+  /**
+   * Short paragraphs in plain English, one rule each. Each starts with a `# Title` line (the rule card's
+   * heading) and marks French with `{…}` (see `content/rich-text.ts`); `{fr} (meaning)` runs become a glossary.
+   */
   explanation: string[];
   table?: LessonTable;
   examples: LessonExample[];
   vocabulary: VocabItem[];
-  /** "Watch out" notes: frequent mistakes, false friends, Québec vs France usage. */
+  /** "Watch out" notes: frequent mistakes, false friends, Québec vs France usage. French marked with `{…}`. */
   tips: string[];
   practice: PracticeItem[];
 }

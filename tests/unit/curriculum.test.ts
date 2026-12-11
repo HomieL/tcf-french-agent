@@ -5,6 +5,7 @@ import { checkCurriculum } from "@/lib/content/curriculum/check";
 import { ALL_KNOWLEDGE_POINTS } from "@/lib/content/knowledge";
 import { KNOWLEDGE_POINTS } from "@/lib/content/knowledge-points";
 import { WRITING_BANK } from "@/lib/content/exercise-bank";
+import { toPublicContent } from "@/lib/domain/exercise";
 import {
   GATE,
   decideLesson,
@@ -136,9 +137,9 @@ describe("planner with a lesson", () => {
   const lesson = { key: "new_one", title: "New one", itemCount: 6, kind: "new" as const };
   const base = { dueReviewIds: [], writingConcepts: ["old_weak"], daysToExam: null };
 
-  it("a beginner's first session is the lesson (plus reflection at 30 minutes)", () => {
+  it("a beginner's first session is the lesson, with no required reflection", () => {
     const plan = planLesson({ ...base, minutes: 30, concepts: [], lesson });
-    expect(plan.blocks.map((b) => b.type)).toEqual(["lesson", "reflection"]);
+    expect(plan.blocks.map((b) => b.type)).toEqual(["lesson"]);
     expect(plan.blocks[0]).toMatchObject({ lessonKey: "new_one", itemCount: 6, concepts: ["new_one"] });
     expect(plan.blocks.reduce((a, b) => a + b.minutes, 0)).toBe(30);
   });
@@ -184,5 +185,19 @@ describe("source hygiene", () => {
     };
     for (const d of ["src", "scripts", "docs", "tests"]) walk(d);
     expect(bad).toEqual([]);
+  });
+});
+
+describe("text a beginner has to read", () => {
+  it("gives every A1–A2 writing task an English statement and an English checklist", () => {
+    const early = WRITING_BANK.filter((w) => w.cefrLevel === "A1" || w.cefrLevel === "A2");
+    expect(early.length).toBeGreaterThan(0);
+    for (const w of early) {
+      const c = toPublicContent(w.content);
+      expect(c.instructions).toBe("Write a short text in French.");
+      expect("promptEn" in c && c.promptEn).toBeTruthy();
+      // The checklist is English: no French-only words such as "votre", "au moins", "des".
+      expect(c.type === "short_writing" && c.requiredElements.join(" ")).not.toMatch(/\b(votre|au moins|une formule|des heures)\b/);
+    }
   });
 });

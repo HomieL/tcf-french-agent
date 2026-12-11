@@ -3,11 +3,13 @@ import { z } from "zod";
 
 import type { Db } from "@/lib/db/client";
 import { attempts, exercises, knowledgePoints, lessonSessions, reviewItems } from "@/lib/db/schema";
-import { CURRICULUM_BANK, lessonItemCount, pathLesson } from "@/lib/content/curriculum";
-import { REFLECTION_CONTENT, WRITING_BANK } from "@/lib/content/exercise-bank";
+import { CURRICULUM_BANK, lessonItemCount, pathLesson, practiceMeta } from "@/lib/content/curriculum";
+import { ALL_BANK, WRITING_BANK } from "@/lib/content/exercise-bank";
+
+const BANK_BY_ID = new Map(ALL_BANK.map((b) => [b.id, b]));
 import type { StartingLevel } from "@/lib/domain/curriculum";
 import { assertSessionTransition } from "@/lib/domain/attempt-pipeline";
-import { isListening, toPublicContent, type ExerciseType, type PublicExerciseContent } from "@/lib/domain/exercise";
+import { isListening, toPublicContent, type ExerciseContent, type ExerciseType, type PublicExerciseContent } from "@/lib/domain/exercise";
 import { PLANNER_VERSION, planLesson, type PlannedLesson } from "@/lib/domain/planner";
 import type { BlockType, PlannedBlock, SessionLength } from "@/lib/domain/types";
 import { BadRequestError, NotFoundError } from "@/lib/errors";
@@ -160,24 +162,6 @@ export async function planSession(db: Db, provider: LlmProvider, userId: string,
         push(blockIndex, { conceptKey: item.concept, content: item.content, cefrLevel: item.cefrLevel, difficulty: item.difficulty, sourceType: "bank", bankId: item.id, modelRunId: null, promptVersion: null }, isListening(item.content) ? "listening" : skill);
       }
     }
-    plan.blocks.forEach((b, blockIndex) => {
-      if (b.type !== "reflection") return;
-      rows.push({
-        id: crypto.randomUUID(),
-        userId,
-        sessionId,
-        blockIndex,
-        position: 0,
-        type: "reflection",
-        skill: "writing",
-        conceptKey: null,
-        cefrLevel: "A2",
-        difficulty: 0,
-        content: REFLECTION_CONTENT,
-        sourceType: "fixed",
-        createdAt: now,
-      });
-    });
     if (rows.length > 0) await tx.insert(exercises).values(rows);
   });
   return getSessionView(db, userId, sessionId);
@@ -208,6 +192,12 @@ export interface SessionExerciseView {
   sourceType: string;
   content: PublicExerciseContent;
   lastAttempt: AttemptFeedback | null;
+  /** Lesson practice: the rule (explanation paragraph index) this item checks, if the lesson names one. */
+  ruleIndex: number | null;
+  /** Offered as the optional quick check on its rule's card. */
+  isCheck: boolean;
+  /** CEFR level of the item: below B1 the card shows no French instruction. */
+  cefrLevel: string;
 }
 
 export interface SessionReviewView {
@@ -237,6 +227,29 @@ export interface SessionView {
   createdAt: string;
   blocks: SessionBlockView[];
   progress: { done: number; total: number };
+  /** The learner's optional note from the summary. */
+  note: string | null;
+}
+
+/**
+ * Content is copied into a session when it is planned. When the curated content improves (rewritten
+ * practice), an open session would keep showing the old version, so
+ * items not yet attempted are brought up to date when the session is loaded. Answered items never change:
+ * their attempts were graded against what was shown.
+ */
+async function refreshOpenContent(
+  db: Db,
+  exs: (typeof exercises.$inferSelect)[],
+  latest: Map<string, unknown>,
+): Promise<void> {
+  for (const e of exs) {
+    if (e.status === "completed" || latest.has(e.id)) continue;
+    let fresh: ExerciseContent | null = null;
+    if (e.sourceType === "bank" && e.bankId) fresh = BANK_BY_ID.get(e.bankId)?.content ?? null;
+    if (!fresh || fresh.type !== e.content.type || JSON.stringify(fresh) === JSON.stringify(e.content)) continue;
+    await db.update(exercises).set({ content: fresh }).where(eq(exercises.id, e.id));
+    e.content = fresh;
+  }
 }
 
 export async function getSessionView(db: Db, userId: string, sessionId: string): Promise<SessionView> {
@@ -253,6 +266,7 @@ export async function getSessionView(db: Db, userId: string, sessionId: string):
     .where(eq(exercises.sessionId, s.id))
     .orderBy(asc(exercises.blockIndex), asc(exercises.position));
   const latest = await latestAttemptsByExercise(db, userId, exs.map((e) => e.id));
+  if (s.status !== "completed" && s.status !== "abandoned") await refreshOpenContent(db, exs, latest);
   const revisedParents = new Set(
     (
       await db
@@ -292,16 +306,21 @@ export async function getSessionView(db: Db, userId: string, sessionId: string):
         status: e.status,
         conceptKey: e.conceptKey,
         conceptTitle: e.conceptKey ? (kps.get(e.conceptKey) ?? null) : null,
+        cefrLevel: e.cefrLevel,
         sourceType: e.sourceType,
         content: toPublicContent(e.content),
+        ...(b.type === "lesson" ? (({ rule, check }) => ({ ruleIndex: rule, isCheck: check }))(practiceMeta(e.bankId)) : { ruleIndex: null, isCheck: false }),
         lastAttempt: a
           ? buildFeedback(a, e.content, { reveal: !isWritingAwaitingRevision, canRevise: Boolean(isWritingAwaitingRevision) && a.status === "applied" })
           : null,
       });
     }
     const itemDone = (it: SessionExerciseView | SessionReviewView) => (it.kind === "review" ? it.done : it.status === "completed");
-    done += items.filter(itemDone).length;
-    total += items.length;
+    // An old session's reflection is optional and not counted.
+    if (b.type !== "reflection") {
+      done += items.filter(itemDone).length;
+      total += items.length;
+    }
     return {
       type: b.type,
       minutes: b.minutes,
@@ -323,7 +342,24 @@ export async function getSessionView(db: Db, userId: string, sessionId: string):
     createdAt: s.createdAt.toISOString(),
     blocks,
     progress: { done, total },
+    note: s.note ?? null,
   };
+}
+
+const NoteSchema = z.object({ note: z.string().max(500) });
+
+/** Save (or clear) the learner's optional note on a session. */
+export async function saveSessionNote(db: Db, userId: string, sessionId: string, input: unknown): Promise<SessionView> {
+  const parsed = NoteSchema.safeParse(input);
+  if (!parsed.success) throw new BadRequestError("Invalid note", parsed.error.flatten());
+  const note = parsed.data.note.trim() || null;
+  const updated = await db
+    .update(lessonSessions)
+    .set({ note })
+    .where(and(eq(lessonSessions.id, sessionId), eq(lessonSessions.userId, userId)))
+    .returning({ id: lessonSessions.id });
+  if (updated.length === 0) throw new NotFoundError("Session not found");
+  return getSessionView(db, userId, sessionId);
 }
 
 /** Learner-initiated end of session: completed if everything is done, otherwise abandoned. */

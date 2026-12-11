@@ -1,6 +1,6 @@
 import type { PlannedBlock, SessionLength, SessionPlan } from "./types";
 
-export const PLANNER_VERSION = "planner-v3";
+export const PLANNER_VERSION = "planner-v4";
 
 export interface ConceptState {
   key: string;
@@ -47,16 +47,15 @@ interface LengthConfig {
   /** Listening items (dictation, listen-and-choose) on lessons already reached. */
   listeningItems: number;
   writing: { minutes: number } | null;
-  reflection: boolean;
 }
 
 const CONFIG: Record<SessionLength, LengthConfig> = {
-  15: { reviewCap: 3, drillItems: 4, drillItemsWithLesson: 0, drillConcepts: 1, readingItems: 0, listeningItems: 0, writing: null, reflection: false },
-  30: { reviewCap: 5, drillItems: 5, drillItemsWithLesson: 3, drillConcepts: 2, readingItems: 1, listeningItems: 2, writing: { minutes: 8 }, reflection: true },
-  45: { reviewCap: 8, drillItems: 6, drillItemsWithLesson: 4, drillConcepts: 2, readingItems: 2, listeningItems: 3, writing: { minutes: 14 }, reflection: true },
+  15: { reviewCap: 3, drillItems: 4, drillItemsWithLesson: 0, drillConcepts: 1, readingItems: 0, listeningItems: 0, writing: null },
+  30: { reviewCap: 5, drillItems: 5, drillItemsWithLesson: 3, drillConcepts: 2, readingItems: 1, listeningItems: 2, writing: { minutes: 8 } },
+  45: { reviewCap: 8, drillItems: 6, drillItemsWithLesson: 4, drillConcepts: 2, readingItems: 2, listeningItems: 3, writing: { minutes: 14 } },
 };
 
-const MINUTES_PER = { review: 1, drill: 1.5, reading: 3, listening: 1.5, reflection: 2, lessonStudy: 5 };
+const MINUTES_PER = { review: 1, drill: 1.5, reading: 3, listening: 1.5, lessonStudy: 5 };
 const CEFR_ORDER: Record<string, number> = { A1: 0, A2: 1, B1: 2, B2: 3, C1: 4 };
 
 /**
@@ -177,15 +176,8 @@ export function planLesson(input: PlannerInput): SessionPlan {
     }
   }
 
-  if (cfg.reflection) {
-    blocks.push({
-      type: "reflection",
-      minutes: MINUTES_PER.reflection,
-      concepts: [],
-      itemCount: 1,
-      rationale: "Brief reflection to consolidate what you practiced.",
-    });
-  }
+  // No reflection block (planner-v4): a required "what did you learn?" step blocked the end of the session for
+  // little benefit. The summary offers an optional note instead (lesson_sessions.note).
 
   return { minutes: input.minutes, blocks: fitMinutes(blocks, input.minutes) };
 }

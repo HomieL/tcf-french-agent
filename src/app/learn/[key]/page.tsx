@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { connection } from "next/server";
 
-import { LessonContent } from "@/components/lesson-content";
+import { LessonContent, LessonToc } from "@/components/lesson-content";
 import { pathLesson } from "@/lib/content/curriculum";
 import { getDb } from "@/lib/db/client";
 import type { StartingLevel } from "@/lib/domain/curriculum";
@@ -28,10 +28,29 @@ export default async function LessonPage({ params }: PageProps<"/learn/[key]">) 
       <Link href="/learn" className="text-sm text-muted hover:text-text">
         ← Learning path
       </Link>
-      <article className="card">
-        <LessonContent lesson={toPublicLesson(lesson)} headingLevel={1} />
-      </article>
-      <div className="card flex flex-wrap items-center justify-between gap-3 text-sm">
+      <div className="grid grid-cols-1 gap-10 xl:grid-cols-[minmax(0,1fr)_15rem]">
+        <article className="min-w-0 max-w-3xl">
+          <LessonContent lesson={toPublicLesson(lesson)} headingLevel={1} />
+        </article>
+        <aside className="hidden xl:block">
+          <div className="sticky top-8 space-y-6">
+            <LessonToc lesson={toPublicLesson(lesson)} />
+            <div className="card space-y-3 text-sm">
+              <p className="text-muted">
+                {status === "next"
+                  ? "This lesson and its practice come in your next session."
+                  : status === "in_progress"
+                    ? "Its practice continues in your next session."
+                    : "Practice for this lesson comes back in your sessions as drills and reviews."}
+              </p>
+              <Link href="/" className="btn-primary w-full">
+                Go to today&apos;s session
+              </Link>
+            </div>
+          </div>
+        </aside>
+      </div>
+      <div className="card flex flex-wrap items-center justify-between gap-3 text-sm xl:hidden">
         <p className="text-muted">
           {status === "next"
             ? "This lesson and its practice come in your next session."

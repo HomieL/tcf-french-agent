@@ -1,6 +1,7 @@
 import { parseExerciseContent } from "@/lib/domain/exercise";
 import { normalizeAnswer } from "@/lib/domain/text";
 import { KNOWLEDGE_POINT_KEYS } from "@/lib/content/knowledge-points";
+import { richProblems } from "@/lib/content/rich-text";
 import { practiceToContent } from "./practice";
 import type { Unit } from "./types";
 
@@ -43,12 +44,18 @@ export function checkCurriculum(units: Unit[]): string[] {
       const minVocab = u.level === "A1" || u.level === "A2" ? 6 : 4;
       if (l.vocabulary.length < minVocab) problems.push(`${lat}: at least ${minVocab} vocabulary items at ${u.level}`);
       if (l.tips.length === 0) problems.push(`${lat}: at least one tip`);
+      l.explanation.forEach((p, i) => richProblems(p, { heading: true }).forEach((m) => problems.push(`${lat} explanation[${i}]: ${m}`)));
+      l.tips.forEach((t, i) => richProblems(t, { heading: false }).forEach((m) => problems.push(`${lat} tips[${i}]: ${m}`)));
       if (l.table) {
         const w = l.table.head.length;
         if (l.table.rows.some((r) => r.length !== w)) problems.push(`${lat}: table rows must have ${w} cells`);
       }
 
       if (l.practice.length < 5) problems.push(`${lat}: at least 5 practice items`);
+      const checks = l.practice.filter((p) => p.check);
+      const maxChecks = l.explanation.length >= 6 ? 3 : 2;
+      if (checks.length > maxChecks) problems.push(`${lat}: at most ${maxChecks} quick checks`);
+      if (new Set(checks.map((p) => p.rule)).size !== checks.length) problems.push(`${lat}: one quick check per rule`);
       if (new Set(l.practice.map((p) => p.kind)).size < 2) problems.push(`${lat}: practice needs at least 2 kinds of item`);
       const prompts = new Set<string>();
       l.practice.forEach((p, i) => {
@@ -56,14 +63,17 @@ export function checkCurriculum(units: Unit[]): string[] {
         if (prompts.has(normalizeAnswer(p.prompt))) problems.push(`${pat}: duplicate prompt`);
         prompts.add(normalizeAnswer(p.prompt));
         if (!p.explanation.trim()) problems.push(`${pat}: explanation is empty`);
+        if (p.rule !== undefined && !(Number.isInteger(p.rule) && p.rule >= 0 && p.rule < l.explanation.length)) problems.push(`${pat}: rule must index an explanation paragraph`);
         if (p.difficulty !== undefined && (p.difficulty < 0 || p.difficulty > 1)) problems.push(`${pat}: difficulty must be 0..1`);
         try {
           parseExerciseContent(practiceToContent(p));
         } catch (e) {
           problems.push(`${pat}: ${(e as Error).message}`);
         }
+        if (p.check && p.rule === undefined) problems.push(`${pat}: a quick check must name its rule`);
         if (p.kind === "choice") {
           if (p.options.length < 2 || p.options.length > 4) problems.push(`${pat}: 2-4 options`);
+          if (new Set(p.options.map(normalizeAnswer)).size !== p.options.length) problems.push(`${pat}: duplicate options`);
         } else {
           const answers = p.answers.map(normalizeAnswer);
           if (answers.some((a) => a === "")) problems.push(`${pat}: empty answer`);

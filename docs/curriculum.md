@@ -29,7 +29,7 @@ and reviewing what has been learned.
    unlocked, meaning placed, introduced or completed. Mistakes go to the error library and to spaced
    review, as before.
 
-A complete beginner's first session is therefore: lesson 1, its practice, and a short reflection. By
+A complete beginner's first session is therefore: lesson 1 and its practice (an optional note to self on the summary). By
 the tenth session, the lesson of the day sits next to reviews of past mistakes and drills on the
 weakest earlier lessons.
 

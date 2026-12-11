@@ -3,15 +3,16 @@
 import { useEffect, useRef, useState } from "react";
 
 import { countWords } from "@/lib/domain/text";
+import { matchAcceptedAnswer } from "@/lib/domain/validation";
 import { speakFrench, useFrenchVoice } from "@/lib/speech";
 import type { AttemptFeedback } from "@/lib/services/feedback";
 import type { SessionExerciseView } from "@/lib/services/sessions";
 import { FeedbackPanel } from "./feedback-panel";
-import { ArrowRightIcon, SpeakerIcon } from "./icons";
+import { ArrowRightIcon, CheckIcon, CloseIcon, RepeatIcon, SpeakerIcon } from "./icons";
 
-const TYPE_LABEL: Record<string, string> = {
+export const TYPE_LABEL: Record<string, string> = {
   fill_blank: "Fill in the blank",
-  translation: "Translate",
+  translation: "Translate into French",
   sentence_correction: "Correct the sentence",
   reading_mcq: "Reading",
   multiple_choice: "Choose the answer",
@@ -82,11 +83,20 @@ export function ExerciseCard({
   index,
   onChanged,
   onContinue,
+  showConcept = true,
+  inline = false,
+  startInRetry = false,
 }: {
   item: SessionExerciseView;
   index: number;
   onChanged: () => void;
   onContinue?: () => void;
+  /** Off inside a lesson's practice, where the concept is the lesson itself. */
+  showConcept?: boolean;
+  /** Inside a rule card (quick check): no numbering, a smaller prompt. */
+  inline?: boolean;
+  /** Open straight in "Try again" mode (the session's "retry what you missed" round). */
+  startInRetry?: boolean;
 }) {
   const c = item.content;
   const initial = item.lastAttempt?.canRevise ? item.lastAttempt.response : c.type === "sentence_correction" ? c.prompt : "";
@@ -104,30 +114,62 @@ export function ExerciseCard({
   const locked = done && !awaitingRevision;
   const isChoice = c.type === "reading_mcq" || c.type === "multiple_choice" || c.type === "listen_choice";
   const options: string[] = "options" in c && c.options ? c.options : [];
+  // Below B1 the learner cannot read the French instruction; the English type label says what to do.
+  const beginner = item.cefrLevel === "A1" || item.cefrLevel === "A2";
+  const prefill = c.type === "sentence_correction" ? c.prompt : "";
+
+  // "Try again" on a missed item: graded here against the answers revealed after the first attempt, and not
+  // recorded. The first answer is the evidence, and it already comes back in the learner's reviews.
+  const missed = (fb: AttemptFeedback | null) =>
+    Boolean(fb && fb.status === "applied" && fb.isCorrect === false && fb.expectedAnswers?.length && c.type !== "short_writing" && c.type !== "reflection");
+  const [retry, setRetry] = useState<{ response: string; result: "right" | "almost" | "wrong" | null } | null>(
+    startInRetry && missed(item.lastAttempt) ? { response: prefill, result: null } : null,
+  );
+  const retrying = retry !== null;
+  const formOpen = retrying ? retry.result === null : !(item.status === "completed" || feedback?.status === "applied" || feedback?.status === "recorded") || Boolean(feedback?.canRevise);
+  const value = retrying ? retry.response : response;
+  function setValue(v: string) {
+    if (retrying) setRetry((r) => (r ? { ...r, response: v } : r));
+    else setResponse(v);
+  }
+  const startRetry = () => setRetry({ response: prefill, result: null });
+
+  function checkRetry() {
+    if (!retry || !feedback?.expectedAnswers) return;
+    const expected = feedback.expectedAnswers;
+    let result: "right" | "almost" | "wrong";
+    if (isChoice) result = options[Number(retry.response)] === expected[0] ? "right" : "wrong";
+    else {
+      const m = matchAcceptedAnswer({ type: c.type, instructions: c.instructions, prompt: c.prompt, acceptedAnswers: expected } as Parameters<typeof matchAcceptedAnswer>[0], retry.response);
+      result = m === "exact" ? "right" : m === "accent_only" ? "almost" : "wrong";
+    }
+    setRetry({ ...retry, result });
+  }
 
   function touch() {
     if (!startedAt.current) startedAt.current = Date.now();
   }
 
   useEffect(() => {
-    if (locked) continueRef.current?.focus();
+    if (!formOpen) continueRef.current?.focus();
     else if (!isChoice) inputRef.current?.focus({ preventScroll: true });
-  }, [locked, isChoice]);
+  }, [formOpen, isChoice]);
 
   // Number keys pick an option.
   useEffect(() => {
-    if (!isChoice || locked || !onContinue) return;
+    if (!isChoice || !formOpen || !onContinue) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
       const n = Number(e.key);
       if (Number.isInteger(n) && n >= 1 && n <= options.length) {
         touch();
-        setResponse(String(n - 1));
+        if (retrying) setRetry((r) => (r ? { ...r, response: String(n - 1) } : r));
+        else setResponse(String(n - 1));
       }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [isChoice, locked, onContinue, options.length]);
+  }, [isChoice, formOpen, onContinue, options.length, retrying]);
 
   async function submit(opts: { parentAttemptId?: string } = {}) {
     setBusy(true);
@@ -165,26 +207,37 @@ export function ExerciseCard({
   const tone = !graded ? "" : feedback.status === "recorded" || c.type === "short_writing" ? "border-accent/30 bg-accent-soft/50" : feedback.isCorrect ? "border-good/30 bg-good-soft" : "border-bad/30 bg-bad-soft";
 
   return (
-    <article className="space-y-6" data-testid="exercise" data-id={item.id} data-type={c.type} data-status={locked ? "done" : "open"}>
-      <div className="space-y-3">
-        <div className="flex flex-wrap items-center gap-2 text-sm">
+    <article className="space-y-6" data-testid="exercise" data-id={item.id} data-type={c.type} data-status={locked ? "done" : "open"} data-retry={retrying ? "on" : undefined}>
+      <div className="space-y-4">
+        <div className={`flex flex-wrap items-center gap-x-2 gap-y-1 text-sm ${inline ? "hidden" : ""}`}>
           <span className="font-semibold text-accent">
-            {onContinue ? "" : `${index + 1}. `}
+            {onContinue || inline ? "" : `${index + 1}. `}
             {TYPE_LABEL[c.type] ?? c.type}
           </span>
-          {item.conceptTitle && <span className="chip">{item.conceptTitle}</span>}
+          {!beginner && (
+            <span lang="fr" className="text-muted">
+              · {c.instructions}
+            </span>
+          )}
+          {retrying && <span className="chip bg-accent-soft text-accent">Try again</span>}
+          {showConcept && item.conceptTitle && <span className="chip">{item.conceptTitle}</span>}
           {item.sourceType === "generated" && (
             <span className="chip" title="Generated by the AI for this session">
               AI-generated
             </span>
           )}
         </div>
-        <p className="text-muted">{c.instructions}</p>
         {c.type === "reading_mcq" && <p className="whitespace-pre-wrap rounded-xl bg-surface-2 p-4 leading-relaxed">{c.passage}</p>}
-        {(c.type === "listen_choice" || c.type === "dictation") && <ListenPanel text={c.audioText} reveal={locked} />}
-        <p className="text-2xl font-semibold leading-snug" data-testid="prompt">
+        {(c.type === "listen_choice" || c.type === "dictation") && <ListenPanel text={c.audioText} reveal={locked && !formOpen} />}
+        <p className={`font-semibold leading-snug text-balance ${inline ? "text-xl" : "text-2xl sm:text-[1.75rem]"}`} data-testid="prompt">
           {c.prompt}
         </p>
+        {"promptEn" in c && c.promptEn && (
+          <p className="text-muted" data-testid="prompt-en">
+            <span className="font-semibold">In English: </span>
+            {c.promptEn}
+          </p>
+        )}
         {c.type === "short_writing" && (
           <div className="text-sm text-muted">
             <p>
@@ -199,31 +252,33 @@ export function ExerciseCard({
         )}
       </div>
 
-      {!locked && (
+      {formOpen && (
         <form
           className="space-y-4"
           onSubmit={(e) => {
             e.preventDefault();
-            if (!busy && response.trim()) void submit(awaitingRevision && feedback ? { parentAttemptId: feedback.attemptId } : {});
+            if (busy || !value.trim()) return;
+            if (retrying) checkRetry();
+            else void submit(awaitingRevision && feedback ? { parentAttemptId: feedback.attemptId } : {});
           }}
         >
           {isChoice ? (
             <fieldset className="space-y-2.5">
               <legend className="sr-only">Options</legend>
               {options.map((o, i) => (
-                <label key={i} className={`tile ${response === String(i) ? "border-accent bg-accent-soft ring-2 ring-accent/40" : ""}`}>
+                <label key={i} className={`tile ${value === String(i) ? "border-accent bg-accent-soft ring-2 ring-accent/40" : ""}`}>
                   <input
                     type="radio"
                     className="sr-only"
                     name={`mcq-${item.id}`}
                     value={i}
-                    checked={response === String(i)}
+                    checked={value === String(i)}
                     onChange={() => {
                       touch();
-                      setResponse(String(i));
+                      setValue(String(i));
                     }}
                   />
-                  {onContinue && <span className={`kbd ${response === String(i) ? "border-accent bg-accent text-on-accent" : ""}`}>{i + 1}</span>}
+                  {onContinue && <span className={`kbd ${value === String(i) ? "border-accent bg-accent text-on-accent" : ""}`}>{i + 1}</span>}
                   <span className="text-[1.05rem]">{o}</span>
                 </label>
               ))}
@@ -233,12 +288,12 @@ export function ExerciseCard({
               ref={inputRef}
               className="input min-h-13 text-lg"
               aria-label="Your answer"
-              value={response}
+              value={value}
               onChange={(e) => {
                 touch();
-                setResponse(e.target.value);
+                setValue(e.target.value);
               }}
-              placeholder={c.type === "dictation" ? "Ce que vous entendez" : "Missing word(s)"}
+              placeholder={c.type === "dictation" ? "Type what you hear" : "Missing word(s)"}
               autoComplete="off"
               autoCapitalize="off"
               spellCheck={false}
@@ -250,10 +305,10 @@ export function ExerciseCard({
               className="input text-lg"
               aria-label="Your answer"
               rows={c.type === "short_writing" ? 8 : c.type === "reflection" ? 3 : 2}
-              value={response}
+              value={value}
               onChange={(e) => {
                 touch();
-                setResponse(e.target.value);
+                setValue(e.target.value);
               }}
               onKeyDown={(e) => {
                 // Enter checks one-line answers; Shift+Enter (and long texts) keep newlines.
@@ -264,15 +319,15 @@ export function ExerciseCard({
               }}
               spellCheck={false}
               lang="fr"
-              placeholder={c.type === "translation" ? "Votre traduction" : awaitingRevision ? "Revise your text" : "Votre réponse"}
+              placeholder={c.type === "translation" ? "Your French translation" : awaitingRevision ? "Revise your text" : c.type === "short_writing" ? "Write in French" : "Your answer"}
             />
           )}
 
           <div className="flex flex-wrap items-center gap-2">
-            <button className="btn-primary btn-lg w-full sm:w-auto" disabled={busy || response.trim() === ""} type="submit">
-              {busy ? "Checking…" : awaitingRevision ? "Submit revision" : "Check"}
+            <button className="btn-primary btn-lg w-full sm:w-auto" disabled={busy || value.trim() === ""} type="submit">
+              {busy ? "Checking…" : awaitingRevision && !retrying ? "Submit revision" : "Check"}
             </button>
-            {awaitingRevision && (
+            {awaitingRevision && !retrying && (
               <button type="button" className="btn-ghost" onClick={() => void reveal()} disabled={busy}>
                 Show corrections
               </button>
@@ -292,19 +347,85 @@ export function ExerciseCard({
         </form>
       )}
 
+      {locked && isChoice && !formOpen && (
+        <ul className="space-y-2.5" aria-label="Options" data-testid="answered-options">
+          {options.map((o, i) => {
+            const right = feedback?.expectedAnswers?.[0] === o;
+            const chosen = (retrying ? retry.response : (feedback?.response ?? response)) === String(i);
+            const cls = right ? "border-good bg-good-soft" : chosen ? "border-bad bg-bad-soft" : "border-line opacity-60";
+            return (
+              <li key={i} className={`flex min-h-12 items-center gap-3 rounded-xl border-2 px-4 py-3 ${cls}`}>
+                <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full ${right ? "bg-good text-on-accent" : chosen ? "bg-bad text-on-accent" : "bg-surface-2 text-muted"}`}>
+                  {right ? <CheckIcon className="h-4 w-4" /> : chosen ? <CloseIcon className="h-4 w-4" /> : <span className="text-xs font-semibold">{i + 1}</span>}
+                </span>
+                <span className="text-[1.05rem]">{o}</span>
+                {chosen && <span className="ml-auto text-xs font-semibold text-muted">Your answer</span>}
+              </li>
+            );
+          })}
+        </ul>
+      )}
+
       {error && (
         <p className="text-bad" role="alert">
           {error}
         </p>
       )}
-      {feedback && (
+      {feedback && !retrying && (
         <div className={`space-y-4 rounded-2xl border p-4 sm:p-5 ${tone || "border-line"} animate-rise`}>
-          <FeedbackPanel fb={feedback} exerciseType={c.type} />
-          {locked && onContinue && (
-            <button ref={continueRef} className="btn-primary btn-lg w-full sm:w-auto" onClick={onContinue} data-testid="continue">
-              Continue <ArrowRightIcon className="h-5 w-5" />
-            </button>
+          <FeedbackPanel fb={feedback} exerciseType={c.type} compact={inline} />
+          {locked && (onContinue || missed(feedback)) && (
+            <div className="flex flex-wrap items-center gap-2">
+              {onContinue && (
+                <button ref={continueRef} className="btn-primary btn-lg w-full sm:w-auto" onClick={onContinue} data-testid="continue">
+                  Continue <ArrowRightIcon className="h-5 w-5" />
+                </button>
+              )}
+              {missed(feedback) && (
+                <button className="btn-ghost btn-lg w-full sm:w-auto" onClick={startRetry} data-testid="try-again">
+                  <RepeatIcon className="h-5 w-5" /> Try again
+                </button>
+              )}
+            </div>
           )}
+        </div>
+      )}
+
+      {retrying && retry.result && feedback && (
+        <div
+          className={`space-y-3 rounded-2xl border p-4 sm:p-5 animate-rise ${retry.result === "right" ? "border-good/30 bg-good-soft" : retry.result === "almost" ? "border-warn/30 bg-warn-soft" : "border-bad/30 bg-bad-soft"}`}
+          role="status"
+          data-testid="retry-result"
+        >
+          <p className={`text-xl font-semibold ${retry.result === "right" ? "text-good" : retry.result === "almost" ? "text-warn" : "text-bad"}`}>
+            {retry.result === "right" ? "Right this time" : retry.result === "almost" ? "Almost: only the accents differ" : "Not yet"}
+          </p>
+          {retry.result !== "right" && !isChoice && feedback.expectedAnswers && (
+            <p className="text-lg">
+              <span className="text-muted">Expected: </span>
+              <span lang="fr" className="font-semibold">
+                {feedback.expectedAnswers.join(" / ")}
+              </span>
+            </p>
+          )}
+          {feedback.explanation && (
+            <p className="rounded-xl bg-surface p-3">
+              <span className="font-semibold">Why: </span>
+              {feedback.explanation}
+            </p>
+          )}
+          <div className="flex flex-wrap items-center gap-2">
+            {onContinue && (
+              <button ref={continueRef} className="btn-primary btn-lg w-full sm:w-auto" onClick={onContinue} data-testid="continue">
+                Continue <ArrowRightIcon className="h-5 w-5" />
+              </button>
+            )}
+            {retry.result !== "right" && (
+              <button className="btn-ghost btn-lg w-full sm:w-auto" onClick={startRetry} data-testid="try-again">
+                <RepeatIcon className="h-5 w-5" /> Try again
+              </button>
+            )}
+          </div>
         </div>
       )}
     </article>

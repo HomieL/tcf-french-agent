@@ -25,6 +25,11 @@ export interface AttemptFeedback {
   score: number | null;
   confidence: number | null;
   evaluationSource: string;
+  /**
+   * Who graded it, for an honest label: the AI model, the offline stand-in (used when the model is off or
+   * today's AI budget is spent; its comments are templates), or the answer key alone.
+   */
+  grader: "ai" | "stand-in" | "answer-key";
   feedbackSummary: string | null;
   errors: FeedbackError[];
   improvedVersion: string | null;
@@ -64,6 +69,7 @@ export function buildFeedback(
     score: row.score,
     confidence: row.confidence,
     evaluationSource: row.evaluationSource,
+    grader: row.evaluationSource !== "llm" ? "answer-key" : ev?.provider?.startsWith("mock") ? "stand-in" : "ai",
     feedbackSummary: ev?.feedbackSummary ?? null,
     errors: (ev?.errors ?? []).map((e) => ({
       category: e.category,
