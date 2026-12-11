@@ -3,8 +3,14 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 
+import { ArrowRightIcon } from "./icons";
+
 const LENGTHS = [15, 30, 45] as const;
 
+/**
+ * Starts (or re-plans) today's session. The length is a secondary choice under one primary button, so the
+ * default path is a single tap.
+ */
 export function StartSession({ defaultMinutes, replace = false, compact = false }: { defaultMinutes: number; replace?: boolean; compact?: boolean }) {
   const router = useRouter();
   const [minutes, setMinutes] = useState(defaultMinutes);
@@ -43,8 +49,18 @@ export function StartSession({ defaultMinutes, replace = false, compact = false 
 
   return (
     <div className="space-y-3">
-      <div className={`flex flex-wrap items-center gap-2 ${compact ? "text-sm" : ""}`}>
-        <div className="inline-flex rounded-lg border border-line p-0.5" role="radiogroup" aria-label="Session length">
+      <button
+        className={compact ? "btn-ghost" : "btn-primary btn-lg w-full sm:w-auto"}
+        onClick={() => void start()}
+        disabled={busy}
+        data-testid="start-session"
+      >
+        {busy ? "Preparing your session…" : replace ? "Plan a new session" : `Start · ${minutes} min`}
+        {!busy && !compact && <ArrowRightIcon className="h-5 w-5" />}
+      </button>
+      <div className="flex flex-wrap items-center gap-2 text-sm text-muted">
+        <span id="length-label">Length</span>
+        <div className="inline-flex rounded-xl bg-surface-2 p-1" role="radiogroup" aria-labelledby="length-label">
           {LENGTHS.map((m) => (
             <button
               key={m}
@@ -52,15 +68,12 @@ export function StartSession({ defaultMinutes, replace = false, compact = false 
               role="radio"
               aria-checked={minutes === m}
               onClick={() => setMinutes(m)}
-              className={`rounded-md px-3 py-1.5 text-sm ${minutes === m ? "bg-accent-soft font-medium text-accent" : "text-muted hover:text-text"}`}
+              className={`min-h-9 rounded-lg px-3 text-sm font-semibold transition-colors ${minutes === m ? "bg-surface text-accent shadow-sm" : "text-muted hover:text-text"}`}
             >
               {m} min
             </button>
           ))}
         </div>
-        <button className={compact ? "btn-ghost" : "btn-primary"} onClick={() => void start()} disabled={busy}>
-          {busy ? "Planning your session…" : replace ? "Plan a new session" : "Start today's session"}
-        </button>
       </div>
       {busy && (
         <div className="space-y-1" role="status" aria-live="polite" data-testid="planning-status">

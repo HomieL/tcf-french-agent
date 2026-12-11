@@ -2,90 +2,124 @@ import { expect, test, type Locator, type Page } from "@playwright/test";
 
 import { ALL_BANK } from "../../src/lib/content/exercise-bank";
 
-/** Look up the bank answer for a displayed prompt (the mock provider serves bank items). */
-function bankAnswer(prompt: string): string | null {
-  const item = ALL_BANK.find((b) => b.content.prompt === prompt.trim());
-  if (!item) return null;
-  if ("acceptedAnswers" in item.content) return item.content.acceptedAnswers[0];
-  if (item.content.type === "reading_mcq" || item.content.type === "multiple_choice") return String(item.content.correctOption);
-  return null;
-}
+type PublicContent = { prompt: string; options?: string[]; audioText?: string };
 
-/** Listening prompts are all alike: find the answer from the exercise's audio text, read from the session API. */
-async function listeningAnswer(page: Page, card: Locator): Promise<string> {
+/**
+ * The bank answer for the exercise on screen. Several items share a prompt ("Which sentence is correct?",
+ * "Write the sentence you hear."), so the item is matched on prompt plus options or audio text, read from the
+ * session API.
+ */
+async function apiAnswer(page: Page, card: Locator): Promise<string | null> {
   const sessionId = page.url().split("/session/")[1];
   const view = await (await page.request.get(`/api/sessions/${sessionId}`)).json();
   const id = await card.getAttribute("data-id");
-  const item = view.blocks.flatMap((b: { items: { id: string; content?: { audioText?: string } }[] }) => b.items).find((i: { id: string }) => i.id === id);
-  const text: string = item.content.audioText;
-  const bank = ALL_BANK.find((b) => "audioText" in b.content && b.content.audioText === text)!;
-  if (bank.content.type === "listen_choice") return String(bank.content.correctOption);
-  return text;
+  const item = view.blocks.flatMap((b: { items: { id: string; content?: PublicContent }[] }) => b.items).find((i: { id: string }) => i.id === id);
+  const c: PublicContent = item.content;
+  const same = (a?: string[], b?: string[]) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
+  const bank = ALL_BANK.find((b) => {
+    const bc = b.content as PublicContent;
+    return bc.prompt === c.prompt && same(bc.options, c.options) && (bc.audioText ?? null) === (c.audioText ?? null);
+  });
+  if (!bank) return null;
+  if ("correctOption" in bank.content) return String(bank.content.correctOption);
+  if ("acceptedAnswers" in bank.content) return bank.content.acceptedAnswers[0];
+  return null;
 }
 
-async function rightAnswer(page: Page, card: Locator): Promise<string> {
-  const type = await card.getAttribute("data-type");
-  if (type === "dictation" || type === "listen_choice") return listeningAnswer(page, card);
-  return bankAnswer((await card.getByTestId("prompt").textContent())!)!;
-}
+const rightAnswer = async (page: Page, card: Locator) => (await apiAnswer(page, card))!;
 
 async function answerCard(card: Locator, value: string) {
   const type = await card.getAttribute("data-type");
   if (type === "reading_mcq" || type === "multiple_choice" || type === "listen_choice") {
-    await card.getByRole("radio").nth(Number(value)).check();
+    await card.locator(".tile").nth(Number(value)).click();
   } else {
     await card.getByLabel("Your answer").fill(value);
   }
-  await card.getByRole("button", { name: /^Submit/ }).click();
+  await card.getByRole("button", { name: /^(Check|Submit revision)$/ }).click();
   await expect(card.getByTestId("feedback").or(card.getByText("Reflection saved."))).toBeVisible();
+}
+
+/** The three onboarding steps: starting level, daily time (+ exam date), about you. */
+async function onboard(page: Page, opts: { name: string; languages: string; level?: RegExp; examDate?: string; experience?: string }) {
+  await expect(page).toHaveURL(/\/onboarding$/);
+  if (opts.level) await page.locator("label").filter({ hasText: opts.level }).click();
+  await page.getByRole("button", { name: "Next", exact: true }).click();
+  if (opts.examDate) await page.getByLabel(/exam date/).fill(opts.examDate);
+  await page.getByRole("button", { name: "Next", exact: true }).click();
+  await page.getByLabel("Name").fill(opts.name);
+  await page.getByLabel("Native and working languages").fill(opts.languages);
+  if (opts.experience) {
+    await page.getByText("Add details about your French").click();
+    await page.getByLabel("French experience").fill(opts.experience);
+  }
+  await page.getByRole("button", { name: /Create my profile/ }).click();
+  await expect(page.getByRole("heading", { name: `Bonjour, ${opts.name}` })).toBeVisible();
+}
+
+/**
+ * Walks a focus-mode session: lesson cards (Continue), then each item one at a time until the summary.
+ * `answer` decides what to type for each exercise; it returns the number of exercises answered.
+ */
+async function runSession(page: Page, answer: (card: Locator, type: string) => Promise<void>): Promise<number> {
+  let exercises = 0;
+  for (let guard = 0; guard < 80; guard++) {
+    if (await page.getByTestId("session-summary").isVisible()) return exercises;
+    const lesson = page.getByTestId("lesson-step");
+    if (await lesson.isVisible()) {
+      await lesson.getByTestId("continue").click();
+      continue;
+    }
+    const card = page.getByTestId("exercise");
+    if (await card.isVisible()) {
+      const type = (await card.getAttribute("data-type"))!;
+      if ((await card.getAttribute("data-status")) === "open") {
+        await answer(card, type);
+        exercises++;
+      }
+      await card.getByTestId("continue").click();
+      continue;
+    }
+    await page.waitForTimeout(100);
+  }
+  throw new Error("session did not reach its summary");
 }
 
 test.describe.serial("learning loop in the browser", () => {
   test("onboarding creates a profile and lands on the dashboard", async ({ page }) => {
     await page.goto("/");
-    await expect(page).toHaveURL(/\/onboarding$/);
     await expect(page.getByTestId("provider-badge")).toHaveText("Mock AI mode");
-    await page.getByLabel("Name").fill("Camille");
-    await page.getByLabel(/exam date/).fill("2026-12-15");
-    await page.getByLabel("Native and working languages").fill("Mandarin, English");
-    await page.getByLabel("French experience").fill("Evening classes");
-    await page.getByRole("radio", { name: /I'm intermediate/ }).check();
-    await page.getByRole("button", { name: "Create my profile" }).click();
+    await onboard(page, { name: "Camille", languages: "Mandarin, English", level: /I'm intermediate/, examDate: "2026-12-15", experience: "Evening classes" });
     await expect(page).toHaveURL(/\/$/);
-    await expect(page.getByRole("heading", { name: "Bonjour, Camille" })).toBeVisible();
-    await expect(page.getByTestId("due-count")).toHaveText("0");
-    await expect(page.getByText("Not measured yet").first()).toBeVisible();
+    await expect(page.getByTestId("streak")).toContainText("0 days");
+    await expect(page.getByTestId("today")).toContainText("Today's plan");
   });
 
-  test("a 45-minute session runs end to end", async ({ page }) => {
+  test("a 45-minute session runs end to end, one step at a time", async ({ page }) => {
     await page.goto("/");
     // Placed at B1: the path's next lesson is the first B2 lesson.
     await expect(page.getByTestId("path-card")).toContainText("B2");
     await page.getByRole("radio", { name: "45 min" }).click();
-    await page.getByRole("button", { name: "Start today's session" }).click();
+    await page.getByTestId("start-session").click();
     await expect(page).toHaveURL(/\/session\//);
-    await expect(page.getByRole("heading", { name: "45-minute session" })).toBeVisible();
-    await expect(page.getByTestId("lesson-block")).toBeVisible();
-    await expect(page.locator('[data-block="targeted_drill"]')).toBeVisible();
-    await expect(page.locator('[data-block="writing"]')).toBeVisible();
+    await expect(page.getByRole("heading", { name: "45-minute session" })).toBeAttached();
+    // Focus mode: no app navigation, the lesson comes first as short cards.
+    await expect(page.getByTestId("side-nav")).toHaveCount(0);
+    // Desktop: a side panel shows the session outline next to the exercise.
+    await expect(page.getByTestId("session-outline")).toBeVisible();
+    await expect(page.getByTestId("lesson-step")).toBeVisible();
 
-    const cards = page.getByTestId("exercise");
-    const count = await cards.count();
-    expect(count).toBeGreaterThanOrEqual(10);
     let wrongDone = false;
-
-    for (let i = 0; i < count; i++) {
-      const card = cards.nth(i);
-      const type = (await card.getAttribute("data-type"))!;
+    const seen = new Set<string>();
+    const answered = await runSession(page, async (card, type) => {
+      seen.add((await page.getByTestId("block").getAttribute("data-block"))!);
       const prompt = (await card.getByTestId("prompt").textContent())!;
-
       if (type === "short_writing") {
         const min = Number((await card.textContent())!.match(/(\d+)–\d+ words/)![1]);
         const filler = Array.from({ length: min }, () => "beaucoup").join(" ");
         const text = `Samedi, je suis travaillé au bureau. ${filler}.`;
         await card.getByLabel("Your answer").fill(text);
         await expect(card.getByTestId("word-count")).toContainText(`${min + 6} words`);
-        await card.getByRole("button", { name: "Submit" }).click();
+        await card.getByRole("button", { name: "Check" }).click();
         // Self-correction: the error is pointed out with a hint, the correction is withheld.
         await expect(card.getByRole("button", { name: "Show corrections" })).toBeVisible();
         await expect(card.getByTestId("verdict")).toHaveText("1 thing to fix");
@@ -95,15 +129,14 @@ test.describe.serial("learning loop in the browser", () => {
         await card.getByRole("button", { name: "Submit revision" }).click();
         await expect(card.getByTestId("verdict")).toHaveText("No language errors found");
         await expect(card.getByText("Revision", { exact: true })).toBeVisible();
-        continue;
+        return;
       }
       if (type === "reflection") {
         await answerCard(card, "J'ai appris le passé composé aujourd'hui.");
-        continue;
+        return;
       }
-
       const listening = type === "dictation" || type === "listen_choice";
-      const answer = listening ? await listeningAnswer(page, card) : bankAnswer(prompt);
+      const answer = await apiAnswer(page, card);
       if (!wrongDone && !listening && type !== "reading_mcq" && type !== "multiple_choice") {
         await answerCard(card, "je ne sais pas");
         await expect(card.getByTestId("verdict")).toHaveText("Not quite");
@@ -115,10 +148,12 @@ test.describe.serial("learning loop in the browser", () => {
         await expect(card.getByTestId("verdict")).toHaveText("Correct");
       }
       await expect(card).toHaveAttribute("data-status", "done");
-    }
+    });
 
+    expect(answered).toBeGreaterThanOrEqual(10);
+    for (const b of ["lesson", "targeted_drill", "writing"]) expect(seen, b).toContain(b);
     await expect(page.getByTestId("session-complete")).toBeVisible();
-    await expect(page.getByTestId("progress")).toHaveText(`${count}/${count} done`);
+    await expect(page.getByTestId("progress")).toHaveText(`${answered}/${answered} done`);
   });
 
   test("mistakes appear in the error library", async ({ page }) => {
@@ -130,8 +165,10 @@ test.describe.serial("learning loop in the browser", () => {
     await expect(page.getByText("No errors here yet.")).toBeVisible();
   });
 
-  test("due corrections can be reviewed", async ({ page }) => {
+  test("due corrections can be reviewed from Practice", async ({ page }) => {
     await page.goto("/");
+    await expect(page.getByText("Review 2 past mistakes")).toBeVisible();
+    await page.getByRole("link", { name: /^Practice/ }).click();
     await expect(page.getByTestId("due-count")).toHaveText("2");
     await page.getByRole("link", { name: "Review now" }).click();
     await expect(page).toHaveURL(/\/reviews$/);
@@ -163,6 +200,7 @@ test.describe.serial("learning loop in the browser", () => {
     await expect(page.getByTestId("concept-row").first()).toBeVisible();
     await expect(page.getByTestId("telemetry-row").filter({ hasText: "Response analysis" })).toBeVisible();
     await expect(page.getByTestId("telemetry-row").filter({ hasText: "Exercise generation" })).toBeVisible();
+    await expect(page.getByText("Not measured yet").first()).toBeVisible();
   });
 
   test("the profile can be edited without losing progress", async ({ page }) => {
@@ -172,6 +210,7 @@ test.describe.serial("learning loop in the browser", () => {
     await page.getByLabel("Name").fill("Camille L.");
     await page.getByRole("button", { name: "Save profile" }).click();
     await expect(page.getByRole("heading", { name: "Bonjour, Camille L." })).toBeVisible();
+    await expect(page.getByTestId("streak")).toContainText("1 day");
     await page.goto("/progress");
     await expect(page.getByText("Sessions completed").locator("..")).toContainText("1");
   });
@@ -179,19 +218,24 @@ test.describe.serial("learning loop in the browser", () => {
   test("a session can be ended early and replaced", async ({ page }) => {
     await page.goto("/");
     await page.getByRole("radio", { name: "15 min" }).click();
-    await page.getByRole("button", { name: "Start today's session" }).click();
-    await expect(page.getByRole("heading", { name: "15-minute session" })).toBeVisible();
+    await page.getByTestId("start-session").click();
+    await expect(page.getByRole("heading", { name: "15-minute session" })).toBeAttached();
     await page.getByRole("button", { name: "End session early" }).click();
     await expect(page.getByText("This session was ended early.")).toBeVisible();
     await page.goto("/");
-    await expect(page.getByRole("button", { name: "Start today's session" })).toBeVisible();
+    await expect(page.getByTestId("start-session")).toBeVisible();
   });
 
   test("layout works on a phone-width screen", async ({ page }: { page: Page }) => {
     await page.setViewportSize({ width: 375, height: 800 });
-    await page.goto("/progress");
-    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
-    expect(overflow).toBeLessThanOrEqual(0);
+    for (const path of ["/", "/progress", "/learn", "/words", "/practice"]) {
+      await page.goto(path);
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      expect(overflow, path).toBeLessThanOrEqual(0);
+    }
+    // Phones get the bottom tab bar instead of the top links.
+    await expect(page.getByTestId("bottom-nav")).toBeVisible();
+    await expect(page.getByTestId("side-nav")).toBeHidden();
   });
 
   test("a guest can save progress by creating an account", async ({ page }) => {
@@ -237,14 +281,10 @@ test.describe("TCF writing practice", () => {
   test("a short text is rated « A1 non atteint »; a full one gets a rubric range and NCLC", async ({ page }) => {
     await page.goto("/");
     await page.getByTestId("guest-start").click();
-    await expect(page).toHaveURL(/\/onboarding$/);
-    await page.getByLabel("Name").fill("Léa");
-    await page.getByLabel("Native and working languages").fill("Mandarin");
-    await page.getByLabel("French experience").fill("Self-study");
-    await page.getByRole("button", { name: "Create my profile" }).click();
-    await expect(page.getByRole("heading", { name: "Bonjour, Léa" })).toBeVisible();
+    await onboard(page, { name: "Léa", languages: "Mandarin" });
 
-    await page.getByRole("link", { name: "Writing", exact: true }).click();
+    await page.getByRole("link", { name: /^Practice/ }).click();
+    await page.getByTestId("writing-card").click();
     await expect(page.getByRole("heading", { name: "TCF writing practice" })).toBeVisible();
     await expect(page.getByText("60–120 words")).toBeVisible();
 
@@ -296,29 +336,25 @@ test.describe("account basics", () => {
   test("a guest sees planning progress, can export their data, and can delete it", async ({ page }) => {
     await page.goto("/");
     await page.getByTestId("guest-start").click();
-    await page.getByLabel("Name").fill("Noé");
-    await page.getByLabel("Native and working languages").fill("English");
-    await page.getByLabel("French experience").fill("Beginner");
-    await page.getByRole("button", { name: "Create my profile" }).click();
-    await expect(page.getByRole("heading", { name: "Bonjour, Noé" })).toBeVisible();
+    await onboard(page, { name: "Noé", languages: "English" });
 
     // Slow the planning call down so the progress status is observable (the mock plans instantly).
     await page.route("**/api/sessions/plan", async (route) => {
       await new Promise((r) => setTimeout(r, 1500));
       await route.continue();
     });
-    await page.getByRole("button", { name: "Start today's session" }).click();
+    await page.getByTestId("start-session").click();
     await expect(page.getByTestId("planning-status")).toContainText("Choosing what to practice");
     await expect(page).toHaveURL(/\/session\//);
 
-    // The footer report form sends the page path along with the message.
+    // Problems can be reported from inside the focus view; the page path goes along.
     await page.getByRole("button", { name: "Report a problem" }).click();
     await page.getByLabel("What kind of problem?").selectOption("idea");
     await page.getByLabel("What happened?").fill("Please add a dark mode.");
     await page.getByRole("button", { name: "Send report" }).click();
     await expect(page.getByText("Thanks, your report was sent.")).toBeVisible();
 
-    await page.getByTestId("account-link").click();
+    await page.goto("/account");
     await expect(page.getByRole("heading", { name: "Your account" })).toBeVisible();
     const exported = await page.request.get("/api/account/export");
     expect(exported.headers()["content-disposition"]).toContain("attachment");
@@ -340,18 +376,15 @@ test.describe("account basics", () => {
 test.describe("learning path for a complete beginner", () => {
   test.use({ storageState: { cookies: [], origins: [] } });
 
-  test("starts at lesson 1, reads it, practises it, and moves along the path", async ({ page }) => {
+  test("starts at lesson 1, learns it card by card, practises it, and moves along the path", async ({ page }) => {
     await page.goto("/");
     await page.getByTestId("guest-start").click();
-    await page.getByLabel("Name").fill("Sami");
-    await page.getByLabel("Native and working languages").fill("Arabic");
-    await page.getByLabel("French experience").fill("None");
-    await expect(page.getByRole("radio", { name: /I'm new to French/ })).toBeChecked();
-    await page.getByRole("button", { name: "Create my profile" }).click();
+    await expect(page.locator("label").filter({ hasText: /I'm new to French/ }).locator("input")).toBeChecked();
+    await onboard(page, { name: "Sami", languages: "Arabic" });
     await expect(page.getByTestId("path-card")).toContainText("Next lesson: Les sons et l'écriture");
 
-    await page.getByRole("link", { name: "Learn", exact: true }).click();
-    await expect(page.getByRole("heading", { name: "Learning path" })).toBeVisible();
+    await page.getByRole("link", { name: /^Path/ }).click();
+    await expect(page.getByRole("heading", { name: "Your path" })).toBeVisible();
     await expect(page.getByTestId("path-level")).toHaveCount(4);
     await expect(page.getByTestId("path-lesson").filter({ hasText: "Les sons et l'écriture" })).toHaveAttribute("data-status", "next");
     await page.getByRole("link", { name: "Preview" }).click();
@@ -360,19 +393,25 @@ test.describe("learning path for a complete beginner", () => {
 
     await page.goto("/");
     await page.getByRole("radio", { name: "15 min" }).click();
-    await page.getByRole("button", { name: "Start today's session" }).click();
-    await expect(page.getByTestId("lesson-block")).toBeVisible();
-    await expect(page.getByTestId("lesson-content")).toContainText("silent");
-    const cards = page.getByTestId("exercise");
-    const count = await cards.count();
-    expect(count).toBeGreaterThanOrEqual(5);
-    for (let i = 0; i < count; i++) {
-      const card = cards.nth(i);
+    await page.getByTestId("start-session").click();
+    await expect(page.getByTestId("lesson-step")).toHaveAttribute("data-part", "intro");
+    await page.getByTestId("continue").click();
+    await expect(page.getByTestId("lesson-step")).toHaveAttribute("data-part", "explain");
+
+    const answered = await runSession(page, async (card) => {
       await answerCard(card, await rightAnswer(page, card));
       await expect(card.getByTestId("verdict")).toHaveText("Correct");
       await expect(card.getByTestId("explanation")).toBeVisible();
-    }
+      // The lesson stays one click away while practising (side panel tab on desktop).
+      if (!(await page.getByTestId("lesson-notes").isVisible())) {
+        await page.getByTestId("side-notes-tab").click();
+        await expect(page.getByTestId("lesson-notes")).toContainText("Common letter groups");
+        await page.getByTestId("side-outline-tab").click();
+      }
+    });
+    expect(answered).toBeGreaterThanOrEqual(5);
     await expect(page.getByTestId("session-complete")).toBeVisible();
+    await expect(page.getByTestId("session-summary")).toContainText(`${answered}/${answered}`);
 
     await page.goto("/learn");
     await expect(page.getByTestId("path-lesson").filter({ hasText: "Les sons et l'écriture" })).toHaveAttribute("data-status", "completed");
@@ -386,16 +425,13 @@ test.describe("learning path for a complete beginner", () => {
 test.describe("words", () => {
   test.use({ storageState: { cookies: [], origins: [] } });
 
-  test("a beginner learns new words with flashcards and the queue empties", async ({ page }) => {
+  test("a beginner learns new words with flashcards, using the keyboard, and the queue empties", async ({ page }) => {
     await page.goto("/");
     await page.getByTestId("guest-start").click();
-    await page.getByLabel("Name").fill("Ana");
-    await page.getByLabel("Native and working languages").fill("Spanish");
-    await page.getByLabel("French experience").fill("None");
-    await page.getByRole("button", { name: "Create my profile" }).click();
+    await onboard(page, { name: "Ana", languages: "Spanish" });
     await expect(page.getByTestId("words-card")).toContainText("No words due");
 
-    await page.getByRole("link", { name: "Words", exact: true }).click();
+    await page.getByRole("link", { name: /^Words/ }).click();
     await expect(page.getByRole("heading", { name: "Words" })).toBeVisible();
     await expect(page.getByTestId("words-level")).toHaveCount(4);
     await page.getByTestId("learn-words").click();
@@ -403,11 +439,19 @@ test.describe("words", () => {
     await expect(card).toBeVisible();
     for (let i = 0; i < 10; i++) {
       await expect(card.getByTestId("word")).not.toBeEmpty();
-      await card.getByRole("button", { name: "Show meaning" }).click();
-      await expect(card.getByTestId("gloss")).not.toBeEmpty();
-      await card.getByRole("button", { name: "Good" }).click();
+      if (i % 2 === 0) {
+        await card.getByRole("button", { name: "Show meaning" }).click();
+        await expect(card.getByTestId("gloss")).not.toBeEmpty();
+        await card.getByRole("button", { name: /^Good/ }).click();
+      } else {
+        // Keyboard: Space reveals, 3 rates "Good".
+        await page.keyboard.press("Space");
+        await expect(card.getByTestId("gloss")).not.toBeEmpty();
+        await page.keyboard.press("3");
+      }
     }
     await expect(page.getByText("Round finished: 10 reviewed.")).toBeVisible();
+    await page.getByRole("button", { name: /^Done/ }).click();
     await expect(page.getByTestId("words-total")).toHaveText("10");
     await expect(page.getByTestId("words-due")).toHaveText("0");
     await page.goto("/credits");

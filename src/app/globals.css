@@ -1,40 +1,49 @@
 @import "tailwindcss";
 
+/*
+ * Design tokens. Minimal style for focused study: learning indigo for actions, green for progress and correct
+ * answers, red only for mistakes. Text contrast is at least 4.5:1 on its surface in both modes.
+ */
 :root {
-  --bg: #f7f7f4;
+  /* Surfaces are clearly separated (page < card < inset) so cards read on any display. */
+  --bg: #eceff6;
   --surface: #ffffff;
-  --surface-2: #f0f0ec;
-  --line: #e2e2dc;
-  --text: #1c1c1a;
-  --muted: #6b6b66;
-  --accent: #1f4fd1;
-  --accent-soft: #e8eefc;
+  --surface-2: #f1f3f9;
+  --line: #d3d9e6;
+  --text: #161a36;
+  --muted: #4d5470;
+  --accent: #4f46e5;
+  --accent-strong: #3730a3;
+  --accent-soft: #eceeff;
   --on-accent: #ffffff;
-  --good: #1d7a46;
-  --good-soft: #e5f4ea;
-  --bad: #b3261e;
-  --bad-soft: #fbe9e7;
-  --warn: #8a5a00;
-  --warn-soft: #fbf1dc;
+  --good: #15803d;
+  --good-soft: #e6f6ec;
+  --bad: #b91c1c;
+  --bad-soft: #fdecec;
+  --warn: #a14a04;
+  --warn-soft: #fdf1e1;
+  --shadow: 0 1px 2px rgb(22 26 54 / 0.08), 0 6px 20px rgb(22 26 54 / 0.06);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #121211;
-    --surface: #1b1b1a;
-    --surface-2: #242422;
-    --line: #34342f;
-    --text: #ececea;
-    --muted: #a1a19b;
-    --accent: #8aa8ff;
-    --accent-soft: #1d2640;
-    --on-accent: #121211;
-    --good: #6fcf97;
-    --good-soft: #16291e;
-    --bad: #f28b82;
-    --bad-soft: #3a1c1a;
-    --warn: #f2c46d;
+    --bg: #0e1120;
+    --surface: #171a2c;
+    --surface-2: #20243b;
+    --line: #2e3352;
+    --text: #e9ebf7;
+    --muted: #a5aac6;
+    --accent: #8f89ff;
+    --accent-strong: #b3afff;
+    --accent-soft: #25234b;
+    --on-accent: #0e1120;
+    --good: #5fd08c;
+    --good-soft: #14291e;
+    --bad: #f69a92;
+    --bad-soft: #3a1b1a;
+    --warn: #f3c46d;
     --warn-soft: #33290f;
+    --shadow: 0 1px 2px rgb(0 0 0 / 0.3);
   }
 }
 
@@ -46,6 +55,7 @@
   --color-text: var(--text);
   --color-muted: var(--muted);
   --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
   --color-accent-soft: var(--accent-soft);
   --color-on-accent: var(--on-accent);
   --color-good: var(--good);
@@ -54,33 +64,86 @@
   --color-bad-soft: var(--bad-soft);
   --color-warn: var(--warn);
   --color-warn-soft: var(--warn-soft);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-heading);
 }
 
 body {
   background: var(--bg);
   color: var(--text);
+  font-size: 1rem;
+  line-height: 1.55;
 }
 
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading), var(--font-body), sans-serif;
+  letter-spacing: -0.01em;
+}
+
+/* One visible focus style for every control (keyboard users). */
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 0.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@utility animate-rise {
+  animation: rise 220ms ease-out both;
+}
 @utility card {
-  @apply rounded-xl border border-line bg-surface p-5;
+  @apply rounded-2xl border border-line bg-surface p-5;
+  box-shadow: var(--shadow);
 }
 @utility btn {
-  @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+  @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl px-4 py-2 text-[0.95rem] font-semibold transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-50;
 }
 @utility btn-primary {
-  @apply btn bg-accent text-on-accent hover:opacity-90;
+  @apply btn bg-accent text-on-accent hover:bg-accent-strong;
+}
+@utility btn-secondary {
+  @apply btn bg-accent-soft text-accent hover:bg-surface-2;
 }
 @utility btn-ghost {
   @apply btn border border-line bg-surface text-text hover:bg-surface-2;
 }
+@utility btn-lg {
+  @apply min-h-13 px-6 text-base;
+}
 @utility input {
-  @apply w-full rounded-lg border border-line bg-surface px-3 py-2 text-base text-text outline-none focus:border-accent focus:ring-2 focus:ring-accent-soft;
+  @apply min-h-11 w-full rounded-xl border border-line bg-surface px-3.5 py-2 text-base text-text outline-none transition-colors focus:border-accent focus:ring-4 focus:ring-accent-soft;
 }
 @utility label {
-  @apply mb-1 block text-sm font-medium;
+  @apply mb-1.5 block text-sm font-semibold;
 }
 @utility chip {
-  @apply inline-flex items-center rounded-full border border-line px-2 py-0.5 text-xs text-muted;
+  @apply inline-flex items-center gap-1 rounded-full bg-surface-2 px-2.5 py-0.5 text-xs font-medium text-muted;
+}
+/* A selectable answer or option tile. */
+@utility tile {
+  @apply flex min-h-12 w-full cursor-pointer items-center gap-3 rounded-xl border-2 border-line bg-surface px-4 py-3 text-left transition-colors duration-150 hover:border-accent/50 hover:bg-accent-soft/40;
+}
+@utility kbd {
+  @apply inline-flex h-6 min-w-6 items-center justify-center rounded-md border border-line bg-surface-2 px-1.5 text-xs font-semibold text-muted;
 }

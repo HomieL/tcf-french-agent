@@ -13,10 +13,26 @@ import { localDate } from "@/lib/dates";
 /** What the browser gets for a card: the word, never anything about other learners. */
 export type WordCardView = Pick<VocabWord, "key" | "display" | "pos" | "gender" | "gloss" | "note" | "level" | "examples" | "audio" | "source" | "topic"> & {
   isNew: boolean;
+  /** When the card comes back for each rating, e.g. { again: "1 min", good: "1 d" }: shown on the buttons. */
+  intervals: Record<"again" | "hard" | "good" | "easy", string>;
 };
 
-function view(w: VocabWord, reps: number): WordCardView {
-  return { key: w.key, display: w.display, pos: w.pos, gender: w.gender, gloss: w.gloss, note: w.note, level: w.level, examples: w.examples, audio: w.audio, source: w.source, topic: w.topic, isNew: reps === 0 };
+function humanize(ms: number): string {
+  const min = Math.max(1, Math.round(ms / 60_000));
+  if (min < 60) return `${min} min`;
+  const h = Math.round(min / 60);
+  if (h < 24) return `${h} h`;
+  const d = Math.round(h / 24);
+  if (d < 31) return `${d} d`;
+  const mo = Math.round(d / 30);
+  return mo < 12 ? `${mo} mo` : `${Math.round(d / 365)} y`;
+}
+
+function view(w: VocabWord, reps: number, card: Record<string, unknown>, now: Date): WordCardView {
+  const intervals = Object.fromEntries(
+    (Object.keys(RATINGS) as (keyof typeof RATINGS)[]).map((r) => [r, humanize(rateCard(card, RATINGS[r], now).due.getTime() - now.getTime())]),
+  ) as WordCardView["intervals"];
+  return { key: w.key, display: w.display, pos: w.pos, gender: w.gender, gloss: w.gloss, note: w.note, level: w.level, examples: w.examples, audio: w.audio, source: w.source, topic: w.topic, isNew: reps === 0, intervals };
 }
 
 const dayStart = (now: Date) => new Date(`${localDate(now)}T00:00:00`);
@@ -88,7 +104,7 @@ export async function dueWords(db: Db, userId: string, now: Date, limit = 30): P
     .limit(limit);
   return rows.flatMap((r) => {
     const w = vocabWord(r.wordKey);
-    return w ? [view(w, r.reps)] : [];
+    return w ? [view(w, r.reps, r.card, now)] : [];
   });
 }
 
@@ -102,7 +118,8 @@ export async function learnNewWords(db: Db, userId: string, start: StartingLevel
     const picked = pickNewWords(CORE_WORDS, openLevels(start, currentLevel), { keys: new Set(rows.map((r) => r.key)), lemmas: new Set(rows.map((r) => r.lemma)) }, room);
     const words = picked.map((p) => vocabWord(p.key)!);
     await insertCards(tx, userId, words, "core", now);
-    return words.map((w) => view(w, 0));
+    const fresh = newWordCard(now).card;
+    return words.map((w) => view(w, 0, fresh, now));
   });
 }
 

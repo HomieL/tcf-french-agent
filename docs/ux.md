@@ -1,0 +1,61 @@
+# UX and visual design
+
+TCF Coach is a study tool for adults. The interface has one job: keep the learner moving to the next useful thing
+with as little friction as possible.
+
+The design system started from the [ui-ux-pro-max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) skill.
+Its `--design-system` search for "language learning education app adult focused practice" recommended the style
+and palette below. Two of its suggestions were not used:
+
+- **Typography:** the first match was a children's pairing (Baloo 2 / Comic Neue). A narrower search gave the
+  readability-focused pairing used here.
+- **Page pattern:** it proposed a landing-page structure, which does not fit app screens.
+
+## Problems fixed (from a phone-width audit)
+
+| Before | After |
+|---|---|
+| Today showed 7 cards of equal weight (path, words, session, reviews, errors, writing, estimates), with no clear next step | One "Today's plan" card holds the plan and a single primary button (Start / Continue). Words and the path are secondary cards, and everything else moved to Practice or Progress |
+| A session was one ~6,900 px page: the full lesson, then every question stacked below | **Focus mode**: the lesson is split into short cards, and the questions come one at a time. The navigation is hidden and a progress bar sits on top |
+| After answering, the learner scrolled to find the next question | A coloured feedback area (green / red) shows the verdict, the expected answer and *why*, then a focused **Continue** button |
+| 7 nav links, a mode badge, the guest label, Account and Sign out filled a phone's top bar | 5 sections: Today / Path / Words / Practice / Progress. Desktop has a fixed sidebar (due badges, today's goal, account; an icon rail on tablets) with content centred in a column of at most 1,320 px; phones show a top bar and a bottom tab bar |
+| Onboarding was one long form with 11 fields and 4 confidence sliders | A 3-step wizard: starting level → daily time and exam date → name and languages. The starting level sets the initial confidence |
+| Every desktop page was one narrow centred column | Pages use two columns: the main task on the left, a rail of goal, words, weak spots and what's next on the right |
+| Reviews, words and errors lived on separate pages | Today lists them in the plan. The Practice hub holds past mistakes, TCF writing and the error library |
+
+## Interaction rules
+
+- **One primary action per screen.** It is full width on phones and keeps keyboard focus, so **Enter** continues.
+- **Keyboard:**
+  - In exercises, **1–4** pick an option and **Enter** checks the answer.
+  - On word cards, **Space** reveals the meaning and **1–4** rate it.
+  - Every control has a visible focus ring.
+- **Feedback is immediate and explains itself.** Every graded answer shows a verdict and an explanation. Word
+  ratings show when the card comes back ("Good · 1 d").
+- **Optimistic where it is safe.** A word rating moves to the next card at once, and the save happens in order
+  in the background. An error shows if it fails.
+- **Listening plays itself.** Dictation and listen-and-choose items play once on arrival, with **Play** and
+  **Slower** buttons to replay. Without a French voice, the text is shown instead.
+- **The lesson stays reachable.** On desktop a session has a side panel with two tabs: the outline (every step, with results, click to jump) and the lesson notes. On phones "Lesson notes" opens a drawer.
+- **Exit is always one tap away.** In focus mode, the × saves and leaves, and "Report a problem" stays available.
+
+## Visual system
+
+Tokens are in `src/app/globals.css`, with light and dark values. Text contrast is at least 4.5:1.
+
+| Token | Light | Use |
+|---|---|---|
+| accent | `#4F46E5` | Actions, current step |
+| good | `#15803D` | Correct, progress, completed |
+| bad | `#B91C1C` | Mistakes only |
+| warn | `#A14A04` | Notes, streak |
+| bg / surface / surface-2 | `#F5F6FB` / `#FFFFFF` / `#EEF0F7` | Page, cards, inputs and chips |
+
+- **Type:** **Lexend** for headings (designed for reading ease) and **Source Sans 3** for body text. Both are
+  self-hosted at build time by `next/font`, so the browser never contacts Google. Body text is 16 px or larger, and
+  French prompts are 24 px.
+- **Shape:** 16 px rounded cards with a soft shadow. Buttons and options have a 44 px minimum touch target.
+- **Icons:** simple stroke SVGs drawn for the app (`components/icons.tsx`). No emoji are used as icons.
+- **Motion:** short rises (220 ms) for new content. `prefers-reduced-motion` turns them off.
+- **Streak:** consecutive days with at least one graded answer or word review, computed from existing records
+  (`domain/streak.ts`). Nothing extra is tracked.

@@ -16,7 +16,7 @@ export default async function OnboardingPage() {
         <p className="text-sm text-muted">
           {profile
             ? "Changes apply to future sessions. Your practice history and estimates are kept."
-            : "A few questions to set up your learner profile. Your self-ratings are only a starting point; practice quickly takes over."}
+            : "Three quick questions, then your first lesson. Practice quickly takes over from these answers."}
         </p>
       </div>
       <OnboardingForm

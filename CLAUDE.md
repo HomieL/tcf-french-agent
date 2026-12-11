@@ -41,6 +41,9 @@ Lexique, WikDict, Tatoeba examples and Lingua Libre native recordings, corrected
 (per-lemma; reviewed examples frozen); three data files in `content/vocab/`, one per licence. Learner cards in `vocab_cards`
 (FSRS, learner data), lesson words carded when a lesson is taught, core words opened level by level (`domain/vocab.ts`), `/words`.
 Listening: `listen_choice` and `dictation` items derived from lesson examples, graded deterministically, browser voice only.
+UI (`docs/ux.md`): focus-mode sessions (lesson as short cards, one question at a time, Continue/Enter, lesson notes drawer,
+summary), app shell with a sidebar (bottom bar on phones), Today = plan card + primary button with a side rail, session side panel (outline + notes), 3-step onboarding, keyboard flashcards with
+interval previews, Practice hub; tokens in `globals.css`, Lexend + Source Sans 3 via next/font.
 Not yet: speaking practice, real listening audio for sentences, full 60-minute section mode, weekly reports, eval runner.
 
 ## Layout

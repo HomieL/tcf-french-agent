@@ -154,3 +154,14 @@ describe("planLesson", () => {
     expect(plan.blocks.find((b) => b.type === "writing")!.rationale).toContain("Exam in 20 days");
   });
 });
+
+describe("study streak", () => {
+  it("counts consecutive days ending today, or yesterday while today is open", async () => {
+    const { studyStreak } = await import("@/lib/domain/streak");
+    expect(studyStreak(["2026-12-08", "2026-12-09", "2026-12-10"], "2026-12-10")).toEqual({ current: 3, studiedToday: true });
+    expect(studyStreak(["2026-12-08", "2026-12-09"], "2026-12-10")).toEqual({ current: 2, studiedToday: false });
+    expect(studyStreak(["2026-12-07", "2026-12-09"], "2026-12-10")).toEqual({ current: 1, studiedToday: false });
+    expect(studyStreak([], "2026-12-10")).toEqual({ current: 0, studiedToday: false });
+    expect(studyStreak(["2026-02-28", "2026-03-01"], "2026-03-01").current).toBe(2);
+  });
+});
