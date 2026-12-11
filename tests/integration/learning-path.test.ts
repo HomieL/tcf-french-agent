@@ -9,7 +9,7 @@ import { deleteLearnerData, exportLearnerData, transferLearnerData } from "@/lib
 import { submitExerciseAttempt } from "@/lib/services/attempts";
 import { loadPathState, pathOverview } from "@/lib/services/curriculum";
 import { upsertProfile } from "@/lib/services/profile";
-import { finishSession, planSession, type SessionView } from "@/lib/services/sessions";
+import { finishSession, getSessionView, planSession, type SessionView } from "@/lib/services/sessions";
 import { PROFILE, ScriptedProvider, T0, USER, days, freshDb } from "./helpers";
 
 let db: Db;
@@ -113,6 +113,34 @@ describe("learning path: complete beginner", () => {
     expect(second.blocks[0]).toMatchObject({ type: "lesson", rationale: expect.stringMatching(/started/) });
     expect(second.blocks[0].lesson?.key).toBe(PATH[0].key);
     expect(second.blocks[0].items).toHaveLength(lessonItemCount(PATH[0].key));
+  });
+
+  it("an open session shows the beginner reflection in English and picks up rewritten practice, without touching answered items", async () => {
+    await beginner();
+    const view = await planSession(db, provider, USER, { minutes: 30 }, T0);
+    const reflection = view.blocks.find((b) => b.type === "reflection")!.items[0];
+    expect(reflection.kind === "exercise" && reflection.content.prompt).toMatch(/what did you learn today/);
+
+    // Simulate a session planned before the content changed: an old French reflection, an outdated item,
+    // and an answered item whose stored content must stay what was graded.
+    const lessonItems = view.blocks[0].items;
+    const [stale, answered] = [lessonItems[1].id, lessonItems[0].id];
+    const old = { type: "reflection", instructions: "Réflexion", prompt: "En une ou deux phrases, qu'avez-vous appris ?", hint: null } as ExerciseContent;
+    await db.update(exercises).set({ content: old }).where(eq(exercises.id, reflection.id));
+    const [staleRow] = await db.select().from(exercises).where(eq(exercises.id, stale));
+    await db.update(exercises).set({ content: { ...staleRow.content, prompt: "Old prompt?" } as ExerciseContent }).where(eq(exercises.id, stale));
+    const [answeredRow] = await db.select().from(exercises).where(eq(exercises.id, answered));
+    await submitExerciseAttempt(db, provider, USER, { exerciseId: answered, response: rightAnswer(answeredRow.content) }, T0);
+    await db.update(exercises).set({ content: { ...answeredRow.content, prompt: "Shown when answered" } as ExerciseContent }).where(eq(exercises.id, answered));
+
+    const reopened = await getSessionView(db, USER, view.id);
+    const find = (id: string) => reopened.blocks.flatMap((b) => b.items).find((i) => i.id === id)!;
+    const r = find(reflection.id);
+    expect(r.kind === "exercise" && r.content.prompt).toMatch(/what did you learn today/);
+    const s = find(stale);
+    expect(s.kind === "exercise" && s.content.prompt).not.toBe("Old prompt?");
+    const a = find(answered);
+    expect(a.kind === "exercise" && a.content.prompt).toBe("Shown when answered");
   });
 
   it("multiple-choice items are graded exactly, with the curated explanation", async () => {

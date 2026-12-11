@@ -36,7 +36,7 @@ async function answerCard(card: Locator, value: string) {
     await card.getByLabel("Your answer").fill(value);
   }
   await card.getByRole("button", { name: /^(Check|Submit revision)$/ }).click();
-  await expect(card.getByTestId("feedback").or(card.getByText("Reflection saved."))).toBeVisible();
+  await expect(card.getByTestId("feedback").or(card.getByTestId("retry-result")).or(card.getByText("Reflection saved."))).toBeVisible();
 }
 
 /** The three onboarding steps: starting level, daily time (+ exam date), about you. */
@@ -429,7 +429,20 @@ test.describe("learning path for a complete beginner", () => {
     while (await page.getByTestId("lesson-step").isVisible()) await page.getByTestId("continue").click();
     const first = page.getByTestId("exercise");
     await expect(page.getByTestId("block")).toContainText("Final quiz");
-    await answerCard(first, await rightAnswer(page, first));
+    // A1: no French instruction to puzzle over, the English label says what to do.
+    await expect(first.getByText(/Choisissez|Complétez/)).toHaveCount(0);
+    // A wrong answer can be tried again at once (graded here, not recorded), until it is right.
+    const right = await rightAnswer(page, first);
+    const isChoice = /choice|mcq/.test((await first.getAttribute("data-type"))!);
+    const wrong = isChoice ? String((Number(right) + 1) % (await first.locator(".tile").count())) : "zzz";
+    await answerCard(first, wrong);
+    await expect(first.getByTestId("verdict")).toHaveText("Not quite");
+    await first.getByTestId("try-again").click();
+    await answerCard(first, wrong);
+    await expect(first.getByTestId("retry-result")).toContainText("Not yet");
+    await first.getByTestId("try-again").click();
+    await answerCard(first, right);
+    await expect(first.getByTestId("retry-result")).toContainText("Right this time");
     // Reopening mid-quiz resumes on the next question, and the lesson's cards are still there to look back at.
     await page.reload();
     await expect(page.getByTestId("exercise")).toHaveAttribute("data-status", "open");
@@ -454,9 +467,19 @@ test.describe("learning path for a complete beginner", () => {
       }
     });
     // The quick check answered on its card is not asked again: the quiz holds the other questions.
+    // The first quiz question was missed (the retry is not scored), so one of them is wrong.
     expect(answered).toBeGreaterThanOrEqual(5);
     await expect(page.getByTestId("session-complete")).toBeVisible();
-    await expect(page.getByTestId("session-summary")).toContainText(`${answered + 2}/${answered + 2}`);
+    await expect(page.getByTestId("session-summary")).toContainText(`${answered + 1}/${answered + 2}`);
+    // The summary offers a round on what was missed.
+    await page.getByTestId("retry-missed").click();
+    await expect(page.getByTestId("block")).toHaveText("Try again · Question 1 of 1");
+    const again = page.getByTestId("exercise");
+    await expect(again).toHaveAttribute("data-retry", "on");
+    await answerCard(again, await rightAnswer(page, again));
+    await expect(again.getByTestId("retry-result")).toContainText("Right this time");
+    await again.getByTestId("continue").click();
+    await expect(page.getByTestId("session-summary")).toBeVisible();
 
     await page.goto("/learn");
     await expect(page.getByTestId("path-lesson").filter({ hasText: "Les sons et l'écriture" })).toHaveAttribute("data-status", "completed");

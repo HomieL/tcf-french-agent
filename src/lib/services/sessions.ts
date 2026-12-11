@@ -4,10 +4,12 @@ import { z } from "zod";
 import type { Db } from "@/lib/db/client";
 import { attempts, exercises, knowledgePoints, lessonSessions, reviewItems } from "@/lib/db/schema";
 import { CURRICULUM_BANK, lessonItemCount, pathLesson, practiceMeta } from "@/lib/content/curriculum";
-import { reflectionContent, WRITING_BANK } from "@/lib/content/exercise-bank";
+import { ALL_BANK, reflectionContent, WRITING_BANK } from "@/lib/content/exercise-bank";
+
+const BANK_BY_ID = new Map(ALL_BANK.map((b) => [b.id, b]));
 import type { StartingLevel } from "@/lib/domain/curriculum";
 import { assertSessionTransition } from "@/lib/domain/attempt-pipeline";
-import { isListening, toPublicContent, type ExerciseType, type PublicExerciseContent } from "@/lib/domain/exercise";
+import { isListening, toPublicContent, type ExerciseContent, type ExerciseType, type PublicExerciseContent } from "@/lib/domain/exercise";
 import { PLANNER_VERSION, planLesson, type PlannedLesson } from "@/lib/domain/planner";
 import type { BlockType, PlannedBlock, SessionLength } from "@/lib/domain/types";
 import { BadRequestError, NotFoundError } from "@/lib/errors";
@@ -214,6 +216,8 @@ export interface SessionExerciseView {
   ruleIndex: number | null;
   /** Offered as the optional quick check on its rule's card. */
   isCheck: boolean;
+  /** CEFR level of the item: below B1 the card shows no French instruction. */
+  cefrLevel: string;
 }
 
 export interface SessionReviewView {
@@ -245,6 +249,31 @@ export interface SessionView {
   progress: { done: number; total: number };
 }
 
+/**
+ * Content is copied into a session when it is planned. When the curated content improves (rewritten
+ * practice, a reflection the learner can read), an open session would keep showing the old version, so
+ * items not yet attempted are brought up to date when the session is loaded. Answered items never change:
+ * their attempts were graded against what was shown.
+ */
+async function refreshOpenContent(
+  db: Db,
+  plan: { blocks: { lessonKey?: string | null }[] },
+  exs: (typeof exercises.$inferSelect)[],
+  latest: Map<string, unknown>,
+): Promise<void> {
+  const lessonKey = plan.blocks.find((b) => b.lessonKey)?.lessonKey;
+  const lessonLevel = lessonKey ? pathLesson(lessonKey)?.level : undefined;
+  for (const e of exs) {
+    if (e.status === "completed" || latest.has(e.id)) continue;
+    let fresh: ExerciseContent | null = null;
+    if (e.sourceType === "bank" && e.bankId) fresh = BANK_BY_ID.get(e.bankId)?.content ?? null;
+    else if (e.sourceType === "fixed" && e.type === "reflection") fresh = reflectionContent(lessonLevel ?? e.cefrLevel);
+    if (!fresh || fresh.type !== e.content.type || JSON.stringify(fresh) === JSON.stringify(e.content)) continue;
+    await db.update(exercises).set({ content: fresh }).where(eq(exercises.id, e.id));
+    e.content = fresh;
+  }
+}
+
 export async function getSessionView(db: Db, userId: string, sessionId: string): Promise<SessionView> {
   const [s] = await db
     .select()
@@ -259,6 +288,7 @@ export async function getSessionView(db: Db, userId: string, sessionId: string):
     .where(eq(exercises.sessionId, s.id))
     .orderBy(asc(exercises.blockIndex), asc(exercises.position));
   const latest = await latestAttemptsByExercise(db, userId, exs.map((e) => e.id));
+  if (s.status !== "completed" && s.status !== "abandoned") await refreshOpenContent(db, s.plan, exs, latest);
   const revisedParents = new Set(
     (
       await db
@@ -298,6 +328,7 @@ export async function getSessionView(db: Db, userId: string, sessionId: string):
         status: e.status,
         conceptKey: e.conceptKey,
         conceptTitle: e.conceptKey ? (kps.get(e.conceptKey) ?? null) : null,
+        cefrLevel: e.cefrLevel,
         sourceType: e.sourceType,
         content: toPublicContent(e.content),
         ...(b.type === "lesson" ? (({ rule, check }) => ({ ruleIndex: rule, isCheck: check }))(practiceMeta(e.bankId)) : { ruleIndex: null, isCheck: false }),

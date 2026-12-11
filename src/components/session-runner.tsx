@@ -228,7 +228,11 @@ function LearnStep({
   );
 }
 
-function Summary({ view }: { view: SessionView }) {
+/** Missed items that can be tried again (closed items with a known answer). */
+const retryable = (e: SessionExerciseView) =>
+  e.lastAttempt?.status === "applied" && e.lastAttempt.isCorrect === false && Boolean(e.lastAttempt.expectedAnswers?.length) && e.type !== "short_writing" && e.type !== "reflection";
+
+function Summary({ view, onRetry }: { view: SessionView; onRetry: (ids: string[]) => void }) {
   const exercises = view.blocks.flatMap((b) => b.items).filter((i): i is SessionExerciseView => i.kind === "exercise");
   const graded = exercises.filter((e) => e.lastAttempt?.isCorrect !== null && e.lastAttempt?.isCorrect !== undefined && e.type !== "reflection");
   const correct = graded.filter((e) => e.lastAttempt?.isCorrect).length;
@@ -263,9 +267,16 @@ function Summary({ view }: { view: SessionView }) {
       </dl>
       {missed.length > 0 && (
         <section className="card space-y-3">
-          <h3 className="flex items-center gap-2 font-semibold">
-            <RepeatIcon className="h-5 w-5 text-accent" /> Coming back for review
-          </h3>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h3 className="flex items-center gap-2 font-semibold">
+              <RepeatIcon className="h-5 w-5 text-accent" /> Coming back for review
+            </h3>
+            {missed.some(retryable) && (
+              <button className="btn-secondary" onClick={() => onRetry(missed.filter(retryable).map((e) => e.id))} data-testid="retry-missed">
+                Try {missed.filter(retryable).length === 1 ? "it" : `these ${missed.filter(retryable).length}`} again now
+              </button>
+            )}
+          </div>
           <ul className="space-y-2 text-sm">
             {missed.map((e) => (
               <li key={e.id} className="rounded-xl bg-surface-2 px-3 py-2">
@@ -437,6 +448,8 @@ export function SessionRunner({ initial }: { initial: SessionView }) {
   const [sideTab, setSideTab] = useState<"outline" | "notes">("outline");
   const [ending, setEnding] = useState(false);
   const [reviewed, setReviewed] = useState<Set<string>>(new Set());
+  // "Try these again now" from the summary: the missed questions, one after another, in Try again mode.
+  const [retryQueue, setRetryQueue] = useState<string[] | null>(null);
 
   const refresh = useCallback(async () => {
     const res = await fetch(`/api/sessions/${view.id}`);
@@ -463,6 +476,14 @@ export function SessionRunner({ initial }: { initial: SessionView }) {
     window.scrollTo({ top: 0 });
   }, [steps.length]);
   const next = () => {
+    if (retryQueue) {
+      // The retry round: the next missed question, then back to the summary.
+      const cur = step.kind === "item" ? retryQueue.indexOf(step.id) : -1;
+      const nextId = retryQueue[cur + 1];
+      if (nextId) return go(steps.findIndex((s) => s.kind === "item" && s.id === nextId));
+      setRetryQueue(null);
+      return go(steps.length - 1);
+    }
     let i = index + 1;
     // A quick check answered on its rule card is not asked again in the quiz.
     for (let s = steps[i]; s?.kind === "item" && answeredOnCard(s.id); s = steps[i]) i++;
@@ -478,8 +499,15 @@ export function SessionRunner({ initial }: { initial: SessionView }) {
     setIndex(steps.length - 1);
   }
 
+  function startRetryRound(ids: string[]) {
+    setRetryQueue(ids);
+    go(steps.findIndex((s) => s.kind === "item" && s.id === ids[0]));
+  }
+
   let header: string | null = null;
-  if (block && step.kind === "item") {
+  if (block && step.kind === "item" && retryQueue?.includes(step.id)) {
+    header = `Try again · Question ${retryQueue.indexOf(step.id) + 1} of ${retryQueue.length}`;
+  } else if (block && step.kind === "item") {
     const quiz = quizItems(block);
     const n = quiz.findIndex((it) => it.id === step.id) + 1;
     header = `${block.type === "lesson" ? "Final quiz" : (BLOCK_LABEL[block.type] ?? block.type)} · Question ${n} of ${quiz.length}`;
@@ -569,10 +597,21 @@ export function SessionRunner({ initial }: { initial: SessionView }) {
                   </div>
                 );
               }
-              return <ExerciseCard key={it.id} item={it} index={0} onChanged={() => void refresh()} onContinue={next} showConcept={block?.type !== "lesson"} />;
+              const inRetry = retryQueue?.includes(it.id) ?? false;
+              return (
+                <ExerciseCard
+                  key={`${it.id}${inRetry ? ":retry" : ""}`}
+                  item={it}
+                  index={0}
+                  onChanged={() => void refresh()}
+                  onContinue={next}
+                  showConcept={block?.type !== "lesson"}
+                  startInRetry={inRetry}
+                />
+              );
             })()}
 
-          {step.kind === "summary" && (view.status === "completed" || view.status === "abandoned" || view.progress.done === view.progress.total) && <Summary view={view} />}
+          {step.kind === "summary" && (view.status === "completed" || view.status === "abandoned" || view.progress.done === view.progress.total) && <Summary view={view} onRetry={startRetryRound} />}
           {step.kind === "summary" && view.status !== "completed" && view.status !== "abandoned" && view.progress.done < view.progress.total && (
             <section className="space-y-4 text-center">
               <p>Some items are still open.</p>
@@ -616,7 +655,17 @@ export function SessionRunner({ initial }: { initial: SessionView }) {
                 <LessonContent lesson={lesson} compact />
               </div>
             ) : (
-              <Outline view={view} steps={steps} index={index} go={go} quizItems={quizItems} learnCheck={learnCheck} />
+              <Outline
+                view={view}
+                steps={steps}
+                index={index}
+                go={(i) => {
+                  setRetryQueue(null);
+                  go(i);
+                }}
+                quizItems={quizItems}
+                learnCheck={learnCheck}
+              />
             )}
           </div>
         </aside>
