@@ -205,7 +205,7 @@ describe("answer-key fallback", () => {
     const fb = await submitExerciseAttempt(db, provider, USER, { exerciseId: fill.id, response: "zzz" }, T0);
     expect(fb).toMatchObject({ status: "applied", isCorrect: false, evaluationSource: "deterministic", confidence: 0.5 });
     expect(fb.expectedAnswers?.length).toBeGreaterThan(0);
-    expect(fb.message).toMatch(/unavailable/);
+    expect(fb.message).toMatch(/may still be correct/);
     expect(provider.analyzeCalls).toBe(1);
   });
 });

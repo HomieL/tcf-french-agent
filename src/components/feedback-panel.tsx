@@ -60,7 +60,12 @@ function AnswerComparison({ response, expected, exerciseType }: { response: stri
   );
 }
 
-const GRADER_LABEL = { ai: "AI feedback", "stand-in": "No AI: compared with the answer key", "answer-key": "Checked with the answer key" } as const;
+const GRADER_LABEL = {
+  ai: "AI feedback",
+  "stand-in": "No AI: compared with the answer key",
+  "answer-key": "Checked with the answer key",
+  dictionary: "No AI: answer key + French dictionary",
+} as const;
 
 /** `compact`: inside a quick check, without the grading-source chip. */
 export function FeedbackPanel({ fb, exerciseType, compact = false }: { fb: AttemptFeedback; exerciseType?: string; compact?: boolean }) {

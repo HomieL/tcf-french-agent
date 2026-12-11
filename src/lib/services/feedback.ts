@@ -27,9 +27,10 @@ export interface AttemptFeedback {
   evaluationSource: string;
   /**
    * Who graded it, for an honest label: the AI model, the offline stand-in (used when the model is off or
-   * today's AI budget is spent; its comments are templates), or the answer key alone.
+   * today's AI budget is spent; its comments are templates), the answer key alone, or the answer key with
+   * the offline French dictionary analysis (docs/grading.md).
    */
-  grader: "ai" | "stand-in" | "answer-key";
+  grader: "ai" | "stand-in" | "answer-key" | "dictionary";
   feedbackSummary: string | null;
   errors: FeedbackError[];
   improvedVersion: string | null;
@@ -69,7 +70,14 @@ export function buildFeedback(
     score: row.score,
     confidence: row.confidence,
     evaluationSource: row.evaluationSource,
-    grader: row.evaluationSource !== "llm" ? "answer-key" : ev?.provider?.startsWith("mock") ? "stand-in" : "ai",
+    grader:
+      row.evaluationSource !== "llm"
+        ? ev?.provider?.startsWith("offline") && ev.errors.length > 0
+          ? "dictionary"
+          : "answer-key"
+        : ev?.provider?.startsWith("mock")
+          ? "stand-in"
+          : "ai",
     feedbackSummary: ev?.feedbackSummary ?? null,
     errors: (ev?.errors ?? []).map((e) => ({
       category: e.category,

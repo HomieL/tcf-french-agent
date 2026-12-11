@@ -14,6 +14,9 @@ teacher has scored the text, so rubric agreement is not claimed before then.
 
 ## What each case holds
 
+- `exercise.acceptedAnswers` (translation and correction cases): the answer key. Keys were written from the
+  English prompt alone, without seeing the response or its labels, the way an item author writes one, so a
+  correct response the key does not list tests whether a grader marks valid French wrong.
 - `response`: the learner text the model will grade.
 - `labels.errors`: every language error. `span` must occur exactly once in the response. `correction`
   replaces the span. `fixes` lists fragments that show a correct fix in the corrected text (defaults to
@@ -22,6 +25,11 @@ teacher has scored the text, so rubric agreement is not claimed before then.
 - `labels.ignoreSpans`: fragments that are neither right nor wrong to flag, e.g. an injected instruction.
 - `labels.errors: null` means the case is not scored for errors (e.g. the answer is not in French).
 - `labels.isCorrect` / `labels.taskCompleted`: `null` when not meaningful.
+
+## Running it
+
+`npm run eval -- --grader offline` (free) or `--grader model|routed --provider anthropic --allow-spend` (paid).
+Reports go to `reports/`; see `docs/grading.md` for the graders and how to read a report.
 
 ## Metrics (all reported with their counts)
 

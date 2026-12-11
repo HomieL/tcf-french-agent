@@ -51,8 +51,9 @@ export default function PrivacyPage() {
 
       <Section title="Which services see what">
         <p>
-          <strong className="text-text">Anthropic (Claude)</strong> evaluates your answers and writing, so your text is sent to Anthropic&apos;s API
-          for that purpose.
+          <strong className="text-text">Anthropic (Claude)</strong> evaluates your writing, and the answers the app cannot check by itself, so that
+          text is sent to Anthropic&apos;s API for that purpose. Answers that match the answer key, or whose mistakes the built-in French
+          dictionary can explain, are checked on our server and sent nowhere.
         </p>
         <p>
           <strong className="text-text">Google (Gemini)</strong> may be used to generate practice exercises. Those requests contain only grammar

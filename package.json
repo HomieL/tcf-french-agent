@@ -16,7 +16,8 @@
     "db:migrate": "tsx scripts/migrate.ts",
     "errors": "tsx scripts/errors.ts",
     "feedback": "tsx scripts/feedback.ts",
-    "metrics": "tsx scripts/metrics.ts"
+    "metrics": "tsx scripts/metrics.ts",
+    "eval": "tsx scripts/eval.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.128.0",
