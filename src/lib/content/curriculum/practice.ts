@@ -42,7 +42,7 @@ export function listeningItems(examples: { fr: string; en: string }[], level: st
       audioText: dictated.fr,
       acceptedAnswers: [dictated.fr],
       hint: null,
-      explanation: `You heard: « ${dictated.fr} » (${dictated.en})`,
+      explanation: `It means: ${dictated.en}`,
     });
   }
   const pool = examples.filter((e) => e !== dictated);

@@ -53,6 +53,11 @@ export const FeedbackCase = z.object({
     cefrLevel: z.enum(CEFR_LEVELS),
     /** tcf_task cases: the writing task the text answers (its official word range applies). */
     taskKey: z.string().optional(),
+    /**
+     * Closed items (translation, sentence_correction): the answer key, written from the prompt alone,
+     * without seeing the response or its labels, the way an item author writes one (docs/grading.md).
+     */
+    acceptedAnswers: z.array(z.string().min(1)).min(1).optional(),
   }),
   response: z.string().min(1),
   labels: z.object({
@@ -126,6 +131,10 @@ export function checkFeedbackSet(set: FeedbackSet): string[] {
       }
     }
     if (c.labels.rubricScore !== null && c.review.status !== "teacher_reviewed") p("a rubric score needs a teacher review");
+    const keys = c.exercise.acceptedAnswers;
+    if (c.exercise.type !== "short_writing" && !keys) p("a closed item needs acceptedAnswers");
+    if (c.exercise.type === "short_writing" && keys) p("a writing task has no answer key");
+    if (keys && new Set(keys.map((k) => k.trim().toLowerCase())).size !== keys.length) p("duplicate accepted answers");
 
     const spans: [number, number][] = [];
     for (const e of c.labels.errors ?? []) {

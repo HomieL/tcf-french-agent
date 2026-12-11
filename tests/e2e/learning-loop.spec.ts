@@ -277,6 +277,49 @@ test.describe("signed-out visitor", () => {
   });
 });
 
+test.describe("offline grading", () => {
+  test.use({ storageState: { cookies: [], origins: [] } });
+
+  test("a mistake the French dictionary can prove is explained without AI", async ({ page }) => {
+    await page.goto("/");
+    await page.getByTestId("guest-start").click();
+    await onboard(page, { name: "Hugo", languages: "English", level: /I'm intermediate/ });
+    await page.getByTestId("start-session").click();
+    await expect(page).toHaveURL(/\/session\//);
+
+    const TEXT = ["translation", "fill_blank", "sentence_correction"];
+    for (let guard = 0; guard < 80; guard++) {
+      if (await page.getByTestId("session-summary").isVisible()) throw new Error("no item with an accented answer");
+      const lesson = page.getByTestId("lesson-step");
+      if (await lesson.isVisible()) {
+        await lesson.getByTestId("continue").click();
+        continue;
+      }
+      const card = page.getByTestId("exercise");
+      if (!(await card.isVisible())) {
+        await page.waitForTimeout(100);
+        continue;
+      }
+      const type = (await card.getAttribute("data-type"))!;
+      const answer = await apiAnswer(page, card);
+      if ((await card.getAttribute("data-status")) === "open") {
+        if (answer && TEXT.includes(type) && /[éèêàùâîôûç]/.test(answer)) {
+          // The same answer without its accents: explained from the answer key and the dictionary, no model call.
+          await answerCard(card, answer.normalize("NFD").replace(/\p{Diacritic}/gu, ""));
+          await expect(card.getByTestId("verdict")).toHaveText("Not quite");
+          await expect(card.getByText("No AI: answer key + French dictionary")).toBeVisible();
+          await expect(card.getByText(/accent/).first()).toBeVisible();
+          return;
+        }
+        if (type === "short_writing") await answerCard(card, "Samedi, je suis allé au marché avec mes amis et nous avons mangé.");
+        else await answerCard(card, answer ?? "je ne sais pas");
+      }
+      await card.getByTestId("continue").click();
+    }
+    throw new Error("session did not reach an accented item");
+  });
+});
+
 test.describe("TCF writing practice", () => {
   test.use({ storageState: { cookies: [], origins: [] } });
 

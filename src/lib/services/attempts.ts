@@ -7,6 +7,7 @@ import { AttemptPipeline } from "@/lib/domain/attempt-pipeline";
 import { hasAcceptedAnswers, isChoice, type ExerciseContent } from "@/lib/domain/exercise";
 import { matchAcceptedAnswer, validateResponse } from "@/lib/domain/validation";
 import { BadRequestError, ConflictError, NotFoundError } from "@/lib/errors";
+import { gradeOffline } from "@/lib/grading";
 import type { LlmProvider } from "@/lib/llm/provider";
 import type { ValidatedEvaluation } from "@/lib/llm/schemas";
 import { analyzeWithModel } from "./analysis";
@@ -110,6 +111,8 @@ export async function submitExerciseAttempt(
   }
 
   // Step 2: deterministic evaluation when possible (no model call, no cost).
+  let offlineCache: ReturnType<typeof gradeOffline> | undefined;
+  const offlineOf = (c: Extract<ExerciseContent, { acceptedAnswers: string[] }>) => (offlineCache ??= gradeOffline(c, response));
   let evaluation: ValidatedEvaluation | null = null;
   let modelRunId: string | null = null;
   // Answer-key fallback: weaker evidence, because a correct alternative the key does not list would be marked wrong.
@@ -120,15 +123,25 @@ export async function submitExerciseAttempt(
     pipeline.transition("matched", "mcq");
   } else if (content.type === "dictation") {
     // Dictation is about hearing the exact words: an answer key is the right judge, never the model.
+    // Punctuation and capitals cannot be heard, so the same words count as correct.
     const match = matchAcceptedAnswer(content, response);
+    const offline = match === "exact" ? null : gradeOffline(content, response);
+    const right = match === "exact" || offline?.result.isCorrect === true;
     evaluation = deterministicEvaluation(
-      match === "exact",
-      match === "exact" ? "Correct." : match === "accent_only" ? "Almost: you heard the words, only the accents differ." : `You heard: « ${content.audioText} »`,
+      right,
+      right ? "Correct." : match === "accent_only" ? "Almost: you heard the words, only the accents differ." : `You heard: « ${content.audioText} »`,
     );
-    pipeline.transition("matched", `dictation_${match}`);
+    // The offline analyzer names the differences it can prove (homophones, agreement, hyphens...).
+    if (!right && offline?.evaluation.errors.length) evaluation = { ...evaluation, provider: offline.evaluation.provider, errors: offline.evaluation.errors };
+    pipeline.transition("matched", `dictation_${right && match !== "exact" ? "same_words" : match}`);
   } else if (hasAcceptedAnswers(content) && matchAcceptedAnswer(content, response) === "exact") {
     evaluation = deterministicEvaluation(true, "Correct.");
     pipeline.transition("matched", "exact_match");
+  } else if (hasAcceptedAnswers(content) && offlineOf(content)?.confident) {
+    // Step 2b: every difference from the key is explained by the lexicon: no model call (docs/grading.md).
+    const offline = offlineOf(content)!;
+    evaluation = offline.evaluation;
+    pipeline.transition("matched", `offline: ${offline.result.edits.map((e) => e.cls).join(",") || "same words"}`);
   } else {
     // Step 3: model analysis, proposal validated before use.
     pipeline.transition("analyzing");
@@ -143,14 +156,16 @@ export async function submitExerciseAttempt(
     modelRunId = outcome.modelRunId;
     if (!outcome.ok && hasAcceptedAnswers(content)) {
       // Never leave a learner stuck on a closed item because the model is unavailable or over budget.
-      const accentOnly = matchAcceptedAnswer(content, response) === "accent_only";
-      evaluation = deterministicEvaluation(
-        false,
-        accentOnly
-          ? "Almost: only the accents differ from the expected answer."
-          : "Detailed feedback is unavailable right now. Your answer does not match the expected answers below; if you think it is also correct, report it.",
-        0.5,
-      );
+      // The differences the lexicon could explain are kept; the rest is left to the comparison.
+      evaluation = {
+        ...deterministicEvaluation(
+          false,
+          "Your answer does not match the expected answers below. It may still be correct: if you think so, report it.",
+          0.5,
+        ),
+        provider: "offline:v1",
+        errors: offlineOf(content)?.evaluation.errors ?? [],
+      };
       fallback = true;
       pipeline.transition("matched", `answer_key_fallback: ${outcome.message}`);
     } else if (!outcome.ok) {

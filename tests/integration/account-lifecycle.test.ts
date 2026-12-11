@@ -34,14 +34,14 @@ let provider: ScriptedProvider;
 beforeEach(async () => {
   db = await freshDb();
   provider = new ScriptedProvider();
-  provider.analyze = async () => evaluation([{ original: "avons allé", correction: "sommes allés" }]);
+  provider.analyze = async () => evaluation([{ original: "allions", correction: "sommes allés" }]);
 });
 
 /** A learner with rows in every learner table: profile, session, attempt, error + review, writing, model runs. */
 async function fullLearner(userId: string) {
   await onboard(db, userId);
   const { ids } = await insertExercises(db, [{ content: FILL }], userId);
-  await submitExerciseAttempt(db, provider, userId, { exerciseId: ids[0], response: "avons allé" }, T0);
+  await submitExerciseAttempt(db, provider, userId, { exerciseId: ids[0], response: "allions" }, T0);
   const { exerciseId } = await startWritingTask(db, userId, "t1-nouveau-voisin", T0);
   await submitWritingTask(db, provider, userId, { exerciseId, text: "Bonjour, je suis votre voisine." }, T0);
   await submitFeedbackReport(db, userId, { kind: "bug", message: "The timer froze.", pagePath: "/session" }, T0);

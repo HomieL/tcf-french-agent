@@ -198,12 +198,15 @@ describe("attempt pipeline", () => {
     await expect(submitExerciseAttempt(db, provider, USER, { exerciseId: "nope", response: "x" }, T0)).rejects.toBeInstanceOf(BadRequestError);
   });
 
-  it("records a wrong answer as an error with an occurrence, review card, and model run", async () => {
+  it("explains a provable mistake offline and records it with an occurrence and review card, without a model call", async () => {
     const { ids } = await insertExercises(db, [{ content: FILL }]);
     const before = summarize(await mastery(db, "pc_auxiliary")).mean;
     const fb = await submitExerciseAttempt(db, provider, USER, { exerciseId: ids[0], response: "avons allé" }, T0);
-    expect(fb).toMatchObject({ status: "applied", isCorrect: false, evaluationSource: "llm" });
-    expect(fb.errors[0]).toMatchObject({ original: "avons allé", correction: "sommes allés" });
+    expect(fb).toMatchObject({ status: "applied", isCorrect: false, evaluationSource: "deterministic", grader: "dictionary" });
+    expect(fb.errors).toHaveLength(1);
+    expect(fb.errors[0]).toMatchObject({ original: "avons allé", correction: "sommes allés", conceptKey: "pc_auxiliary" });
+    expect(fb.errors[0].explanation).toContain("“être”");
+    expect(provider.analyzeCalls).toBe(0);
 
     const errs = await listErrors(db, USER);
     expect(errs).toHaveLength(1);
@@ -215,12 +218,26 @@ describe("attempt pipeline", () => {
     expect(errs[0].context).toBe("Hier, nous ___ (aller) au cinéma.");
     expect(item.due.getTime()).toBeGreaterThan(T0.getTime());
 
+    expect(await db.select().from(modelRuns).where(eq(modelRuns.purpose, "analyze_response"))).toHaveLength(0);
+    expect(summarize(await mastery(db, "pc_auxiliary")).mean).toBeLessThan(before);
+    const [a] = await db.select().from(attempts).where(eq(attempts.id, fb.attemptId));
+    expect(a.pipelineTrace.map((t) => t.state)).toEqual(["received", "validated", "matched", "applied"]);
+    expect(a.pipelineTrace[2].note).toBe("offline: auxiliary");
+
+    await expect(submitExerciseAttempt(db, provider, USER, { exerciseId: ids[0], response: "sommes allés" }, T0)).rejects.toBeInstanceOf(ConflictError);
+  });
+
+  it("asks the model when the dictionary cannot explain the difference, and records its run", async () => {
+    const { ids } = await insertExercises(db, [{ content: FILL }]);
+    provider.analyze = async () => evaluation([{ original: "allions", correction: "sommes allés" }]);
+    const fb = await submitExerciseAttempt(db, provider, USER, { exerciseId: ids[0], response: "allions" }, T0);
+    expect(fb).toMatchObject({ status: "applied", isCorrect: false, evaluationSource: "llm" });
+    expect(fb.errors[0]).toMatchObject({ original: "allions", correction: "sommes allés" });
+    expect(provider.analyzeCalls).toBe(1);
     const runs = await db.select().from(modelRuns).where(eq(modelRuns.purpose, "analyze_response"));
     expect(runs).toHaveLength(1);
     expect(runs[0].status).toBe("ok");
-    expect(summarize(await mastery(db, "pc_auxiliary")).mean).toBeLessThan(before);
-
-    await expect(submitExerciseAttempt(db, provider, USER, { exerciseId: ids[0], response: "sommes allés" }, T0)).rejects.toBeInstanceOf(ConflictError);
+    expect(await listErrors(db, USER)).toHaveLength(1);
   });
 
   it("deduplicates a recurring mistake and treats it as a review lapse", async () => {
@@ -274,8 +291,10 @@ describe("attempt pipeline", () => {
       throw new Error("timeout");
     };
     const before = await mastery(db, "pc_auxiliary");
-    const fb = await submitExerciseAttempt(db, provider, USER, { exerciseId: ids[0], response: "Je suis travaillé hier" }, T0);
+    // A tense the dictionary cannot judge: the model is needed, and it is down.
+    const fb = await submitExerciseAttempt(db, provider, USER, { exerciseId: ids[0], response: "Je travaille hier" }, T0);
     expect(fb).toMatchObject({ status: "applied", isCorrect: false, confidence: 0.5, errors: [] });
+    expect(provider.analyzeCalls).toBe(1);
     expect(fb.expectedAnswers?.length).toBeGreaterThan(0);
     const after = await mastery(db, "pc_auxiliary");
     expect(after.beta - before.beta).toBeCloseTo(0.5 * (1.5 - 0.5));

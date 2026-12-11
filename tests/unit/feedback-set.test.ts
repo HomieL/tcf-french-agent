@@ -52,7 +52,14 @@ describe("checkFeedbackSet catches broken labels", () => {
   const base = {
     id: "x",
     kind: "sentence",
-    exercise: { type: "translation", instructions: "Traduisez.", prompt: "We went.", conceptKey: "pc_auxiliary", cefrLevel: "A2" },
+    exercise: {
+      type: "translation",
+      instructions: "Traduisez.",
+      prompt: "We went to the park with our friends.",
+      conceptKey: "pc_auxiliary",
+      cefrLevel: "A2",
+      acceptedAnswers: ["Nous sommes allés au parc avec nos amis."],
+    },
     response: "Nous avons allé au parc avec nous amis.",
     labels: { errors: [{ span: "avons allé", correction: "sommes allés", category: "grammar", concept: "pc_auxiliary" }], isCorrect: false },
     review: { status: "author_labeled" },
@@ -76,6 +83,11 @@ describe("checkFeedbackSet catches broken labels", () => {
   it("rejects a rubric score without a teacher review", () =>
     expect(check((c) => ((c.labels as Record<string, unknown>).rubricScore = 12))[0]).toMatch(/teacher review/));
   it("rejects a correct verdict on a case with errors", () => expect(check((c) => (c.labels.isCorrect = true as false))[0]).toMatch(/marked correct/));
+  it("needs an answer key on closed items, and none on writing", () => {
+    expect(check((c) => delete (c.exercise as Record<string, unknown>).acceptedAnswers)[0]).toMatch(/needs acceptedAnswers/);
+    expect(check((c) => ((c.exercise as Record<string, unknown>).type = "short_writing"))[0]).toMatch(/no answer key/);
+    expect(check((c) => (c.exercise.acceptedAnswers = ["Nous sommes allés.", "nous sommes allés."]))[0]).toMatch(/duplicate accepted/);
+  });
 });
 
 describe("scoreCase", () => {

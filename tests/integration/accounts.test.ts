@@ -25,14 +25,14 @@ let provider: ScriptedProvider;
 beforeEach(async () => {
   db = await freshDb();
   provider = new ScriptedProvider();
-  provider.analyze = async () => evaluation([{ original: "avons allé", correction: "sommes allés" }]);
+  provider.analyze = async () => evaluation([{ original: "allions", correction: "sommes allés" }]);
 });
 
 /** Give a learner a profile, one recorded error with a review card, and a model run. */
 async function practiced(userId: string) {
   await onboard(db, userId);
   const { ids } = await insertExercises(db, [{ content: FILL }], userId);
-  await submitExerciseAttempt(db, provider, userId, { exerciseId: ids[0], response: "avons allé" }, T0);
+  await submitExerciseAttempt(db, provider, userId, { exerciseId: ids[0], response: "allions" }, T0);
 }
 
 describe("transferLearnerData", () => {

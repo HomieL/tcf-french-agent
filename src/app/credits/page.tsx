@@ -10,7 +10,7 @@ const SOURCES = [
   },
   {
     name: "Lexique 3.83",
-    use: "Part of speech, gender and general frequency of each word.",
+    use: "Part of speech, gender and general frequency of each word, and the word forms used to explain mistakes without AI.",
     licence: "CC BY-SA 4.0",
     url: "http://www.lexique.org",
     cite: "New, Pallier, Brysbaert & Ferrand (2004), Lexique 2: A new French lexical database, Behavior Research Methods 36(3).",

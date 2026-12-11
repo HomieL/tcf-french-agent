@@ -423,6 +423,9 @@ Initial target dataset:
 
 ### Metrics
 
+How each answer is graded (answer key, offline dictionary analysis, model) and how each grader is measured:
+[`docs/grading.md`](grading.md).
+
 | Metric                 | Purpose                                           |
 | ---------------------- | ------------------------------------------------- |
 | Error recall           | Percentage of human-labeled errors identified     |

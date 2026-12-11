@@ -29,7 +29,12 @@ to the attempt; 20/day per learner; learner data, so exported/moved/deleted with
 Product metrics (`npm run metrics`): funnel, activation, D1/W1 retention and active learners, derived from the learner
 tables (`domain/product-metrics.ts` holds the definitions); no event tracking or analytics script.
 Fixed feedback eval set: `evals/feedback/cases.v1.json` (57 synthetic cases: 46 sentences, 3 short writing, 3 TCF tasks, 5 adversarial; all `author_labeled`; format/checks in
-`lib/eval/feedback-set.ts`, metrics in `lib/eval/scoring.ts`). No runner yet (#13); never claim teacher agreement until cases are `teacher_reviewed`.
+`lib/eval/feedback-set.ts`, metrics in `lib/eval/scoring.ts`; translation cases carry answer keys written blind from the prompt). Runner: `npm run eval -- --grader offline|model|routed`
+(`lib/eval/runner.ts`; reports committed in `evals/feedback/reports/`; paid providers need `--allow-spend`). Never claim teacher agreement until cases are `teacher_reviewed`.
+Grading (`docs/grading.md`, milestone Grading): closed text items that miss the key go first to the offline analyzer (`lib/grading/`: word alignment +
+a Lexique 3.83 form table in `content/morph/`, CC BY-SA), which explains provable form errors (auxiliary, person, agreement, determiners, elision,
+negation, accents, misspellings, homophones via Lexique pronunciations, hyphens) with no model call; anything else is "unsure" and goes to the model.
+Dictation ignores punctuation and capitals.
 Learning path (zero → B2, `docs/curriculum.md`): 63 lessons in `content/curriculum/` (one knowledge point each; order from the
 Eaquals/CIEP CEFR inventory + MIFI programme-cadre; original text, not teacher-reviewed), learner placement on the profile
 (`starting_level`), `lesson_progress` (learner data), decisions in `domain/curriculum.ts` (resume / new / consolidate, gated on
@@ -44,7 +49,7 @@ Listening: `listen_choice` and `dictation` items derived from lesson examples, g
 UI (`docs/ux.md`): focus-mode sessions (lesson as short cards, one question at a time, Continue/Enter, lesson notes drawer,
 summary), app shell with a sidebar (bottom bar on phones), Today = plan card + primary button with a side rail, session side panel (outline + notes); lesson prose marks French `{…}`, wrong forms `{!…}` and rule titles `# Title` (`content/rich-text.ts`), rendered as rule cards (lead line + `- ` bullets) with playable French and glossary grids; practice items name their `rule` and a few are `check: true` (optional collapsible quick check on that rule card), the rest form a final quiz, 3-step onboarding, keyboard flashcards with
 interval previews, Practice hub; tokens in `globals.css`, Lexend + Source Sans 3 via next/font.
-Not yet: speaking practice, real listening audio for sentences, full 60-minute section mode, weekly reports, eval runner.
+Not yet: speaking practice, real listening audio for sentences, full 60-minute section mode, weekly reports, a paid eval run, small-model comparison (#47).
 
 ## Layout
 
