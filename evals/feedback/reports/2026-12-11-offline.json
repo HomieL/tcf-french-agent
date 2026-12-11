@@ -9,8 +9,8 @@
   "provider": null,
   "model": null,
   "promptVersion": null,
-  "runAt": "2026-12-11T19:37:59.752Z",
-  "commit": "5357926ca8155f7d22281b33fdd9241af574153a",
+  "runAt": "2026-12-11T19:53:35.536Z",
+  "commit": "abbec85d9d35219a208d5c3159b21e93dbfd3cf9",
   "graded": 49,
   "paths": {
     "exact": 13,
@@ -91,7 +91,7 @@
   },
   "latencyMs": {
     "perCaseP50": 0,
-    "perCaseP95": 0,
+    "perCaseP95": 1,
     "modelCallP50": null,
     "modelCallP95": null
   },
@@ -120,7 +120,7 @@
       "droppedClaims": 0,
       "rubric": null,
       "path": "offline",
-      "ms": 33,
+      "ms": 51,
       "offlineConfident": true
     },
     {
@@ -183,7 +183,7 @@
       "droppedClaims": 0,
       "rubric": null,
       "path": "offline",
-      "ms": 0,
+      "ms": 1,
       "offlineConfident": true
     },
     {
