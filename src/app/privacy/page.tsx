@@ -31,8 +31,8 @@ export default function PrivacyPage() {
         <p>
           <strong className="text-text">Learning data:</strong> your profile answers (exam date, study time, languages, self-ratings), the
           exercises you were given, everything you write or answer, the errors found in your answers, your mastery estimates, review schedule,
-          your place on the learning path (which lessons you started and finished), your word flashcards and how you rated them, and
-          writing assessments.
+          your place on the learning path (which lessons you started and finished), your word flashcards and how you rated them,
+          writing assessments, and any note you leave yourself at the end of a session.
         </p>
         <p>
           <strong className="text-text">AI usage records:</strong> for each AI request, its purpose, model, token counts, latency, cost, and

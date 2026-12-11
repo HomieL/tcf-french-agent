@@ -1,9 +1,20 @@
-import { and, eq, gte, inArray, lte, sql } from "drizzle-orm";
+import { and, desc, eq, gte, inArray, isNotNull, lte, sql } from "drizzle-orm";
 
 import type { Db } from "@/lib/db/client";
-import { attempts, reviewItems, vocabCards, vocabReviews } from "@/lib/db/schema";
+import { attempts, lessonSessions, reviewItems, vocabCards, vocabReviews } from "@/lib/db/schema";
 import { localDate } from "@/lib/dates";
 import { studyStreak } from "@/lib/domain/streak";
+
+/** The learner's most recent note to self from a session summary, if any. */
+export async function latestSessionNote(db: Db, userId: string): Promise<{ note: string; localDate: string } | null> {
+  const [row] = await db
+    .select({ note: lessonSessions.note, localDate: lessonSessions.localDate })
+    .from(lessonSessions)
+    .where(and(eq(lessonSessions.userId, userId), isNotNull(lessonSessions.note)))
+    .orderBy(desc(lessonSessions.createdAt))
+    .limit(1);
+  return row?.note ? { note: row.note, localDate: row.localDate } : null;
+}
 
 /** Answers a day that count as "today's goal met", by preferred session length (about one session's worth). */
 export function dailyGoal(preferredMinutes: number): number {

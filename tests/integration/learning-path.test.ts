@@ -9,7 +9,8 @@ import { deleteLearnerData, exportLearnerData, transferLearnerData } from "@/lib
 import { submitExerciseAttempt } from "@/lib/services/attempts";
 import { loadPathState, pathOverview } from "@/lib/services/curriculum";
 import { upsertProfile } from "@/lib/services/profile";
-import { finishSession, getSessionView, planSession, type SessionView } from "@/lib/services/sessions";
+import { latestSessionNote } from "@/lib/services/activity";
+import { finishSession, getSessionView, planSession, saveSessionNote, type SessionView } from "@/lib/services/sessions";
 import { PROFILE, ScriptedProvider, T0, USER, days, freshDb } from "./helpers";
 
 let db: Db;
@@ -51,7 +52,7 @@ describe("learning path: complete beginner", () => {
   it("the first session teaches lesson 1 with its curated practice, and no answers reach the browser", async () => {
     await beginner();
     const view = await planSession(db, provider, USER, { minutes: 30 }, T0);
-    expect(view.blocks.map((b) => b.type)).toEqual(["lesson", "reflection"]);
+    expect(view.blocks.map((b) => b.type)).toEqual(["lesson"]);
     const lesson = view.blocks[0];
     expect(lesson.lesson).toMatchObject({ key: PATH[0].key, level: "A1", practiceCount: lessonItemCount(PATH[0].key) });
     expect(lesson.lesson).not.toHaveProperty("practice");
@@ -78,7 +79,7 @@ describe("learning path: complete beginner", () => {
     expect(m.evidenceCount).toBe(lessonItemCount(PATH[0].key));
 
     const second = await planSession(db, provider, USER, { minutes: 30 }, days(1));
-    expect(second.blocks.map((b) => b.type)).toEqual(["lesson", "targeted_drill", "reflection"]);
+    expect(second.blocks.map((b) => b.type)).toEqual(["lesson", "targeted_drill"]);
     expect(second.blocks[0].lesson?.key).toBe(PATH[1].key);
     // Drills only use what has been taught.
     expect(second.blocks[1].concepts.map((c) => c.key)).toEqual([PATH[0].key]);
@@ -115,18 +116,13 @@ describe("learning path: complete beginner", () => {
     expect(second.blocks[0].items).toHaveLength(lessonItemCount(PATH[0].key));
   });
 
-  it("an open session shows the beginner reflection in English and picks up rewritten practice, without touching answered items", async () => {
+  it("an open session picks up rewritten practice without touching answered items", async () => {
     await beginner();
     const view = await planSession(db, provider, USER, { minutes: 30 }, T0);
-    const reflection = view.blocks.find((b) => b.type === "reflection")!.items[0];
-    expect(reflection.kind === "exercise" && reflection.content.prompt).toMatch(/what did you learn today/);
-
-    // Simulate a session planned before the content changed: an old French reflection, an outdated item,
-    // and an answered item whose stored content must stay what was graded.
+    // Simulate a session planned before the content changed: an outdated item, and an answered item whose
+    // stored content must stay what was graded.
     const lessonItems = view.blocks[0].items;
     const [stale, answered] = [lessonItems[1].id, lessonItems[0].id];
-    const old = { type: "reflection", instructions: "Réflexion", prompt: "En une ou deux phrases, qu'avez-vous appris ?", hint: null } as ExerciseContent;
-    await db.update(exercises).set({ content: old }).where(eq(exercises.id, reflection.id));
     const [staleRow] = await db.select().from(exercises).where(eq(exercises.id, stale));
     await db.update(exercises).set({ content: { ...staleRow.content, prompt: "Old prompt?" } as ExerciseContent }).where(eq(exercises.id, stale));
     const [answeredRow] = await db.select().from(exercises).where(eq(exercises.id, answered));
@@ -135,12 +131,31 @@ describe("learning path: complete beginner", () => {
 
     const reopened = await getSessionView(db, USER, view.id);
     const find = (id: string) => reopened.blocks.flatMap((b) => b.items).find((i) => i.id === id)!;
-    const r = find(reflection.id);
-    expect(r.kind === "exercise" && r.content.prompt).toMatch(/what did you learn today/);
     const s = find(stale);
     expect(s.kind === "exercise" && s.content.prompt).not.toBe("Old prompt?");
     const a = find(answered);
     expect(a.kind === "exercise" && a.content.prompt).toBe("Shown when answered");
+  });
+
+  it("an old session's reflection is optional: it never holds the session open, and a note can be saved", async () => {
+    await beginner();
+    const view = await planSession(db, provider, USER, { minutes: 30 }, T0);
+    // A reflection planned by planner-v3, left unanswered.
+    await db.insert(exercises).values({
+      id: "old-reflection", userId: USER, sessionId: view.id, blockIndex: 1, position: 0, type: "reflection", skill: "writing",
+      conceptKey: null, cefrLevel: "A1", difficulty: 0, sourceType: "fixed", createdAt: T0,
+      content: { type: "reflection", instructions: "Réflexion", prompt: "Qu'avez-vous appris ?", hint: null },
+    });
+    await answerBlock(view, "lesson", rightAnswer);
+    const done = await getSessionView(db, USER, view.id);
+    expect(done.status).toBe("completed");
+    expect(done.progress.done).toBe(done.progress.total);
+
+    const noted = await saveSessionNote(db, USER, view.id, { note: "  nasal vowels  " });
+    expect(noted.note).toBe("nasal vowels");
+    expect(await latestSessionNote(db, USER)).toMatchObject({ note: "nasal vowels" });
+    await expect(saveSessionNote(db, USER, view.id, { note: "x".repeat(501) })).rejects.toThrow(/Invalid note/);
+    await expect(saveSessionNote(db, "someone-else", view.id, { note: "hi" })).rejects.toThrow(/not found/i);
   });
 
   it("multiple-choice items are graded exactly, with the curated explanation", async () => {

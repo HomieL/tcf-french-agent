@@ -24,7 +24,10 @@ export async function refreshSessionStatus(db: Tx, sessionId: string, now: Date)
   if (!s) return null;
   if (s.status === "completed" || s.status === "abandoned") return s.status;
 
-  const exs = await db.select({ status: exercises.status }).from(exercises).where(eq(exercises.sessionId, sessionId));
+  // Reflections (planned before planner-v4) are optional: they never hold a session open.
+  const exs = (await db.select({ status: exercises.status, type: exercises.type }).from(exercises).where(eq(exercises.sessionId, sessionId))).filter(
+    (e) => e.type !== "reflection",
+  );
   const reviewIds = s.plan.blocks.flatMap((b) => b.reviewItemIds ?? []);
   const reviewed = await reviewedInSession(db, s);
   const allDone = exs.every((e) => e.status === "completed") && reviewed.size === reviewIds.length;

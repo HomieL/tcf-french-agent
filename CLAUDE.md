@@ -6,7 +6,7 @@ Full design: `docs/design.md`. Read it before making architectural decisions.
 ## Current status
 
 Phase 1 (text-only MVP) implemented: onboarding, deterministic planner, adaptive sessions (drill / reading /
-writing / reflection), attempt pipeline state machine, Claude tool-calling analysis with validated proposals,
+writing; planner-v4 dropped the required reflection for an optional summary note, `lesson_sessions.note`), attempt pipeline state machine, Claude tool-calling analysis with validated proposals,
 error library with dedupe, Beta-Bernoulli mastery, FSRS reviews, progress + model telemetry.
 Public-launch groundwork: Better Auth (email, optional Google/GitHub, anonymous guests whose data moves to
 the account on sign-up), per-request users, daily spend caps on Claude calls, landing page, hosted Postgres

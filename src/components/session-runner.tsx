@@ -75,6 +75,8 @@ const quizStarted = (b: SessionView["blocks"][number], checkIds: Set<string>) =>
 function buildSteps(view: SessionView, checkIds: Set<string>): Step[] {
   const steps: Step[] = [];
   for (const b of view.blocks) {
+    // Sessions planned before planner-v4 have a reflection block: it is optional now, offered on the summary.
+    if (b.type === "reflection") continue;
     if (b.lesson) {
       const lesson = b.lesson;
       steps.push(...learnParts(lesson).map((p): Step => ({ kind: "learn", blockIndex: b.index, lesson, ...p })));
@@ -232,6 +234,34 @@ function LearnStep({
 const retryable = (e: SessionExerciseView) =>
   e.lastAttempt?.status === "applied" && e.lastAttempt.isCorrect === false && Boolean(e.lastAttempt.expectedAnswers?.length) && e.type !== "short_writing" && e.type !== "reflection";
 
+/** Optional, one line: a note to self that shows on Today next time. Never required to finish. */
+function SessionNote({ sessionId, initial }: { sessionId: string; initial: string | null }) {
+  const [note, setNote] = useState(initial ?? "");
+  const [saved, setSaved] = useState(initial ?? "");
+  const [busy, setBusy] = useState(false);
+  async function save(e: React.FormEvent) {
+    e.preventDefault();
+    setBusy(true);
+    const res = await fetch(`/api/sessions/${sessionId}/note`, { method: "PUT", headers: { "content-type": "application/json" }, body: JSON.stringify({ note }) });
+    if (res.ok) setSaved(note.trim());
+    setBusy(false);
+  }
+  return (
+    <form className="space-y-2" onSubmit={save} data-testid="session-note">
+      <label htmlFor="session-note" className="text-sm font-semibold">
+        Anything to remember for next time? <span className="font-normal text-muted">Optional</span>
+      </label>
+      <div className="flex gap-2">
+        <input id="session-note" className="input" maxLength={500} value={note} onChange={(e) => setNote(e.target.value)} placeholder="e.g. nasal vowels are still hard" />
+        <button className="btn-ghost shrink-0" disabled={busy || note.trim() === saved}>
+          Save
+        </button>
+      </div>
+      {saved && note.trim() === saved && <p className="text-xs text-muted">Saved. It will show on Today next time.</p>}
+    </form>
+  );
+}
+
 function Summary({ view, onRetry }: { view: SessionView; onRetry: (ids: string[]) => void }) {
   const exercises = view.blocks.flatMap((b) => b.items).filter((i): i is SessionExerciseView => i.kind === "exercise");
   const graded = exercises.filter((e) => e.lastAttempt?.isCorrect !== null && e.lastAttempt?.isCorrect !== undefined && e.type !== "reflection");
@@ -287,6 +317,7 @@ function Summary({ view, onRetry }: { view: SessionView; onRetry: (ids: string[]
           </ul>
         </section>
       )}
+      <SessionNote sessionId={view.id} initial={view.note} />
       <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:justify-center">
         {lesson && lesson.vocabulary.length > 0 && (
           <Link href="/words" className="btn-primary btn-lg">
@@ -333,7 +364,7 @@ function Outline({
   const current = steps[index];
   return (
     <nav aria-label="Session outline" className="space-y-6" data-testid="session-outline">
-      {view.blocks.map((b) => {
+      {view.blocks.filter((b) => b.type !== "reflection").map((b) => {
         const learn = steps.map((s, i) => [s, i] as const).filter(([s]) => s.kind === "learn" && s.blockIndex === b.index) as [LearnStepT, number][];
         return (
           <section key={b.index} className="space-y-2">

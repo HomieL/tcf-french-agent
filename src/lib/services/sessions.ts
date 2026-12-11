@@ -4,7 +4,7 @@ import { z } from "zod";
 import type { Db } from "@/lib/db/client";
 import { attempts, exercises, knowledgePoints, lessonSessions, reviewItems } from "@/lib/db/schema";
 import { CURRICULUM_BANK, lessonItemCount, pathLesson, practiceMeta } from "@/lib/content/curriculum";
-import { ALL_BANK, reflectionContent, WRITING_BANK } from "@/lib/content/exercise-bank";
+import { ALL_BANK, WRITING_BANK } from "@/lib/content/exercise-bank";
 
 const BANK_BY_ID = new Map(ALL_BANK.map((b) => [b.id, b]));
 import type { StartingLevel } from "@/lib/domain/curriculum";
@@ -78,8 +78,6 @@ export async function planSession(db: Db, provider: LlmProvider, userId: string,
   const path = await loadPathState(db, userId, profile.startingLevel as StartingLevel);
   const allConcepts = await loadConceptStates(db, userId);
   const decision = decideForState(path, allConcepts);
-  // The level the learner works at now: the path lesson's level, or B2 once the path is done.
-  const workingLevel = (decision.kind !== "complete" ? pathLesson(decision.key)?.level : null) ?? "B2";
   let lesson: PlannedLesson | null = null;
   if (decision.kind === "new" || decision.kind === "resume") {
     const l = pathLesson(decision.key);
@@ -164,24 +162,6 @@ export async function planSession(db: Db, provider: LlmProvider, userId: string,
         push(blockIndex, { conceptKey: item.concept, content: item.content, cefrLevel: item.cefrLevel, difficulty: item.difficulty, sourceType: "bank", bankId: item.id, modelRunId: null, promptVersion: null }, isListening(item.content) ? "listening" : skill);
       }
     }
-    plan.blocks.forEach((b, blockIndex) => {
-      if (b.type !== "reflection") return;
-      rows.push({
-        id: crypto.randomUUID(),
-        userId,
-        sessionId,
-        blockIndex,
-        position: 0,
-        type: "reflection",
-        skill: "writing",
-        conceptKey: null,
-        cefrLevel: workingLevel,
-        difficulty: 0,
-        content: reflectionContent(workingLevel),
-        sourceType: "fixed",
-        createdAt: now,
-      });
-    });
     if (rows.length > 0) await tx.insert(exercises).values(rows);
   });
   return getSessionView(db, userId, sessionId);
@@ -247,27 +227,25 @@ export interface SessionView {
   createdAt: string;
   blocks: SessionBlockView[];
   progress: { done: number; total: number };
+  /** The learner's optional note from the summary. */
+  note: string | null;
 }
 
 /**
  * Content is copied into a session when it is planned. When the curated content improves (rewritten
- * practice, a reflection the learner can read), an open session would keep showing the old version, so
+ * practice), an open session would keep showing the old version, so
  * items not yet attempted are brought up to date when the session is loaded. Answered items never change:
  * their attempts were graded against what was shown.
  */
 async function refreshOpenContent(
   db: Db,
-  plan: { blocks: { lessonKey?: string | null }[] },
   exs: (typeof exercises.$inferSelect)[],
   latest: Map<string, unknown>,
 ): Promise<void> {
-  const lessonKey = plan.blocks.find((b) => b.lessonKey)?.lessonKey;
-  const lessonLevel = lessonKey ? pathLesson(lessonKey)?.level : undefined;
   for (const e of exs) {
     if (e.status === "completed" || latest.has(e.id)) continue;
     let fresh: ExerciseContent | null = null;
     if (e.sourceType === "bank" && e.bankId) fresh = BANK_BY_ID.get(e.bankId)?.content ?? null;
-    else if (e.sourceType === "fixed" && e.type === "reflection") fresh = reflectionContent(lessonLevel ?? e.cefrLevel);
     if (!fresh || fresh.type !== e.content.type || JSON.stringify(fresh) === JSON.stringify(e.content)) continue;
     await db.update(exercises).set({ content: fresh }).where(eq(exercises.id, e.id));
     e.content = fresh;
@@ -288,7 +266,7 @@ export async function getSessionView(db: Db, userId: string, sessionId: string):
     .where(eq(exercises.sessionId, s.id))
     .orderBy(asc(exercises.blockIndex), asc(exercises.position));
   const latest = await latestAttemptsByExercise(db, userId, exs.map((e) => e.id));
-  if (s.status !== "completed" && s.status !== "abandoned") await refreshOpenContent(db, s.plan, exs, latest);
+  if (s.status !== "completed" && s.status !== "abandoned") await refreshOpenContent(db, exs, latest);
   const revisedParents = new Set(
     (
       await db
@@ -338,8 +316,11 @@ export async function getSessionView(db: Db, userId: string, sessionId: string):
       });
     }
     const itemDone = (it: SessionExerciseView | SessionReviewView) => (it.kind === "review" ? it.done : it.status === "completed");
-    done += items.filter(itemDone).length;
-    total += items.length;
+    // An old session's reflection is optional and not counted.
+    if (b.type !== "reflection") {
+      done += items.filter(itemDone).length;
+      total += items.length;
+    }
     return {
       type: b.type,
       minutes: b.minutes,
@@ -361,7 +342,24 @@ export async function getSessionView(db: Db, userId: string, sessionId: string):
     createdAt: s.createdAt.toISOString(),
     blocks,
     progress: { done, total },
+    note: s.note ?? null,
   };
+}
+
+const NoteSchema = z.object({ note: z.string().max(500) });
+
+/** Save (or clear) the learner's optional note on a session. */
+export async function saveSessionNote(db: Db, userId: string, sessionId: string, input: unknown): Promise<SessionView> {
+  const parsed = NoteSchema.safeParse(input);
+  if (!parsed.success) throw new BadRequestError("Invalid note", parsed.error.flatten());
+  const note = parsed.data.note.trim() || null;
+  const updated = await db
+    .update(lessonSessions)
+    .set({ note })
+    .where(and(eq(lessonSessions.id, sessionId), eq(lessonSessions.userId, userId)))
+    .returning({ id: lessonSessions.id });
+  if (updated.length === 0) throw new NotFoundError("Session not found");
+  return getSessionView(db, userId, sessionId);
 }
 
 /** Learner-initiated end of session: completed if everything is done, otherwise abandoned. */

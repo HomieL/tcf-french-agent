@@ -224,29 +224,4 @@ export const WRITING_BANK: BankExercise[] = [
   writing("wr6", "subjonctif_present", "B1", 0.55, "Un ami arrive au Canada. Donnez-lui trois conseils avec « il faut que » ou « il est important que ».", 40, 80, ["trois conseils", "le subjonctif après il faut que / il est important que"]),
 ];
 
-/**
- * The end-of-session reflection, in a language the learner can read: English below B1 (a first-lesson
- * learner cannot read the French question), French from B1 with the English underneath.
- */
-export function reflectionContent(level: string): ExerciseContent {
-  if (level === "A1" || level === "A2") {
-    return {
-      type: "reflection",
-      instructions: "Reflection",
-      prompt: "In one or two sentences: what did you learn today, and what was hard? You can write in English or in French.",
-      hint: null,
-    };
-  }
-  return {
-    type: "reflection",
-    instructions: "Réflexion",
-    prompt: "En une ou deux phrases, qu'avez-vous appris ou trouvé difficile aujourd'hui ? (Vous pouvez écrire en français ou en anglais.)",
-    promptEn: "In one or two sentences: what did you learn or find hard today? (French or English.)",
-    hint: null,
-  };
-}
-
-/** The B1+ reflection, kept for callers that have no learner level. */
-export const REFLECTION_CONTENT: ExerciseContent = reflectionContent("B1");
-
 export const ALL_BANK: BankExercise[] = [...DRILL_BANK, ...READING_BANK, ...WRITING_BANK, ...CURRICULUM_BANK];

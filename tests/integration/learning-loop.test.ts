@@ -100,11 +100,11 @@ describe("session planning", () => {
     await expect(planSession(db, provider, USER, { minutes: 30 }, T0)).rejects.toBeInstanceOf(BadRequestError);
   });
 
-  it("builds a 45-minute session with the next lesson, drill, reading, listening, writing and reflection", async () => {
+  it("builds a 45-minute session with the next lesson, drill, reading, listening and writing", async () => {
     await onboard(db);
     const view = await planSession(db, provider, USER, { minutes: 45 }, T0);
     expect(view.status).toBe("ready");
-    expect(view.blocks.map((b) => b.type)).toEqual(["lesson", "targeted_drill", "reading", "listening", "writing", "reflection"]);
+    expect(view.blocks.map((b) => b.type)).toEqual(["lesson", "targeted_drill", "reading", "listening", "writing"]);
     expect(view.blocks.reduce((a, b) => a + b.minutes, 0)).toBe(45);
     expect(view.blocks[0].lesson?.level).toBe("B2");
     const drill = view.blocks[1];

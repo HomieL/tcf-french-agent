@@ -4,7 +4,7 @@ import { CURRICULUM, CURRICULUM_BANK, PATH, PATH_LEVELS } from "@/lib/content/cu
 import { checkCurriculum } from "@/lib/content/curriculum/check";
 import { ALL_KNOWLEDGE_POINTS } from "@/lib/content/knowledge";
 import { KNOWLEDGE_POINTS } from "@/lib/content/knowledge-points";
-import { WRITING_BANK, reflectionContent } from "@/lib/content/exercise-bank";
+import { WRITING_BANK } from "@/lib/content/exercise-bank";
 import { toPublicContent } from "@/lib/domain/exercise";
 import {
   GATE,
@@ -137,9 +137,9 @@ describe("planner with a lesson", () => {
   const lesson = { key: "new_one", title: "New one", itemCount: 6, kind: "new" as const };
   const base = { dueReviewIds: [], writingConcepts: ["old_weak"], daysToExam: null };
 
-  it("a beginner's first session is the lesson (plus reflection at 30 minutes)", () => {
+  it("a beginner's first session is the lesson, with no required reflection", () => {
     const plan = planLesson({ ...base, minutes: 30, concepts: [], lesson });
-    expect(plan.blocks.map((b) => b.type)).toEqual(["lesson", "reflection"]);
+    expect(plan.blocks.map((b) => b.type)).toEqual(["lesson"]);
     expect(plan.blocks[0]).toMatchObject({ lessonKey: "new_one", itemCount: 6, concepts: ["new_one"] });
     expect(plan.blocks.reduce((a, b) => a + b.minutes, 0)).toBe(30);
   });
@@ -189,15 +189,6 @@ describe("source hygiene", () => {
 });
 
 describe("text a beginner has to read", () => {
-  it("asks the reflection in English below B1, and in French with an English line from B1", () => {
-    const a1 = reflectionContent("A1");
-    expect(a1.prompt).toMatch(/what did you learn today/);
-    expect(a1.instructions).toBe("Reflection");
-    const b1 = reflectionContent("B1");
-    expect(b1.prompt).toMatch(/qu'avez-vous appris/);
-    expect(toPublicContent(b1)).toMatchObject({ promptEn: expect.stringMatching(/what did you learn/) });
-  });
-
   it("gives every A1–A2 writing task an English statement and an English checklist", () => {
     const early = WRITING_BANK.filter((w) => w.cefrLevel === "A1" || w.cefrLevel === "A2");
     expect(early.length).toBeGreaterThan(0);

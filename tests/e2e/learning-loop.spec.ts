@@ -480,6 +480,12 @@ test.describe("learning path for a complete beginner", () => {
     await expect(again.getByTestId("retry-result")).toContainText("Right this time");
     await again.getByTestId("continue").click();
     await expect(page.getByTestId("session-summary")).toBeVisible();
+    // No reflection step: an optional one-line note, shown on Today next time.
+    await page.getByLabel(/Anything to remember for next time/).fill("Nasal vowels are still hard");
+    await page.getByTestId("session-note").getByRole("button", { name: "Save" }).click();
+    await expect(page.getByTestId("session-note")).toContainText("Saved");
+    await page.goto("/");
+    await expect(page.getByTestId("last-note")).toContainText("Nasal vowels are still hard");
 
     await page.goto("/learn");
     await expect(page.getByTestId("path-lesson").filter({ hasText: "Les sons et l'écriture" })).toHaveAttribute("data-status", "completed");

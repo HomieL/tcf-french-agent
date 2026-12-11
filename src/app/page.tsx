@@ -8,7 +8,7 @@ import { StartSession } from "@/components/start-session";
 import { PATH, pathLesson } from "@/lib/content/curriculum";
 import { getDb } from "@/lib/db/client";
 import type { LessonStatus, StartingLevel } from "@/lib/domain/curriculum";
-import { dailyGoal, getActivity } from "@/lib/services/activity";
+import { dailyGoal, getActivity, latestSessionNote } from "@/lib/services/activity";
 import { currentPathLevel, loadPathState, pathOverview } from "@/lib/services/curriculum";
 import { listErrors } from "@/lib/services/error-library";
 import { getProfile } from "@/lib/services/profile";
@@ -76,6 +76,7 @@ export default async function Home() {
   const words = await getWordsOverview(db, userId, start, currentPathLevel(pathState), now);
   const activity = await getActivity(db, userId, now);
   const weak = (await listErrors(db, userId, { status: "active" })).slice(0, 3);
+  const lastNote = await latestSessionNote(db, userId);
 
   const daysToExam = profile.examDate
     ? Math.round((new Date(`${profile.examDate}T00:00:00`).getTime() - new Date(`${localDate(now)}T00:00:00`).getTime()) / 86_400_000)
@@ -262,6 +263,13 @@ export default async function Home() {
               <ArrowRightIcon className="h-4 w-4 text-muted transition-transform group-hover:translate-x-0.5" />
             </div>
           </Link>
+
+          {lastNote && (
+            <section className="card space-y-1.5" data-testid="last-note">
+              <h2 className="text-sm font-semibold text-muted">Your note from last time</h2>
+              <p>{lastNote.note}</p>
+            </section>
+          )}
 
           <section className="card space-y-3" data-testid="weak-spots">
             <div className="flex items-baseline justify-between">
