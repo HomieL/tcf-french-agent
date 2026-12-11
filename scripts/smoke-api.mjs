@@ -73,7 +73,8 @@ check("profile created", profile.status === 200 && profile.json.profile.displayN
 
 check("invalid session length rejected", (await call("POST", "/api/sessions/plan", { minutes: 20 })).status === 400);
 const plan = await call("POST", "/api/sessions/plan", { minutes: 30 });
-check("30-min session planned", plan.status === 200 && plan.json.blocks?.length >= 3, plan.json);
+// A beginner's session may be a single lesson block (the learning path comes first).
+check("30-min session planned", plan.status === 200 && plan.json.blocks?.length >= 1, plan.json);
 const session = plan.json;
 check("no answers leaked to the client", !/acceptedAnswers|correctOption/.test(JSON.stringify(session)));
 check("blocks sum to 30 minutes", session.blocks.reduce((a, b) => a + b.minutes, 0) === 30);
@@ -85,17 +86,23 @@ check("re-planning resumes instead of duplicating", again.json.id === session.id
 
 const items = session.blocks.flatMap((b) => b.items).filter((i) => i.kind === "exercise");
 const byType = (t) => items.find((i) => i.type === t);
+// Choice items take an option index; everything else takes text.
+const isChoice = (i) => Array.isArray(i.content?.options);
+const anyAnswer = (i) => (isChoice(i) ? "0" : "Je ne sais pas.");
 
 // Empty answer → rejected, exercise stays open.
 const first = items[0];
 const empty = await call("POST", "/api/attempts", { exerciseId: first.id, response: " " });
 check("empty answer rejected", empty.status === 200 && empty.json.status === "rejected", empty.json);
 
-// Wrong answer on a drill item → error recorded.
-const wrong = await call("POST", "/api/attempts", { exerciseId: first.id, response: "réponse fausse", latencyMs: 5000 });
+// Wrong answer on a free-text item → error recorded. A choice item must get an option index instead.
+const choiceText = await call("POST", "/api/attempts", { exerciseId: (items.find(isChoice) ?? first).id, response: "réponse fausse" });
+if (items.some(isChoice)) check("free text on a choice item rejected", choiceText.json.status === "rejected", choiceText.json);
+const textItem = items.find((i) => !isChoice(i) && i.type !== "reflection" && i.type !== "short_writing") ?? first;
+const wrong = await call("POST", "/api/attempts", { exerciseId: textItem.id, response: "réponse fausse", latencyMs: 5000 });
 check("wrong answer applied with feedback", wrong.json.status === "applied" && wrong.json.isCorrect === false, wrong.json);
 check("expected answer revealed", Array.isArray(wrong.json.expectedAnswers) && wrong.json.expectedAnswers.length > 0, wrong.json);
-const dup = await call("POST", "/api/attempts", { exerciseId: first.id, response: "x" });
+const dup = await call("POST", "/api/attempts", { exerciseId: textItem.id, response: "x" });
 check("resubmitting a completed exercise is a 409", dup.status === 409, dup.json);
 
 const errs = await call("GET", "/api/errors");
@@ -136,7 +143,7 @@ for (const it of items) {
   const s = await call("GET", `/api/sessions/${session.id}`);
   const cur = s.json.blocks.flatMap((b) => b.items).find((x) => x.id === it.id);
   if (cur.status === "completed") continue;
-  const resp = cur.type === "reading_mcq" ? "1" : "Je ne sais pas.";
+  const resp = anyAnswer(cur);
   const r = await call("POST", "/api/attempts", { exerciseId: it.id, response: resp });
   if (!["applied", "recorded"].includes(r.json.status)) check(`answer ${cur.type}`, false, r.json);
 }
