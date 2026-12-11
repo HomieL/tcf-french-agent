@@ -141,6 +141,10 @@ test.describe.serial("learning loop in the browser", () => {
         await answerCard(card, "je ne sais pas");
         await expect(card.getByTestId("verdict")).toHaveText("Not quite");
         await expect(card.getByText("Expected:")).toBeVisible();
+        // A wrong written answer is compared word by word with the closest right answer, and the offline
+        // grader (the e2e runs without a model) says so instead of posing as AI.
+        await expect(card.getByTestId("answer-diff")).toContainText("You wrote:");
+        await expect(card.getByText("No AI: compared with the answer key")).toBeVisible();
         wrongDone = true;
       } else {
         expect(answer, `bank answer for "${prompt}"`).not.toBeNull();

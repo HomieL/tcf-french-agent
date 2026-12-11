@@ -12,7 +12,7 @@ import { ArrowRightIcon, CheckIcon, CloseIcon, RepeatIcon, SpeakerIcon } from ".
 
 export const TYPE_LABEL: Record<string, string> = {
   fill_blank: "Fill in the blank",
-  translation: "Translate",
+  translation: "Translate into French",
   sentence_correction: "Correct the sentence",
   reading_mcq: "Reading",
   multiple_choice: "Choose the answer",
