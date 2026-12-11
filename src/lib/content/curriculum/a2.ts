@@ -22,12 +22,12 @@ export const A2_UNITS: Unit[] = [
         category: "grammar",
         goal: "You can say what you did in the past, choosing avoir or être, and make the participle agree after être.",
         explanation: [
-          "At A1 you formed the passé composé with avoir + past participle: j'ai mangé, nous avons pris le bus. Most French verbs work this way. A small, closed group uses être instead. The tense and the meaning are the same; only the helper verb changes: je suis allé = I went.",
-          "The être verbs mostly describe a movement from one place to another or a change of state: aller, venir, arriver, partir, entrer, sortir, monter, descendre, rester, tomber, retourner, naître (to be born), mourir (to die), and the verbs built on them, such as revenir, devenir and rentrer. Verbs that describe the way you move, like marcher, courir, voyager or conduire, use avoir: j'ai marché, nous avons voyagé.",
-          "All reflexive verbs (the verbs with me, te, se…, like se lever or s'habiller) also use être. The reflexive pronoun stays in front of the helper: je me suis levé, elle s'est habillée, nous nous sommes couchés.",
-          "With être, the past participle agrees with the subject, like an adjective: add -e for a feminine subject, -s for a plural subject, -es for a feminine plural subject. Elle est arrivée, ils sont partis, mes sœurs sont venues. You usually cannot hear the ending, but in writing it counts. With avoir, the participle does not agree with the subject: elle a mangé, elles ont travaillé.",
-          "In the negative, ne… pas goes around the helper verb, as with avoir: je ne suis pas sorti, elle ne s'est pas levée tôt.",
-          "Most être verbs have participles you can predict (allé, arrivé, parti, sorti, resté, tombé, entré, and descendu, like other -re verbs such as vendu). Learn the three irregular ones: venir → venu, naître → né, mourir → mort.",
+          "# Two helper verbs\nAt A1 you formed the passé composé with {avoir} + past participle: {j'ai mangé}, {nous avons pris le bus}. Most French verbs work this way. A small, closed group uses {être} instead. The tense and the meaning are the same; only the helper verb changes: {je suis allé} = I went.",
+          "# Verbs of movement and change\nThe {être} verbs mostly describe a movement from one place to another or a change of state: {aller}, {venir}, {arriver}, {partir}, {entrer}, {sortir}, {monter}, {descendre}, {rester}, {tomber}, {retourner}, {naître} (to be born), {mourir} (to die), and the verbs built on them, such as {revenir}, {devenir} and {rentrer}. Verbs that describe the way you move, like {marcher}, {courir}, {voyager} or {conduire}, use {avoir}: {j'ai marché}, {nous avons voyagé}.",
+          "# Reflexive verbs take être\nAll reflexive verbs (the verbs with {me}, {te}, {se}…, like {se lever} or {s'habiller}) also use {être}. The reflexive pronoun stays in front of the helper: {je me suis levé}, {elle s'est habillée}, {nous nous sommes couchés}.",
+          "# Agreement after être\nWith {être}, the past participle agrees with the subject, like an adjective: add {-e} for a feminine subject, {-s} for a plural subject, {-es} for a feminine plural subject. {Elle est arrivée}, {ils sont partis}, {mes sœurs sont venues}. You usually cannot hear the ending, but in writing it counts. With {avoir}, the participle does not agree with the subject: {elle a mangé}, {elles ont travaillé}.",
+          "# The negative\nIn the negative, {ne… pas} goes around the helper verb, as with {avoir}: {je ne suis pas sorti}, {elle ne s'est pas levée tôt}.",
+          "# Participles to learn\nMost {être} verbs have participles you can predict ({allé}, {arrivé}, {parti}, {sorti}, {resté}, {tombé}, {entré}, and {descendu}, like other {-re} verbs such as {vendu}). Learn the three irregular ones: {venir} → {venu}, {naître} → {né}, {mourir} → {mort}.",
         ],
         table: {
           caption: "Verbs that take être",
@@ -67,9 +67,9 @@ export const A2_UNITS: Unit[] = [
           { fr: "un voyage", en: "a trip" },
         ],
         tips: [
-          "To say I was born, do not translate word for word with j'étais: say je suis né (man) or je suis née (woman).",
-          "Déménager (to move house), voyager, marcher and courir all take avoir: j'ai déménagé à Gatineau. Only the verbs of the list, plus reflexive verbs, take être.",
-          "Sortir, monter, descendre and rentrer take avoir when they have a direct object: j'ai sorti les poubelles (I took out the garbage), elle a monté les boîtes. When you yourself move, use être: je suis sorti.",
+          "To say I was born, do not translate word for word with {j'étais}: say {je suis né} (man) or {je suis née} (woman).",
+          "{Déménager} (to move house), {voyager}, {marcher} and {courir} all take {avoir}: {j'ai déménagé à Gatineau}. Only the verbs of the list, plus reflexive verbs, take {être}.",
+          "{Sortir}, {monter}, {descendre} and {rentrer} take {avoir} when they have a direct object: {j'ai sorti les poubelles} (I took out the garbage), {elle a monté les boîtes}. When you yourself move, use {être}: {je suis sorti}.",
         ],
         practice: [
           {
@@ -133,12 +133,12 @@ export const A2_UNITS: Unit[] = [
         summary:
           "The imparfait is formed from the nous form of the present minus -ons, plus -ais, -ais, -ait, -ions, -iez, -aient; être is the only irregular stem (ét-). It describes situations, states and habits in the past (c'était, il y avait, je travaillais), while the passé composé tells completed events.",
         explanation: [
-          "The passé composé tells what happened: a completed action (j'ai trouvé un appartement). The imparfait describes how things were: the setting, people's state, and what used to happen again and again. English often says \"was …-ing\" or \"used to\" for it.",
-          "To form it, take the nous form of the present tense, remove -ons, and add the endings -ais, -ais, -ait, -ions, -iez, -aient. Nous parlons → parl- → je parlais. Nous finissons → finiss- → je finissais. Nous faisons → fais- → je faisais. This works for almost every verb, irregular verbs included.",
-          "The only exception is être, whose stem is ét-: j'étais, tu étais, il était, nous étions, vous étiez, ils étaient. Two other forms are worth learning as phrases: il y avait (there was, there were) and il fallait (you had to).",
-          "Four of the six forms sound the same: je parlais, tu parlais, il parlait and ils parlaient end with the same sound. Only the spelling differs, so check the subject when you write.",
-          "Use the imparfait for description in the past (l'appartement était petit, il faisait froid), for habits, often with words like souvent, d'habitude, tous les jours or le lundi (au Maroc, je travaillais dans une banque), and for an action in progress when something else happened (je dormais quand le téléphone a sonné). Choosing between the two tenses in a long story comes at B1. For now: imparfait for the background, passé composé for the events.",
-          "Verbs in -ger and -cer keep their soft sound before a: je mangeais, il commençait. Before -ions and -iez, nothing is added: nous mangions, vous commenciez.",
+          "# How things were\nThe passé composé tells what happened: a completed action ({j'ai trouvé un appartement}). The imparfait describes how things were: the setting, people's state, and what used to happen again and again. English often says \"was …-ing\" or \"used to\" for it.",
+          "# Forming the imparfait\nTo form it, take the {nous} form of the present tense, remove {-ons}, and add the endings {-ais}, {-ais}, {-ait}, {-ions}, {-iez}, {-aient}. {Nous parlons} → {parl-} → {je parlais}. {Nous finissons} → {finiss-} → {je finissais}. {Nous faisons} → {fais-} → {je faisais}. This works for almost every verb, irregular verbs included.",
+          "# Être and two set phrases\nThe only exception is {être}, whose stem is {ét-}: {j'étais}, {tu étais}, {il était}, {nous étions}, {vous étiez}, {ils étaient}. Two other forms are worth learning as phrases: {il y avait} (there was, there were) and {il fallait} (you had to).",
+          "# Four forms, one sound\nFour of the six forms sound the same: {je parlais}, {tu parlais}, {il parlait} and {ils parlaient} end with the same sound. Only the spelling differs, so check the subject when you write.",
+          "# When to use it\nUse the imparfait for description in the past ({l'appartement était petit}, {il faisait froid}), for habits, often with words like {souvent}, {d'habitude}, {tous les jours} or {le lundi} ({au Maroc, je travaillais dans une banque}), and for an action in progress when something else happened ({je dormais quand le téléphone a sonné}). Choosing between the two tenses in a long story comes at B1. For now: imparfait for the background, passé composé for the events.",
+          "# Spelling of -ger and -cer verbs\nVerbs in {-ger} and {-cer} keep their soft sound before a: {je mangeais}, {il commençait}. Before {-ions} and {-iez}, nothing is added: {nous mangions}, {vous commenciez}.",
         ],
         table: {
           caption: "Imparfait endings",
@@ -176,10 +176,10 @@ export const A2_UNITS: Unit[] = [
           { fr: "l'école primaire (f.)", en: "elementary school" },
         ],
         tips: [
-          "Do not use the imparfait for one finished event: « Hier, j'allais chez le médecin » sounds like an unfinished background. Say « Hier, je suis allé chez le médecin ».",
-          "The stem of être is ét-, with an acute accent: j'étais, nous étions (not êtais).",
-          "Nous travaillions and vous travailliez really have -illi-: the stem travaill- is followed by the ending -ions or -iez. The same happens with étudier: nous étudiions.",
-          "\"Used to\" + verb is simply the imparfait: I used to work = je travaillais. Do not use the verb utiliser for it.",
+          "Do not use the imparfait for one finished event: « {!Hier, j'allais chez le médecin} » sounds like an unfinished background. Say « {Hier, je suis allé chez le médecin} ».",
+          "The stem of {être} is {ét-}, with an acute accent: {j'étais}, {nous étions} (not {!êtais}).",
+          "{Nous travaillions} and {vous travailliez} really have {-illi-}: the stem {travaill-} is followed by the ending {-ions} or {-iez}. The same happens with {étudier}: {nous étudiions}.",
+          "\"Used to\" + verb is simply the imparfait: I used to work = {je travaillais}. Do not use the verb {utiliser} for it.",
         ],
         practice: [
           {
@@ -243,12 +243,12 @@ export const A2_UNITS: Unit[] = [
         summary:
           "Ne… plus (no longer), ne… jamais (never), ne… rien (nothing) and ne… personne (nobody) go around the conjugated verb like ne… pas. In the passé composé, plus, jamais and rien come before the participle (je n'ai rien vu), but personne comes after it (je n'ai vu personne). Rien and personne can also be subjects: Personne n'est venu.",
         explanation: [
-          "You already know ne… pas. Other negative words replace pas and take its place around the conjugated verb: ne… plus (not any more, no longer), ne… jamais (never), ne… rien (nothing, not anything), ne… personne (nobody, not anyone). Ne becomes n' before a vowel: je n'habite plus ici.",
-          "As with pas, un, une, des, du and de la become de after these negations: je n'ai plus de voiture, il ne boit jamais de café.",
-          "With aller, pouvoir or vouloir + infinitive, the negation goes around the conjugated verb: je ne vais plus travailler le soir, elle ne peut jamais venir le lundi.",
-          "In the passé composé, plus, jamais and rien go between the helper and the participle, like pas: je n'ai rien compris, elle n'est jamais allée à Vancouver. Personne is the exception: it goes after the participle: je n'ai vu personne.",
-          "Rien and personne can also start the sentence as the subject. Ne still comes before the verb, and there is no pas: Personne n'a appelé. Rien n'est prêt.",
-          "Never add pas to these words: je ne mange jamais de viande (not « je ne mange pas jamais »). In conversation, ne is often dropped (j'ai rien vu, je travaille plus le soir), but keep it in writing.",
+          "# Four more negations\nYou already know {ne… pas}. Other negative words replace {pas} and take its place around the conjugated verb: {ne… plus} (not any more, no longer), {ne… jamais} (never), {ne… rien} (nothing, not anything), {ne… personne} (nobody, not anyone). {Ne} becomes {n'} before a vowel: {je n'habite plus ici}.",
+          "# Articles become de\nAs with {pas}, {un}, {une}, {des}, {du} and {de la} become {de} after these negations: {je n'ai plus de voiture}, {il ne boit jamais de café}.",
+          "# With a verb + infinitive\nWith {aller}, {pouvoir} or {vouloir} + infinitive, the negation goes around the conjugated verb: {je ne vais plus travailler le soir}, {elle ne peut jamais venir le lundi}.",
+          "# Word order in the past\nIn the passé composé, {plus}, {jamais} and {rien} go between the helper and the participle, like {pas}: {je n'ai rien compris}, {elle n'est jamais allée à Vancouver}. {Personne} is the exception: it goes after the participle: {je n'ai vu personne}.",
+          "# Rien and personne as subjects\n{Rien} and {personne} can also start the sentence as the subject. {Ne} still comes before the verb, and there is no {pas}: {Personne n'a appelé}. {Rien n'est prêt}.",
+          "# No extra pas\nNever add {pas} to these words: {je ne mange jamais de viande} (not « {!je ne mange pas jamais} »). In conversation, {ne} is often dropped ({j'ai rien vu}, {je travaille plus le soir}), but keep it in writing.",
         ],
         table: {
           caption: "Negations in two tenses",
@@ -285,10 +285,10 @@ export const A2_UNITS: Unit[] = [
           { fr: "la boîte vocale", en: "voicemail", note: "Common in Québec; also le répondeur." },
         ],
         tips: [
-          "Do not put pas together with plus, jamais, rien or personne: je ne travaille plus (not « je ne travaille pas plus »).",
-          "Personne goes after the participle: je n'ai vu personne. Putting it before (« je n'ai personne vu ») is a very common mistake.",
-          "The opposites help you answer questions: encore → ne… plus, déjà → ne… jamais, quelque chose → ne… rien, quelqu'un → ne… personne. Tu as vu quelqu'un ? — Non, je n'ai vu personne.",
-          "In everyday speech, in Québec as elsewhere, you will hear j'ai rien vu or je sais pas, without ne. It is normal in conversation, but write the ne.",
+          "Do not put {pas} together with {plus}, {jamais}, {rien} or {personne}: {je ne travaille plus} (not « {!je ne travaille pas plus} »).",
+          "{Personne} goes after the participle: {je n'ai vu personne}. Putting it before (« {!je n'ai personne vu} ») is a very common mistake.",
+          "The opposites help you answer questions: {encore} → {ne… plus}, {déjà} → {ne… jamais}, {quelque chose} → {ne… rien}, {quelqu'un} → {ne… personne}. {Tu as vu quelqu'un ?} — {Non, je n'ai vu personne.}",
+          "In everyday speech, in Québec as elsewhere, you will hear {j'ai rien vu} or {je sais pas}, without {ne}. It is normal in conversation, but write the {ne}.",
         ],
         practice: [
           {
@@ -352,12 +352,12 @@ export const A2_UNITS: Unit[] = [
         summary:
           "Depuis + present tense is for something that started in the past and is still true (je travaille ici depuis 2022 / depuis deux ans). Il y a + time means ago, with a past tense (je suis arrivé il y a deux ans). Pendant = for a finished or planned duration; dans = in, counted from now (dans dix minutes); en = the time it takes to do something (en deux heures), and also months, years and most seasons (en mai, en 2024, en hiver).",
         explanation: [
-          "Depuis is for something that started in the past and is still true now. French uses the present tense where English says \"have been\": j'habite à Calgary depuis trois ans = I have been living in Calgary for three years. Depuis works with a duration (depuis trois ans) or a starting point (depuis 2022, depuis lundi, depuis mon arrivée).",
-          "Il y a + a time means ago. It points to a moment in the past, so the verb is in a past tense: je suis arrivé il y a deux ans = I arrived two years ago. Compare: il y a deux ans (ago, finished) and depuis deux ans (for two years, still going on).",
-          "Pendant + a time means for, when the period has a clear end, in the past or in a plan: j'ai travaillé dans un restaurant pendant six mois (then I stopped). With a noun, pendant means during: pendant les vacances, pendant la réunion.",
-          "Dans + a time means in, counted from now: le bus arrive dans dix minutes, je vais commencer mon nouveau travail dans deux semaines.",
-          "En + a time is the time needed to finish something: j'ai rempli le formulaire en vingt minutes (it took me twenty minutes). En is also used with months, years and most seasons: en mars, en 2024, en hiver (but au printemps).",
-          "To ask: Depuis combien de temps… ? (how long, still going on), Depuis quand… ? (since when), Il y a combien de temps… ? (how long ago), Pendant combien de temps… ? (for how long, finished). « Depuis combien de temps habitez-vous au Canada ? » is a very common question in interviews and at service counters.",
+          "# Depuis: still true now\n{Depuis} is for something that started in the past and is still true now. French uses the present tense where English says \"have been\": {j'habite à Calgary depuis trois ans} = I have been living in Calgary for three years. {Depuis} works with a duration ({depuis trois ans}) or a starting point ({depuis 2022}, {depuis lundi}, {depuis mon arrivée}).",
+          "# Il y a: ago\n{Il y a} + a time means ago. It points to a moment in the past, so the verb is in a past tense: {je suis arrivé il y a deux ans} = I arrived two years ago. Compare: {il y a deux ans} (ago, finished) and {depuis deux ans} (for two years, still going on).",
+          "# Pendant: a period that ends\n{Pendant} + a time means for, when the period has a clear end, in the past or in a plan: {j'ai travaillé dans un restaurant pendant six mois} (then I stopped). With a noun, {pendant} means during: {pendant les vacances}, {pendant la réunion}.",
+          "# Dans: counted from now\n{Dans} + a time means in, counted from now: {le bus arrive dans dix minutes}, {je vais commencer mon nouveau travail dans deux semaines}.",
+          "# En: the time it takes\n{En} + a time is the time needed to finish something: {j'ai rempli le formulaire en vingt minutes} (it took me twenty minutes). {En} is also used with months, years and most seasons: {en mars}, {en 2024}, {en hiver} (but {au printemps}).",
+          "# Asking how long\nTo ask: {Depuis combien de temps… ?} (how long, still going on), {Depuis quand… ?} (since when), {Il y a combien de temps… ?} (how long ago), {Pendant combien de temps… ?} (for how long, finished). « {Depuis combien de temps habitez-vous au Canada ?} » is a very common question in interviews and at service counters.",
         ],
         table: {
           caption: "Which time marker?",
@@ -393,10 +393,10 @@ export const A2_UNITS: Unit[] = [
           { fr: "un cours", en: "a class, a course" },
         ],
         tips: [
-          "Do not use the passé composé with depuis for a situation that is still true: say j'habite ici depuis trois ans, not « j'ai habité ici depuis trois ans ». With a negation, the passé composé is fine: je n'ai pas vu ma famille depuis deux ans (I haven't seen my family for two years).",
-          "Il y a has two meanings: there is / there are (il y a un parc) and ago (il y a un an). When it means ago, it comes before a length of time.",
-          "For durations, dans and en are different: je finis dans deux heures = two hours from now; je finis en deux heures = it takes me two hours.",
-          "In speech, pendant is often left out before a duration: j'ai travaillé trois ans à Montréal = j'ai travaillé pendant trois ans à Montréal.",
+          "Do not use the passé composé with {depuis} for a situation that is still true: say {j'habite ici depuis trois ans}, not « {!j'ai habité ici depuis trois ans} ». With a negation, the passé composé is fine: {je n'ai pas vu ma famille depuis deux ans} (I haven't seen my family for two years).",
+          "{Il y a} has two meanings: there is / there are ({il y a un parc}) and ago ({il y a un an}). When it means ago, it comes before a length of time.",
+          "For durations, {dans} and {en} are different: {je finis dans deux heures} = two hours from now; {je finis en deux heures} = it takes me two hours.",
+          "In speech, {pendant} is often left out before a duration: {j'ai travaillé trois ans à Montréal} = {j'ai travaillé pendant trois ans à Montréal}.",
         ],
         practice: [
           {
@@ -472,11 +472,11 @@ export const A2_UNITS: Unit[] = [
         category: "grammar",
         goal: "You can describe an apartment or a house with adjectives in the right form and in the right place.",
         explanation: [
-          "An adjective takes the gender and number of its noun. The regular pattern: add -e for feminine, -s for plural, -es for feminine plural: un salon clair, une cuisine claire, des murs clairs, des chambres claires. If the masculine already ends in -e, the feminine is the same: un quartier calme, une rue calme.",
-          "Some endings change in the feminine: -eux → -euse (spacieux → spacieuse), -er → -ère (cher → chère), -en → -enne (ancien → ancienne), -f → -ve (neuf → neuve), and blanc → blanche. Adjectives ending in -s or -x do not change in the masculine plural: un salon spacieux, des salons spacieux.",
-          "Most adjectives come after the noun, especially colours, shapes and long adjectives: une cuisine moderne, un balcon spacieux, des murs blancs. A short list of common adjectives usually comes before the noun: beau, joli, bon, mauvais, grand, petit, jeune, vieux, nouveau. Un grand salon, une petite chambre, une jolie maison.",
-          "Beau, nouveau and vieux have special forms. Feminine: belle, nouvelle, vieille. Before a masculine singular noun that starts with a vowel or a silent h, they become bel, nouvel, vieil: un bel appartement, un nouvel immeuble, un vieil escalier. Plural: beaux, nouveaux, vieux (masculine) and belles, nouvelles, vieilles (feminine).",
-          "When a plural adjective comes before the noun, des usually becomes de in writing: de grandes fenêtres, de beaux appartements. In everyday speech you will also hear des.",
+          "# Regular agreement\nAn adjective takes the gender and number of its noun. The regular pattern: add {-e} for feminine, {-s} for plural, {-es} for feminine plural: {un salon clair}, {une cuisine claire}, {des murs clairs}, {des chambres claires}. If the masculine already ends in {-e}, the feminine is the same: {un quartier calme}, {une rue calme}.",
+          "# Feminine endings that change\nSome endings change in the feminine: {-eux} → {-euse} ({spacieux} → {spacieuse}), {-er} → {-ère} ({cher} → {chère}), {-en} → {-enne} ({ancien} → {ancienne}), {-f} → {-ve} ({neuf} → {neuve}), and {blanc} → {blanche}. Adjectives ending in {-s} or {-x} do not change in the masculine plural: {un salon spacieux}, {des salons spacieux}.",
+          "# Before or after the noun\nMost adjectives come after the noun, especially colours, shapes and long adjectives: {une cuisine moderne}, {un balcon spacieux}, {des murs blancs}. A short list of common adjectives usually comes before the noun: {beau}, {joli}, {bon}, {mauvais}, {grand}, {petit}, {jeune}, {vieux}, {nouveau}. {Un grand salon}, {une petite chambre}, {une jolie maison}.",
+          "# Beau, nouveau and vieux\n{Beau}, {nouveau} and {vieux} have special forms. Feminine: {belle}, {nouvelle}, {vieille}. Before a masculine singular noun that starts with a vowel or a silent h, they become {bel}, {nouvel}, {vieil}: {un bel appartement}, {un nouvel immeuble}, {un vieil escalier}. Plural: {beaux}, {nouveaux}, {vieux} (masculine) and {belles}, {nouvelles}, {vieilles} (feminine).",
+          "# Des before an adjective\nWhen a plural adjective comes before the noun, {des} usually becomes {de} in writing: {de grandes fenêtres}, {de beaux appartements}. In everyday speech you will also hear {des}.",
         ],
         table: {
           caption: "Adjectives with special forms",
@@ -514,10 +514,10 @@ export const A2_UNITS: Unit[] = [
           { fr: "le quartier", en: "the neighbourhood" },
         ],
         tips: [
-          "In Québec, apartments are named by their number of rooms, with the bathroom as the half: un 3 ½ (one bedroom), un 4 ½ (two bedrooms), un 5 ½ (three bedrooms). France counts differently (no kitchen, no bathroom), so a 3 ½ is roughly un deux-pièces there (living room + one bedroom). Québec listings also say chauffé (heating included) and éclairé (electricity included).",
-          "Bel, nouvel and vieil are only for a masculine singular noun that starts with a vowel or a silent h: un nouvel appartement, but un nouveau quartier. The plural is always nouveaux: de nouveaux appartements.",
-          "Some adjectives change meaning with their position: mon ancien appartement = my former apartment, un appartement ancien = an old (historic) apartment; ma chère amie = my dear friend, un appartement cher = an expensive apartment.",
-          "Agreement also applies after être: la cuisine est petite, les chambres sont grandes.",
+          "In Québec, apartments are named by their number of rooms, with the bathroom as the half: {un 3 ½} (one bedroom), {un 4 ½} (two bedrooms), {un 5 ½} (three bedrooms). France counts differently (no kitchen, no bathroom), so a 3 ½ is roughly {un deux-pièces} there (living room + one bedroom). Québec listings also say {chauffé} (heating included) and {éclairé} (electricity included).",
+          "{Bel}, {nouvel} and {vieil} are only for a masculine singular noun that starts with a vowel or a silent h: {un nouvel appartement}, but {un nouveau quartier}. The plural is always {nouveaux}: {de nouveaux appartements}.",
+          "Some adjectives change meaning with their position: {mon ancien appartement} = my former apartment, {un appartement ancien} = an old (historic) apartment; {ma chère amie} = my dear friend, {un appartement cher} = an expensive apartment.",
+          "Agreement also applies after {être}: {la cuisine est petite}, {les chambres sont grandes}.",
         ],
         practice: [
           {
@@ -579,11 +579,11 @@ export const A2_UNITS: Unit[] = [
         category: "grammar",
         goal: "You can compare apartments, neighbourhoods and prices, and say which one is the best, the cheapest or the closest.",
         explanation: [
-          "To compare two things with an adjective, put plus (more), moins (less) or aussi (as) before the adjective, and que before the second thing: cet appartement est plus grand que l'autre, le métro est aussi rapide que l'autobus. The adjective still agrees: la cuisine est plus grande que le salon. If the second thing is clear, you can leave out que: le loyer est moins cher ici.",
-          "The same words work with adverbs, which never agree: le bus passe plus souvent le matin, il parle moins vite que son frère.",
-          "With nouns, use plus de, moins de or autant de (as much, as many) + noun: il y a plus de place dans le 5 ½, ce quartier a autant de parcs que le centre-ville. With a verb, put plus, moins or autant after it: je travaille autant que toi. Remember: aussi with adjectives and adverbs, autant with nouns and verbs.",
-          "Two forms are irregular. Bon (good, an adjective) becomes meilleur (better), which agrees: ce quartier est meilleur pour les familles, la meilleure solution. Bien (well, an adverb) becomes mieux: on dort mieux ici. Never say « plus bon » or « plus bien ». Moins bon and aussi bon are regular.",
-          "The superlative (the most, the least) is le, la or les + plus or moins + adjective: c'est la chambre la plus calme. After the noun, the article appears twice: l'appartement le plus cher. With an adjective that goes before the noun: le plus grand appartement. The best = le meilleur / la meilleure. The group you compare with is introduced by de: le meilleur quartier de la ville.",
+          "# Comparing with adjectives\nTo compare two things with an adjective, put {plus} (more), {moins} (less) or {aussi} (as) before the adjective, and {que} before the second thing: {cet appartement est plus grand que l'autre}, {le métro est aussi rapide que l'autobus}. The adjective still agrees: {la cuisine est plus grande que le salon}. If the second thing is clear, you can leave out {que}: {le loyer est moins cher ici}.",
+          "# Comparing with adverbs\nThe same words work with adverbs, which never agree: {le bus passe plus souvent le matin}, {il parle moins vite que son frère}.",
+          "# Nouns and verbs: autant\nWith nouns, use {plus de}, {moins de} or {autant de} (as much, as many) + noun: {il y a plus de place dans le 5 ½}, {ce quartier a autant de parcs que le centre-ville}. With a verb, put {plus}, {moins} or {autant} after it: {je travaille autant que toi}. Remember: {aussi} with adjectives and adverbs, {autant} with nouns and verbs.",
+          "# Meilleur and mieux\nTwo forms are irregular. {Bon} (good, an adjective) becomes {meilleur} (better), which agrees: {ce quartier est meilleur pour les familles}, {la meilleure solution}. {Bien} (well, an adverb) becomes {mieux}: {on dort mieux ici}. Never say « {!plus bon} » or « {!plus bien} ». {Moins bon} and {aussi bon} are regular.",
+          "# The superlative\nThe superlative (the most, the least) is {le}, {la} or {les} + {plus} or {moins} + adjective: {c'est la chambre la plus calme}. After the noun, the article appears twice: {l'appartement le plus cher}. With an adjective that goes before the noun: {le plus grand appartement}. The best = {le meilleur} / {la meilleure}. The group you compare with is introduced by {de}: {le meilleur quartier de la ville}.",
         ],
         table: {
           caption: "Comparing",
@@ -621,10 +621,10 @@ export const A2_UNITS: Unit[] = [
           { fr: "un dépanneur", en: "a convenience store, a corner store", note: "Québec word." },
         ],
         tips: [
-          "Better has two forms: meilleur goes with nouns (ce quartier est meilleur), mieux goes with verbs (on vit mieux ici).",
-          "Aussi goes with adjectives and adverbs (aussi grand), autant de with nouns (autant de place). Do not say « aussi de place ».",
-          "In the superlative after a noun, repeat the article: l'appartement le plus cher, la chambre la plus calme.",
-          "Actuel is a false friend: it means current, not actual. Notre appartement actuel = our current apartment.",
+          "Better has two forms: {meilleur} goes with nouns ({ce quartier est meilleur}), {mieux} goes with verbs ({on vit mieux ici}).",
+          "{Aussi} goes with adjectives and adverbs ({aussi grand}), {autant de} with nouns ({autant de place}). Do not say « {!aussi de place} ».",
+          "In the superlative after a noun, repeat the article: {l'appartement le plus cher}, {la chambre la plus calme}.",
+          "{Actuel} is a false friend: it means current, not actual. {Notre appartement actuel} = our current apartment.",
         ],
         practice: [
           {
@@ -707,12 +707,12 @@ export const A2_UNITS: Unit[] = [
         summary:
           "To say where it hurts, use avoir mal à + the body part with its article, contracted when needed (j'ai mal à la tête, au dos, aux dents). Many symptoms use avoir (j'ai de la fièvre, j'ai un rhume, j'ai la grippe) or a verb (je tousse, je suis malade), and depuis gives the duration. In Canada, 911 is for emergencies; several provinces, Québec included, have an 811 line for non-urgent health questions.",
         explanation: [
-          "To say that something hurts, use avoir mal à + the body part, with the article: j'ai mal à la tête (I have a headache), j'ai mal à l'oreille. Remember the contractions: à + le = au (j'ai mal au dos), à + les = aux (j'ai mal aux dents). French uses the article, not a possessive: not « j'ai mal à ma tête ».",
-          "Many other symptoms use avoir: j'ai de la fièvre (I have a fever), j'ai un rhume (I have a cold), j'ai la grippe (I have the flu). Some use a verb or être: je tousse (I am coughing), je suis malade (I am sick), je suis fatigué(e).",
-          "To say how long, use depuis with the present tense: j'ai de la fièvre depuis deux jours, je tousse depuis une semaine. The doctor will often ask: Où avez-vous mal ? Depuis quand ? Avez-vous des allergies ? Prenez-vous des médicaments ?",
-          "At the pharmacy: Je voudrais quelque chose contre la toux. J'ai une ordonnance (a prescription). Est-ce que je peux prendre ce médicament avec de l'alcool ? The pharmacist explains the dose with the imperative: Prenez deux comprimés trois fois par jour, pendant les repas. Pharmacists can give advice on medicines and minor health problems.",
-          "Know the numbers. 911 is the emergency number in Canada: call it for chest pain, difficulty breathing, a serious accident. For a health question that is not an emergency, several provinces have a free line answered by nurses at 811; in Québec it is called Info-Santé. You can also go to a walk-in clinic (une clinique sans rendez-vous) or, for emergencies, to les urgences (the emergency room).",
-          "At the clinic, you show your provincial health card. In Québec it is la carte d'assurance maladie, issued by the RAMQ (Régie de l'assurance maladie du Québec); other provinces have their own health card.",
+          "# Saying where it hurts\nTo say that something hurts, use {avoir mal à} + the body part, with the article: {j'ai mal à la tête} (I have a headache), {j'ai mal à l'oreille}. Remember the contractions: {à} + {le} = {au} ({j'ai mal au dos}), {à} + {les} = {aux} ({j'ai mal aux dents}). French uses the article, not a possessive: not « {!j'ai mal à ma tête} ».",
+          "# Other symptoms\nMany other symptoms use {avoir}: {j'ai de la fièvre} (I have a fever), {j'ai un rhume} (I have a cold), {j'ai la grippe} (I have the flu). Some use a verb or {être}: {je tousse} (I am coughing), {je suis malade} (I am sick), {je suis fatigué(e)}.",
+          "# Since when, and other questions\nTo say how long, use {depuis} with the present tense: {j'ai de la fièvre depuis deux jours}, {je tousse depuis une semaine}. The doctor will often ask: {Où avez-vous mal ?} {Depuis quand ?} {Avez-vous des allergies ?} {Prenez-vous des médicaments ?}",
+          "# At the pharmacy\n{Je voudrais quelque chose contre la toux.} {J'ai une ordonnance} (a prescription). {Est-ce que je peux prendre ce médicament avec de l'alcool ?} The pharmacist explains the dose with the imperative: {Prenez deux comprimés trois fois par jour, pendant les repas.} Pharmacists can give advice on medicines and minor health problems.",
+          "# Which number to call\nKnow the numbers. 911 is the emergency number in Canada: call it for chest pain, difficulty breathing, a serious accident. For a health question that is not an emergency, several provinces have a free line answered by nurses at 811; in Québec it is called {Info-Santé}. You can also go to a walk-in clinic ({une clinique sans rendez-vous}) or, for emergencies, to {les urgences} (the emergency room).",
+          "# Your health card\nAt the clinic, you show your provincial health card. In Québec it is {la carte d'assurance maladie}, issued by the RAMQ ({Régie de l'assurance maladie du Québec}); other provinces have their own health card.",
         ],
         table: {
           caption: "avoir mal à + body part",
@@ -751,10 +751,10 @@ export const A2_UNITS: Unit[] = [
           { fr: "la carte d'assurance maladie", en: "the health insurance card", note: "Québec: issued by the RAMQ, often called la carte soleil. Other provinces have their own health card." },
         ],
         tips: [
-          "Use the article, not a possessive, with body parts: j'ai mal à la tête, not « j'ai mal à ma tête ».",
-          "Watch the contractions: au dos, aux yeux (never « à le dos », « à les yeux »). The eye is un œil; the eyes are les yeux.",
-          "J'ai mal au cœur usually means I feel nauseous, not a heart problem. For pain in the chest, say j'ai une douleur à la poitrine, and call 911.",
-          "911 is for emergencies. For a question that is not urgent, call 811 if your province has that line; in Québec, 811 is Info-Santé, answered by nurses.",
+          "Use the article, not a possessive, with body parts: {j'ai mal à la tête}, not « {!j'ai mal à ma tête} ».",
+          "Watch the contractions: {au dos}, {aux yeux} (never « {!à le dos} », « {!à les yeux} »). The eye is {un œil}; the eyes are {les yeux}.",
+          "{J'ai mal au cœur} usually means I feel nauseous, not a heart problem. For pain in the chest, say {j'ai une douleur à la poitrine}, and call 911.",
+          "911 is for emergencies. For a question that is not urgent, call 811 if your province has that line; in Québec, 811 is {Info-Santé}, answered by nurses.",
         ],
         practice: [
           {
@@ -816,12 +816,12 @@ export const A2_UNITS: Unit[] = [
         category: "grammar",
         goal: "You can replace a person or a thing with le, la, les, lui, leur, me, te, nous or vous, and put the pronoun in the right place.",
         explanation: [
-          "Object pronouns avoid repeating a noun. A direct object receives the action directly, with no preposition: je prends le médicament → je le prends. Use le for a masculine noun, la for a feminine noun, les for a plural; le and la become l' before a vowel: je l'appelle.",
-          "An indirect object is a person introduced by à: je parle au médecin → je lui parle. Use lui for one person, man or woman, and leur for several: j'écris à mes collègues → je leur écris. Common verbs with à + person: parler à, téléphoner à, écrire à, répondre à, demander à, donner à, expliquer à.",
-          "Me, te, nous and vous are both direct and indirect: le médecin me voit à 10 h (direct), il me donne une ordonnance (indirect: to me). Me and te become m' and t' before a vowel: il m'appelle.",
-          "The pronoun goes right before the conjugated verb: je la prends le matin. In the negative, ne comes before the pronoun: je ne la prends pas. With an infinitive (after aller, vouloir, pouvoir, devoir), the pronoun goes before the infinitive: je vais lui téléphoner, vous pouvez les prendre avec de l'eau.",
-          "In the passé composé, the pronoun goes before the helper: je lui ai expliqué le problème, je l'ai appelé hier. With le, la and les, the participle sometimes takes an ending (je l'ai appelée = I called her); that rule comes at B1.",
-          "Choose the pronoun from the French verb, not from English. Appeler, aider, attendre and écouter take a direct object: je l'appelle, je les attends. Téléphoner à and parler à take an indirect one: je lui téléphone.",
+          "# Direct objects: le, la, les\nObject pronouns avoid repeating a noun. A direct object receives the action directly, with no preposition: {je prends le médicament} → {je le prends}. Use {le} for a masculine noun, {la} for a feminine noun, {les} for a plural; {le} and {la} become {l'} before a vowel: {je l'appelle}.",
+          "# Indirect objects: lui, leur\nAn indirect object is a person introduced by {à}: {je parle au médecin} → {je lui parle}. Use {lui} for one person, man or woman, and {leur} for several: {j'écris à mes collègues} → {je leur écris}. Common verbs with {à} + person: {parler à}, {téléphoner à}, {écrire à}, {répondre à}, {demander à}, {donner à}, {expliquer à}.",
+          "# Me, te, nous, vous\n{Me}, {te}, {nous} and {vous} are both direct and indirect: {le médecin me voit à 10 h} (direct), {il me donne une ordonnance} (indirect: to me). {Me} and {te} become {m'} and {t'} before a vowel: {il m'appelle}.",
+          "# Where the pronoun goes\nThe pronoun goes right before the conjugated verb: {je la prends le matin}. In the negative, {ne} comes before the pronoun: {je ne la prends pas}. With an infinitive (after {aller}, {vouloir}, {pouvoir}, {devoir}), the pronoun goes before the infinitive: {je vais lui téléphoner}, {vous pouvez les prendre avec de l'eau}.",
+          "# Pronouns in the passé composé\nIn the passé composé, the pronoun goes before the helper: {je lui ai expliqué le problème}, {je l'ai appelé hier}. With {le}, {la} and {les}, the participle sometimes takes an ending ({je l'ai appelée} = I called her); that rule comes at B1.",
+          "# Follow the French verb\nChoose the pronoun from the French verb, not from English. {Appeler}, {aider}, {attendre} and {écouter} take a direct object: {je l'appelle}, {je les attends}. {Téléphoner à} and {parler à} take an indirect one: {je lui téléphone}.",
         ],
         table: {
           caption: "Object pronouns",
@@ -860,10 +860,10 @@ export const A2_UNITS: Unit[] = [
           { fr: "un formulaire", en: "a form" },
         ],
         tips: [
-          "Lui is for a woman too: je parle à Sophie → je lui parle. Do not use la for an indirect object.",
-          "With an infinitive, the pronoun goes before the infinitive, not before aller or pouvoir: je vais lui écrire (not « je lui vais écrire »).",
-          "In a positive command, the pronoun goes after the verb with a hyphen, and me becomes moi: Prenez-le avec de l'eau. Appelez-moi demain. In a negative command it goes before: Ne le prenez pas le soir.",
-          "English prepositions do not help: wait for = attendre (direct, je l'attends), listen to = écouter (direct, je l'écoute), but phone = téléphoner à (indirect, je lui téléphone).",
+          "{Lui} is for a woman too: {je parle à Sophie} → {je lui parle}. Do not use {la} for an indirect object.",
+          "With an infinitive, the pronoun goes before the infinitive, not before {aller} or {pouvoir}: {je vais lui écrire} (not « {!je lui vais écrire} »).",
+          "In a positive command, the pronoun goes after the verb with a hyphen, and {me} becomes {moi}: {Prenez-le avec de l'eau.} {Appelez-moi demain.} In a negative command it goes before: {Ne le prenez pas le soir.}",
+          "English prepositions do not help: wait for = {attendre} (direct, {je l'attends}), listen to = {écouter} (direct, {je l'écoute}), but phone = {téléphoner à} (indirect, {je lui téléphone}).",
         ],
         practice: [
           {
@@ -925,12 +925,12 @@ export const A2_UNITS: Unit[] = [
         category: "grammar",
         goal: "You can use y to avoid repeating a place or à + a thing, and en to avoid repeating de + a noun or a quantity.",
         explanation: [
-          "Y replaces a place introduced by à, chez, dans, en or sur. It means there: Tu vas à la clinique ? — Oui, j'y vais. Elle habite chez sa sœur ? — Oui, elle y habite.",
-          "Y also replaces à + a thing or an idea: Tu penses à ton rendez-vous ? — Oui, j'y pense. For a person after à, do not use y. With most verbs, use lui or leur (je lui parle; lesson on object pronouns). With penser à, keep à + a stressed pronoun: je pense à elle, je pense à eux.",
-          "En replaces de + a noun: Tu as besoin d'aide ? — Oui, j'en ai besoin. Vous parlez de votre problème ? — Oui, nous en parlons.",
-          "En also replaces a noun with du, de la, des or with a quantity. The number or the quantity word stays at the end: Vous avez des enfants ? — Oui, j'en ai trois. Il y a du lait ? — Oui, il y en a. Non, il n'y en a pas.",
-          "Like the other pronouns, y and en go before the conjugated verb, or before the infinitive: j'y vais demain, je vais y aller demain, je n'en ai pas. In the passé composé they go before the helper: j'y suis allé hier, j'en ai acheté deux.",
-          "Learn three fixed phrases: il y en a (there is some, there are some: il y en a une au coin de la rue), on y va (let's go) and allons-y (let's go).",
+          "# Y for places\n{Y} replaces a place introduced by {à}, {chez}, {dans}, {en} or {sur}. It means there: {Tu vas à la clinique ?} — {Oui, j'y vais.} {Elle habite chez sa sœur ?} — {Oui, elle y habite.}",
+          "# Y for things and ideas\n{Y} also replaces {à} + a thing or an idea: {Tu penses à ton rendez-vous ?} — {Oui, j'y pense.} For a person after {à}, do not use {y}. With most verbs, use {lui} or {leur} ({je lui parle}; lesson on object pronouns). With {penser à}, keep {à} + a stressed pronoun: {je pense à elle}, {je pense à eux}.",
+          "# En for de + noun\n{En} replaces {de} + a noun: {Tu as besoin d'aide ?} — {Oui, j'en ai besoin.} {Vous parlez de votre problème ?} — {Oui, nous en parlons.}",
+          "# En with quantities\n{En} also replaces a noun with {du}, {de la}, {des} or with a quantity. The number or the quantity word stays at the end: {Vous avez des enfants ?} — {Oui, j'en ai trois.} {Il y a du lait ?} — {Oui, il y en a.} {Non, il n'y en a pas.}",
+          "# Where y and en go\nLike the other pronouns, {y} and {en} go before the conjugated verb, or before the infinitive: {j'y vais demain}, {je vais y aller demain}, {je n'en ai pas}. In the passé composé they go before the helper: {j'y suis allé hier}, {j'en ai acheté deux}.",
+          "# Three fixed phrases\nLearn three fixed phrases: {il y en a} (there is some, there are some: {il y en a une au coin de la rue}), {on y va} (let's go) and {allons-y} (let's go).",
         ],
         table: {
           caption: "y or en?",
@@ -966,9 +966,9 @@ export const A2_UNITS: Unit[] = [
           { fr: "penser à", en: "to think about", note: "y replaces à + thing: j'y pense" },
         ],
         tips: [
-          "With a number, en is required: Vous avez des enfants ? — J'en ai deux. « J'ai deux » alone is not correct.",
-          "Y is for places and things, not people: je pense à ma mère → je pense à elle (not « j'y pense »).",
-          "Before y and en, use the short forms: j'y, n'y, j'en, n'en. The order is fixed: il y en a, never « il en y a ».",
+          "With a number, {en} is required: {Vous avez des enfants ?} — {J'en ai deux.} « {!J'ai deux} » alone is not correct.",
+          "{Y} is for places and things, not people: {je pense à ma mère} → {je pense à elle} (not « {!j'y pense} »).",
+          "Before {y} and {en}, use the short forms: {j'y}, {n'y}, {j'en}, {n'en}. The order is fixed: {il y en a}, never « {!il en y a} ».",
         ],
         practice: [
           {
@@ -1044,11 +1044,11 @@ export const A2_UNITS: Unit[] = [
         category: "grammar",
         goal: "You can talk about your future plans at work and in life with the futur simple, including after quand.",
         explanation: [
-          "You already use aller + infinitive for the near future: je vais commencer lundi. The futur simple is the other future. It is more common in writing and for plans further away, promises and predictions: je finirai le rapport vendredi, l'année prochaine, nous chercherons une maison.",
-          "For regular verbs, take the infinitive and add -ai, -as, -a, -ons, -ez, -ont (the endings look like the present of avoir): je travaillerai, tu finiras, il partira, nous parlerons, vous choisirez, ils commenceront. For verbs in -re, drop the final e first: attendre → j'attendrai, prendre → je prendrai.",
-          "Many common verbs have an irregular stem, but the endings never change: être → ser-, avoir → aur-, aller → ir-, faire → fer-, pouvoir → pourr-, devoir → devr-, vouloir → voudr-, venir → viendr-, voir → verr-, savoir → saur-, envoyer → enverr-. Il faut becomes il faudra.",
-          "After quand (when) and dès que (as soon as), French uses the future when the action is in the future, where English uses the present: Quand j'aurai mon diplôme, je chercherai un emploi (When I get my diploma, I will look for a job).",
-          "Some -er verbs change their spelling in every form of the future: acheter → j'achèterai, appeler → j'appellerai, payer → je paierai (je payerai is also correct).",
+          "# Two ways to talk about the future\nYou already use {aller} + infinitive for the near future: {je vais commencer lundi}. The futur simple is the other future. It is more common in writing and for plans further away, promises and predictions: {je finirai le rapport vendredi}, {l'année prochaine, nous chercherons une maison}.",
+          "# Regular forms\nFor regular verbs, take the infinitive and add {-ai}, {-as}, {-a}, {-ons}, {-ez}, {-ont} (the endings look like the present of {avoir}): {je travaillerai}, {tu finiras}, {il partira}, {nous parlerons}, {vous choisirez}, {ils commenceront}. For verbs in {-re}, drop the final e first: {attendre} → {j'attendrai}, {prendre} → {je prendrai}.",
+          "# Irregular stems\nMany common verbs have an irregular stem, but the endings never change: {être} → {ser-}, {avoir} → {aur-}, {aller} → {ir-}, {faire} → {fer-}, {pouvoir} → {pourr-}, {devoir} → {devr-}, {vouloir} → {voudr-}, {venir} → {viendr-}, {voir} → {verr-}, {savoir} → {saur-}, {envoyer} → {enverr-}. {Il faut} becomes {il faudra}.",
+          "# Future after quand\nAfter {quand} (when) and {dès que} (as soon as), French uses the future when the action is in the future, where English uses the present: {Quand j'aurai mon diplôme, je chercherai un emploi} (When I get my diploma, I will look for a job).",
+          "# Spelling changes\nSome {-er} verbs change their spelling in every form of the future: {acheter} → {j'achèterai}, {appeler} → {j'appellerai}, {payer} → {je paierai} ({je payerai} is also correct).",
         ],
         table: {
           caption: "Future stems",
@@ -1088,10 +1088,10 @@ export const A2_UNITS: Unit[] = [
           { fr: "un congé", en: "a day off; leave", note: "un congé parental = parental leave" },
         ],
         tips: [
-          "Aller has the stem ir-: j'irai, nous irons. Never « j'allerai ».",
-          "In writing, after quand about the future, use the future in both parts: Quand j'arriverai, je t'appellerai. Avoid mixing the present and the future (« quand j'arrive, je t'appellerai »). In casual speech you will also hear the present in both parts: quand j'arrive, je t'appelle.",
-          "After si (if), use the present, not the future: Si j'ai le temps, je viendrai (not « si j'aurai »).",
-          "Je serai (I will be) and je serais (I would be) sound almost the same. The future ends in -ai with je; you will meet the -ais form as a phrase in the next lesson (à ta place, je…) and study it at B1.",
+          "{Aller} has the stem {ir-}: {j'irai}, {nous irons}. Never « {!j'allerai} ».",
+          "In writing, after {quand} about the future, use the future in both parts: {Quand j'arriverai, je t'appellerai.} Avoid mixing the present and the future (« {quand j'arrive, je t'appellerai} »). In casual speech you will also hear the present in both parts: {quand j'arrive, je t'appelle}.",
+          "After {si} (if), use the present, not the future: {Si j'ai le temps, je viendrai} (not « {!si j'aurai} »).",
+          "{Je serai} (I will be) and {je serais} (I would be) sound almost the same. The future ends in {-ai} with {je}; you will meet the {-ais} form as a phrase in the next lesson ({à ta place, je…}) and study it at B1.",
         ],
         practice: [
           {
@@ -1161,12 +1161,12 @@ export const A2_UNITS: Unit[] = [
         summary:
           "Obligation: il faut + infinitive (general rule) and devoir + infinitive (a specific person: je dois partir). Advice: tu devrais / vous devriez + infinitive (memorized conditional forms of devoir), à ta place / à votre place, je + verb in -rais, and the imperative. Il ne faut pas / tu ne dois pas = must not; tu n'es pas obligé(e) de = you don't have to.",
         explanation: [
-          "Il faut + infinitive states a general obligation that applies to everyone: il faut arriver à l'heure, il faut porter un casque sur le chantier. The subject is always il: il faut (present), il fallait (imparfait), il faudra (future).",
-          "Devoir + infinitive says what a specific person must do: je dois finir ce rapport aujourd'hui, vous devez signer ici. Present: je dois, tu dois, il doit, nous devons, vous devez, ils doivent.",
-          "To give advice gently, use tu devrais or vous devriez + infinitive (you should). These are forms of devoir in the conditional, a tense you will study at B1; for now, learn them as phrases: tu devrais parler à ta gestionnaire, vous devriez demander une formation. For yourself: je devrais (I should).",
-          "À ta place / à votre place, je… means If I were you, I would…: À ta place, je demanderais une augmentation. The verb ends in -rais (demanderais, parlerais, irais, ferais): it is the future stem with the ending -ais. At A2, use it in this phrase with je.",
-          "Other ways to advise: the imperative (Prends une pause !), N'oublie pas de… / N'oubliez pas de… (don't forget to), Essaie de… / Essayez de… (try to), Tu peux… (you can).",
-          "Negatives change the meaning. Il ne faut pas fumer ici and vous ne devez pas fumer ici both mean you must not smoke here. To say you don't have to, use ne pas être obligé(e) de: tu n'es pas obligé de venir samedi.",
+          "# Il faut: a rule for everyone\n{Il faut} + infinitive states a general obligation that applies to everyone: {il faut arriver à l'heure}, {il faut porter un casque sur le chantier}. The subject is always {il}: {il faut} (present), {il fallait} (imparfait), {il faudra} (future).",
+          "# Devoir: one person's duty\n{Devoir} + infinitive says what a specific person must do: {je dois finir ce rapport aujourd'hui}, {vous devez signer ici}. Present: {je dois}, {tu dois}, {il doit}, {nous devons}, {vous devez}, {ils doivent}.",
+          "# You should: tu devrais\nTo give advice gently, use {tu devrais} or {vous devriez} + infinitive (you should). These are forms of {devoir} in the conditional, a tense you will study at B1; for now, learn them as phrases: {tu devrais parler à ta gestionnaire}, {vous devriez demander une formation}. For yourself: {je devrais} (I should).",
+          "# If I were you\n{À ta place} / {à votre place, je…} means If I were you, I would…: {À ta place, je demanderais une augmentation.} The verb ends in {-rais} ({demanderais}, {parlerais}, {irais}, {ferais}): it is the future stem with the ending {-ais}. At A2, use it in this phrase with {je}.",
+          "# Other ways to advise\nThe imperative ({Prends une pause !}), {N'oublie pas de…} / {N'oubliez pas de…} (don't forget to), {Essaie de…} / {Essayez de…} (try to), {Tu peux…} (you can).",
+          "# Must not or don't have to\nNegatives change the meaning. {Il ne faut pas fumer ici} and {vous ne devez pas fumer ici} both mean you must not smoke here. To say you don't have to, use {ne pas être obligé(e) de}: {tu n'es pas obligé de venir samedi}.",
         ],
         table: {
           caption: "Obligation and advice",
@@ -1205,10 +1205,10 @@ export const A2_UNITS: Unit[] = [
           { fr: "la feuille de temps", en: "the timesheet" },
         ],
         tips: [
-          "Il ne faut pas means must not, not don't have to: il ne faut pas fumer ici = smoking is forbidden. For don't have to, say ce n'est pas obligatoire or tu n'es pas obligé(e) de…",
-          "Il faut always has il as its subject: never « je faut » or « tu faut ». For a specific person, use devoir: je dois.",
-          "After devoir, il faut and tu devrais, the next verb stays in the infinitive: tu devrais parler (not « tu devrais parles »).",
-          "Tu devrais is friendly. With your manager or a client, use vous devriez, or soften it even more with vous pourriez peut-être… (maybe you could…).",
+          "{Il ne faut pas} means must not, not don't have to: {il ne faut pas fumer ici} = smoking is forbidden. For don't have to, say {ce n'est pas obligatoire} or {tu n'es pas obligé(e) de…}",
+          "{Il faut} always has {il} as its subject: never « {!je faut} » or « {!tu faut} ». For a specific person, use {devoir}: {je dois}.",
+          "After {devoir}, {il faut} and {tu devrais}, the next verb stays in the infinitive: {tu devrais parler} (not « {!tu devrais parles} »).",
+          "{Tu devrais} is friendly. With your manager or a client, use {vous devriez}, or soften it even more with {vous pourriez peut-être…} (maybe you could…).",
         ],
         practice: [
           {
@@ -1285,11 +1285,11 @@ export const A2_UNITS: Unit[] = [
         category: "comprehension",
         goal: "You can read a short notice, email or message and say who wrote it, to whom, and why.",
         explanation: [
-          "Before reading every word, look at the frame of the message: the sender, the greeting (Madame, Monsieur / Bonjour Karim / Chers parents), the subject line (Objet :) and the signature. They tell you who is writing to whom, and whether the tone is formal or friendly.",
-          "Then look for the purpose. Most short messages do one of a few things: inform (Nous vous informons que…, Veuillez noter que…), ask (Pouvez-vous… ?, Merci de…), invite (Nous vous invitons à…), apologize (Nous sommes désolés…) or remind (Rappel : …). The key verb is often in the first or the last sentence.",
-          "The main idea is what the writer wants you to know or to do. Dates, times and places support it. Ask yourself: if I had to tell a friend in one sentence, what would I say?",
-          "Do not stop at an unknown word. Guess it from the context or from a similar English word (information, réparation, annulation), and keep reading: the main idea rarely depends on one word.",
-          "In multiple-choice questions, wrong options often repeat words from the text in a different role. Check that your answer matches the purpose of the whole message, not just one sentence.",
+          "# Look at the frame first\nBefore reading every word, look at the frame of the message: the sender, the greeting ({Madame, Monsieur} / {Bonjour Karim} / {Chers parents}), the subject line ({Objet :}) and the signature. They tell you who is writing to whom, and whether the tone is formal or friendly.",
+          "# Find the purpose\nThen look for the purpose. Most short messages do one of a few things: inform ({Nous vous informons que…}, {Veuillez noter que…}), ask ({Pouvez-vous… ?}, {Merci de…}), invite ({Nous vous invitons à…}), apologize ({Nous sommes désolés…}) or remind ({Rappel : …}). The key verb is often in the first or the last sentence.",
+          "# The main idea in one sentence\nThe main idea is what the writer wants you to know or to do. Dates, times and places support it. Ask yourself: if I had to tell a friend in one sentence, what would I say?",
+          "# Keep going past unknown words\nDo not stop at an unknown word. Guess it from the context or from a similar English word ({information}, {réparation}, {annulation}), and keep reading: the main idea rarely depends on one word.",
+          "# Check the whole message\nIn multiple-choice questions, wrong options often repeat words from the text in a different role. Check that your answer matches the purpose of the whole message, not just one sentence.",
         ],
         table: {
           caption: "Words that signal the purpose",
@@ -1327,8 +1327,8 @@ export const A2_UNITS: Unit[] = [
         ],
         tips: [
           "Read the subject line and the last sentence first: together they often give you the main idea in a few seconds.",
-          "Merci de + infinitive at the start of a notice is a request, not a thank-you: Merci de fermer la porte = Please close the door.",
-          "A question like « Pourquoi … écrit-il ? » asks for the purpose: to ask, to inform, to invite, to apologize. Choose the option that matches the whole message.",
+          "{Merci de} + infinitive at the start of a notice is a request, not a thank-you: {Merci de fermer la porte} = Please close the door.",
+          "A question like « {Pourquoi … écrit-il ?} » asks for the purpose: to ask, to inform, to invite, to apologize. Choose the option that matches the whole message.",
         ],
         practice: [
           {
@@ -1430,11 +1430,11 @@ export const A2_UNITS: Unit[] = [
         category: "comprehension",
         goal: "You can find a date, a time, a price or a condition in a short text and avoid the traps in the answer options.",
         explanation: [
-          "For a detail question, read the question first and decide what kind of answer you need: a date (quand ?), a time (à quelle heure ?), a price (combien ?), a place (où ?) or a condition (qu'est-ce qui est obligatoire ?). Then scan the text for that kind of information instead of reading every word.",
-          "Know how French notices write numbers and dates: 14 h 30 = 2:30 p.m. (24-hour clock), du 3 au 7 mars = from March 3 to 7, le 1er = the first, 12,50 $ = $12.50 (a comma for the decimal, and the $ after the number).",
-          "Conditions are signalled by words like obligatoire (required), il faut, vous devez, seulement (only), sauf (except), sur présentation de (upon showing), gratuit pour (free for) and réservé aux (reserved for). Read these words carefully: sauf and seulement often decide the answer.",
-          "Distractors are wrong options built from the text: a real number, but for another thing (the children's price instead of the adult price), a day that is mentioned but closed, or a word from the text used in a different way. When you find a matching word, read the whole sentence around it.",
-          "Watch negations and time limits: ne… pas, ne… plus, avant (before), après (after), à partir de (starting from), jusqu'à (until). « Le bureau n'est plus ouvert le samedi » means it used to be open on Saturdays, but not any more.",
+          "# Know what you are looking for\nFor a detail question, read the question first and decide what kind of answer you need: a date ({quand ?}), a time ({à quelle heure ?}), a price ({combien ?}), a place ({où ?}) or a condition ({qu'est-ce qui est obligatoire ?}). Then scan the text for that kind of information instead of reading every word.",
+          "# Times, dates and prices\nKnow how French notices write numbers and dates: 14 h 30 = 2:30 p.m. (24-hour clock), {du 3 au 7 mars} = from March 3 to 7, {le 1er} = the first, 12,50 $ = $12.50 (a comma for the decimal, and the $ after the number).",
+          "# Words that set conditions\nConditions are signalled by words like {obligatoire} (required), {il faut}, {vous devez}, {seulement} (only), {sauf} (except), {sur présentation de} (upon showing), {gratuit pour} (free for) and {réservé aux} (reserved for). Read these words carefully: {sauf} and {seulement} often decide the answer.",
+          "# How distractors work\nDistractors are wrong options built from the text: a real number, but for another thing (the children's price instead of the adult price), a day that is mentioned but closed, or a word from the text used in a different way. When you find a matching word, read the whole sentence around it.",
+          "# Negations and time limits\nWatch negations and time limits: {ne… pas}, {ne… plus}, {avant} (before), {après} (after), {à partir de} (starting from), {jusqu'à} (until). « {Le bureau n'est plus ouvert le samedi} » means it used to be open on Saturdays, but not any more.",
         ],
         table: {
           caption: "Words that change the detail",
@@ -1473,9 +1473,9 @@ export const A2_UNITS: Unit[] = [
           { fr: "un rabais", en: "a discount", note: "Common in Québec stores; also une réduction." },
         ],
         tips: [
-          "Gratuit means free of charge. Libre means free in the sense of available or not taken: Cette place est libre ? Do not mix them up in a question about prices.",
+          "{Gratuit} means free of charge. {Libre} means free in the sense of available or not taken: {Cette place est libre ?} Do not mix them up in a question about prices.",
           "Watch the 24-hour clock: 19 h is 7 p.m. An option that says 9 h for a 19 h time is a classic trap.",
-          "Prices in Canadian French put the $ after the number: 12,50 $. Sales taxes are usually added at the till (in Québec: TPS and TVQ); taxes en sus means plus tax.",
+          "Prices in Canadian French put the $ after the number: 12,50 $. Sales taxes are usually added at the till (in Québec: TPS and TVQ); {taxes en sus} means plus tax.",
         ],
         practice: [
           {
@@ -1541,12 +1541,12 @@ export const A2_UNITS: Unit[] = [
         summary:
           "A short message has an opening (Bonjour Madame Roy, / Salut Léa,), the reason for writing in the first sentence (Je vous écris pour…), the details or the request, and a closing (Cordialement, / Bonne journée, / À bientôt !) with your name. Use vous and formal formulas with officials, landlords, teachers and employers, tu and informal formulas with friends and close colleagues, and do not mix them in one message.",
         explanation: [
-          "A short message has four steps: 1) the opening, 2) why you are writing, in the first sentence, 3) the details or what you are asking for, 4) the closing and your name. This works for an email to your landlord, a teacher or a colleague, and for a text to a friend. The TCF writing test also includes a short message task.",
-          "Formal opening: Bonjour Madame Tremblay, or Bonjour Monsieur Nguyen, (very common in Canada), or Madame, Monsieur, when you do not know the name. Informal: Bonjour Karim, / Salut Léa,.",
-          "Say why you are writing right away: Je vous écris pour + infinitive (je vous écris pour demander un rendez-vous), Je vous écris au sujet de… (about…). Informal: Je t'écris pour te dire que… Then give the details: what, when, where. Keep the sentences short.",
-          "Ask politely: Pourriez-vous… ? (Could you…?), Est-ce que vous pouvez… ?, Merci de me répondre avant vendredi. Pourriez-vous is a polite form of pouvoir; learn it as a phrase.",
-          "Formal closing: Merci de votre aide. / Merci d'avance. then Cordialement, (or Bonne journée,) and your first and last name. Informal: À bientôt ! / À demain ! / Bonne soirée ! and your first name.",
-          "Choose tu or vous and keep it in the whole message: Bonjour Madame Roy, je vous écris… Merci de votre réponse. Do not switch to ton or ta halfway.",
+          "# Four steps\nA short message has four steps: 1) the opening, 2) why you are writing, in the first sentence, 3) the details or what you are asking for, 4) the closing and your name. This works for an email to your landlord, a teacher or a colleague, and for a text to a friend. The TCF writing test also includes a short message task.",
+          "# The opening\nFormal opening: {Bonjour Madame Tremblay,} or {Bonjour Monsieur Nguyen,} (very common in Canada), or {Madame, Monsieur,} when you do not know the name. Informal: {Bonjour Karim,} / {Salut Léa,}.",
+          "# Why you are writing\nSay why you are writing right away: {Je vous écris pour} + infinitive ({je vous écris pour demander un rendez-vous}), {Je vous écris au sujet de…} (about…). Informal: {Je t'écris pour te dire que…} Then give the details: what, when, where. Keep the sentences short.",
+          "# Asking politely\nAsk politely: {Pourriez-vous… ?} (Could you…?), {Est-ce que vous pouvez… ?}, {Merci de me répondre avant vendredi.} {Pourriez-vous} is a polite form of {pouvoir}; learn it as a phrase.",
+          "# The closing\nFormal closing: {Merci de votre aide.} / {Merci d'avance.} then {Cordialement,} (or {Bonne journée,}) and your first and last name. Informal: {À bientôt !} / {À demain !} / {Bonne soirée !} and your first name.",
+          "# Tu or vous throughout\nChoose {tu} or {vous} and keep it in the whole message: {Bonjour Madame Roy, je vous écris…} {Merci de votre réponse.} Do not switch to {ton} or {ta} halfway.",
         ],
         table: {
           caption: "Formal or informal",
@@ -1583,10 +1583,10 @@ export const A2_UNITS: Unit[] = [
           { fr: "une demande", en: "a request" },
         ],
         tips: [
-          "Match the opening and the closing to the person: no Salut or À plus in an email to your landlord, and no Madame, Monsieur in a text to a friend.",
-          "Cher / Chère + first name (Chère Sophie,) is for people you know. With someone you do not know, write Bonjour Madame Roy, or Madame, Monsieur,.",
-          "Put a comma after the opening (Bonjour Madame Roy,) and start the message on a new line. Sign a formal message with your full name.",
-          "In Québec, the weekend is la fin de semaine, also in writing: Bonne fin de semaine ! In France you will see le week-end.",
+          "Match the opening and the closing to the person: no {Salut} or {À plus} in an email to your landlord, and no {Madame, Monsieur} in a text to a friend.",
+          "{Cher} / {Chère} + first name ({Chère Sophie,}) is for people you know. With someone you do not know, write {Bonjour Madame Roy,} or {Madame, Monsieur,}.",
+          "Put a comma after the opening ({Bonjour Madame Roy,}) and start the message on a new line. Sign a formal message with your full name.",
+          "In Québec, the weekend is {la fin de semaine}, also in writing: {Bonne fin de semaine !} In France you will see {le week-end}.",
         ],
         practice: [
           {
@@ -1645,12 +1645,12 @@ export const A2_UNITS: Unit[] = [
         summary:
           "Simple connectors link ideas: et (addition), mais (opposition), ou (choice), parce que / car (cause), donc / alors (consequence). To order steps or events: d'abord, ensuite / puis, enfin. Parce que answers pourquoi and can start a sentence; car is more formal and never starts a sentence.",
         explanation: [
-          "Short sentences are clear, but a text without links reads like a list. Connectors show how two ideas are related. At A2, a handful of them is enough to write a good message.",
-          "Et (and) adds an idea, mais (but) shows a contrast, ou (or) gives a choice: le loyer est cher, mais l'appartement est grand. Vous pouvez payer par chèque ou par virement.",
-          "For a cause, use parce que (because). It answers the question pourquoi ? : je suis en retard parce que le bus n'est pas passé. Before a vowel it becomes parce qu': parce qu'il neige. Car means the same but is more formal and mostly written; it never starts a sentence.",
-          "For a consequence, use donc (so, therefore) or alors (so, then): il neige, donc l'école est fermée. Le bus n'est pas passé, alors j'ai pris un taxi. Alors is very common in speech; donc is good in writing.",
-          "To put steps or events in order, use d'abord (first), ensuite or puis (then, next) and enfin (finally): D'abord, remplissez le formulaire. Ensuite, payez les frais. Enfin, envoyez une photo.",
-          "Punctuation: a comma usually comes before mais, donc and car, and after d'abord, ensuite and enfin at the start of a sentence.",
+          "# Why use connectors\nShort sentences are clear, but a text without links reads like a list. Connectors show how two ideas are related. At A2, a handful of them is enough to write a good message.",
+          "# Et, mais, ou\n{Et} (and) adds an idea, {mais} (but) shows a contrast, {ou} (or) gives a choice: {le loyer est cher, mais l'appartement est grand}. {Vous pouvez payer par chèque ou par virement.}",
+          "# Cause: parce que and car\nFor a cause, use {parce que} (because). It answers the question {pourquoi ?} : {je suis en retard parce que le bus n'est pas passé}. Before a vowel it becomes {parce qu'}: {parce qu'il neige}. {Car} means the same but is more formal and mostly written; it never starts a sentence.",
+          "# Consequence: donc and alors\nFor a consequence, use {donc} (so, therefore) or {alors} (so, then): {il neige, donc l'école est fermée}. {Le bus n'est pas passé, alors j'ai pris un taxi.} {Alors} is very common in speech; {donc} is good in writing.",
+          "# Putting steps in order\nTo put steps or events in order, use {d'abord} (first), {ensuite} or {puis} (then, next) and {enfin} (finally): {D'abord, remplissez le formulaire.} {Ensuite, payez les frais.} {Enfin, envoyez une photo.}",
+          "# Commas with connectors\nA comma usually comes before {mais}, {donc} and {car}, and after {d'abord}, {ensuite} and {enfin} at the start of a sentence.",
         ],
         table: {
           caption: "Simple connectors",
@@ -1688,9 +1688,9 @@ export const A2_UNITS: Unit[] = [
           { fr: "finalement", en: "in the end, after all", note: "Often shows a change of plan: Finalement, je ne viens pas." },
         ],
         tips: [
-          "Do not start a sentence with car. Use parce que instead: Parce qu'il neige, les cours sont annulés.",
-          "Enfin closes a list of steps; it can also mean at last (Enfin, tu es là !). Finalement often means in the end, after a change: Finalement, nous avons pris l'autobus.",
-          "In Québec speech you will hear fait que for so (« fait que j'ai appelé »), but in writing use donc or alors.",
+          "Do not start a sentence with {car}. Use {parce que} instead: {Parce qu'il neige, les cours sont annulés.}",
+          "{Enfin} closes a list of steps; it can also mean at last ({Enfin, tu es là !}). {Finalement} often means in the end, after a change: {Finalement, nous avons pris l'autobus.}",
+          "In Québec speech you will hear {fait que} for so (« {fait que j'ai appelé} »), but in writing use {donc} or {alors}.",
         ],
         practice: [
           {
@@ -1756,12 +1756,12 @@ export const A2_UNITS: Unit[] = [
         category: "spelling",
         goal: "You can avoid the most common spelling mix-ups in a French message: a / à, ou / où, et / est, son / sont, ces / ses, and -é / -er.",
         explanation: [
-          "Many short French words sound the same but are written differently. A spell checker often misses them, because both spellings are real words. A simple test helps: replace the word with another one, and see if the sentence still works.",
-          "a / à: a is the verb avoir (il a, elle a); à is a preposition (to, at, in). Test: replace it with avait. Elle a un rendez-vous → elle avait un rendez-vous works, so it is a. Je vais à Ottawa → « je vais avait Ottawa » does not work, so it is à.",
-          "ou / où: ou means or (you can say ou bien instead); où means where. Tu viens lundi ou mardi ? Où habitez-vous ?",
-          "et / est: et means and (you can say et puis instead); est is the verb être (you can say était instead). Mon fils est malade et il reste à la maison.",
-          "son / sont and ces / ses: son means his or her (replace it with mon); sont is the verb être (replace it with étaient). Ses enfants sont à l'école. Ces means these or those; ses means his or her for several things (replace it with mes). Ces documents sont à Paul : ce sont ses documents.",
-          "-é or -er? After avoir or être in the passé composé, write the participle in -é: j'ai envoyé, elle est arrivée. After another verb or after à or de, write the infinitive in -er: je vais envoyer, il faut appeler, j'ai oublié de payer. Test: replace the verb with faire. If fait fits (j'ai fait), write -é; if faire fits (je vais faire), write -er.",
+          "# Same sound, different spelling\nMany short French words sound the same but are written differently. A spell checker often misses them, because both spellings are real words. A simple test helps: replace the word with another one, and see if the sentence still works.",
+          "# A or à\n{a} / {à}: {a} is the verb {avoir} ({il a}, {elle a}); {à} is a preposition (to, at, in). Test: replace it with {avait}. {Elle a un rendez-vous} → {elle avait un rendez-vous} works, so it is {a}. {Je vais à Ottawa} → « {!je vais avait Ottawa} » does not work, so it is {à}.",
+          "# Ou or où\n{ou} / {où}: {ou} means or (you can say {ou bien} instead); {où} means where. {Tu viens lundi ou mardi ?} {Où habitez-vous ?}",
+          "# Et or est\n{et} / {est}: {et} means and (you can say {et puis} instead); {est} is the verb {être} (you can say {était} instead). {Mon fils est malade et il reste à la maison.}",
+          "# Son, sont, ces, ses\n{son} / {sont} and {ces} / {ses}: {son} means his or her (replace it with {mon}); {sont} is the verb {être} (replace it with {étaient}). {Ses enfants sont à l'école.} {Ces} means these or those; {ses} means his or her for several things (replace it with {mes}). {Ces documents sont à Paul : ce sont ses documents.}",
+          "# Participle or infinitive\n{-é} or {-er}? After {avoir} or {être} in the passé composé, write the participle in {-é}: {j'ai envoyé}, {elle est arrivée}. After another verb or after {à} or {de}, write the infinitive in {-er}: {je vais envoyer}, {il faut appeler}, {j'ai oublié de payer}. Test: replace the verb with {faire}. If {fait} fits ({j'ai fait}), write {-é}; if {faire} fits ({je vais faire}), write {-er}.",
         ],
         table: {
           caption: "Words that sound alike",
@@ -1801,9 +1801,9 @@ export const A2_UNITS: Unit[] = [
           { fr: "la date de naissance", en: "the date of birth" },
         ],
         tips: [
-          "Keep accents on capital letters in careful writing: À bientôt, École, État. Many people drop them, but both the Académie française and the Office québécois de la langue française recommend keeping them.",
-          "Some words are spelled differently from English: adresse (one d), appartement (two p's), développement (two p's).",
-          "Before you send a message, read it once only for these small words, especially a / à and -é / -er: they are very common mistakes, even for native speakers.",
+          "Keep accents on capital letters in careful writing: {À bientôt}, {École}, {État}. Many people drop them, but both the Académie française and the Office québécois de la langue française recommend keeping them.",
+          "Some words are spelled differently from English: {adresse} (one d), {appartement} (two p's), {développement} (two p's).",
+          "Before you send a message, read it once only for these small words, especially {a} / {à} and {-é} / {-er}: they are very common mistakes, even for native speakers.",
         ],
         practice: [
           {

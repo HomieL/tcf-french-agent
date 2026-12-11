@@ -24,12 +24,12 @@ export const A1_PART1: Unit[] = [
         summary:
           "French spelling is regular once a few rules are known: most final consonants are silent (except often c, r, f, l), groups of letters make one sound (ou, oi, au/eau, ai, on/an/in), and accents change the sound of e (é, è, ê) or distinguish words (a/à, ou/où).",
         explanation: [
-          "French is written with the same 26 letters as English, plus accents. Spelling looks irregular at first, but it is far more predictable than English: a small set of rules lets you read almost any word aloud.",
-          "Rule 1, silent endings: a consonant at the end of a word is usually not pronounced. Petit sounds like \"puh-tee\", Paris like \"pa-ree\". A final -e is silent too (une table). The common exceptions are c, r, f and l (the letters of the English word \"careful\"): avec, bonjour, neuf, avril. One big exception to the exception: -er at the end of a verb is said like é, with a silent r (parler).",
-          "Rule 2, letter groups: some pairs of letters make a single sound. ou sounds like the \"oo\" in \"food\" (vous), oi like \"wa\" (moi), au and eau like \"oh\" (beau), ai like the \"e\" in \"bed\" (lait).",
-          "Rule 3, nasal vowels: a vowel followed by n or m in the same syllable is said through the nose, and the n is not pronounced: on (bon), an/en (France, enfant), in/ain (vin, pain). If the n is doubled or a vowel follows it, the vowel is not nasal and the n is heard: bonne, fine.",
-          "Rule 4, accents: é sounds like the \"ay\" in \"say\", but short and without sliding into \"ee\" (café), è and ê like the \"e\" in \"bed\" (mère, fête). ç sounds like s (français). The accent in à and où changes the meaning, not the sound: a (has) / à (to, at), ou (or) / où (where).",
-          "Use the listen buttons in this lesson to hear each example. They use your browser's synthetic voice: good for the rules, not a substitute for real speakers.",
+          "# Spelling is predictable\nFrench is written with the same 26 letters as English, plus accents. Spelling looks irregular at first, but it is far more predictable than English: a small set of rules lets you read almost any word aloud.",
+          "# Silent final letters\nA consonant at the end of a word is usually not pronounced. {Petit} sounds like \"puh-tee\", {Paris} like \"pa-ree\". A final {-e} is silent too ({une table}). The common exceptions are c, r, f and l (the letters of the English word \"careful\"): {avec}, {bonjour}, {neuf}, {avril}. One big exception to the exception: {-er} at the end of a verb is said like é, with a silent r ({parler}).",
+          "# Letter pairs, one sound\nSome pairs of letters make a single sound. {ou} sounds like the \"oo\" in \"food\" ({vous}), {oi} like \"wa\" ({moi}), {au} and {eau} like \"oh\" ({beau}), {ai} like the \"e\" in \"bed\" ({lait}).",
+          "# Nasal vowels\nA vowel followed by n or m in the same syllable is said through the nose, and the n is not pronounced: {on} ({bon}), {an}/{en} ({France}, {enfant}), {in}/{ain} ({vin}, {pain}). If the n is doubled or a vowel follows it, the vowel is not nasal and the n is heard: {bonne}, {fine}.",
+          "# What accents do\nÉ sounds like the \"ay\" in \"say\", but short and without sliding into \"ee\" ({café}), è and ê like the \"e\" in \"bed\" ({mère}, {fête}). ç sounds like s ({français}). The accent in {à} and {où} changes the meaning, not the sound: {a} (has) / {à} (to, at), {ou} (or) / {où} (where).",
+          "# Listening to the examples\nUse the listen buttons in this lesson to hear each example. They use your browser's synthetic voice: good for the rules, not a substitute for real speakers.",
         ],
         table: {
           caption: "Common letter groups",
@@ -66,9 +66,9 @@ export const A1_PART1: Unit[] = [
           { fr: "ou", en: "or" },
         ],
         tips: [
-          "Do not pronounce the final s of plurals: les cafés sounds exactly like le café except for the article.",
-          "u (tu) and ou (tout) are two different sounds; mixing them changes the word (dessus = on top, dessous = underneath).",
-          "In Québec, t / d before i or u sound closer to \"ts\" / \"dz\" (tu, dire), and i, u and ou often sound more relaxed inside a word (petite, musique). Both accents are correct French.",
+          "Do not pronounce the final s of plurals: {les cafés} sounds exactly like {le café} except for the article.",
+          "u ({tu}) and {ou} ({tout}) are two different sounds; mixing them changes the word ({dessus} = on top, {dessous} = underneath).",
+          "In Québec, t / d before i or u sound closer to \"ts\" / \"dz\" ({tu}, {dire}), and i, u and {ou} often sound more relaxed inside a word ({petite}, {musique}). Both accents are correct French.",
         ],
         practice: [
           {
@@ -124,10 +124,10 @@ export const A1_PART1: Unit[] = [
         summary:
           "Greetings depend on the time of day and the relationship: bonjour (all day), bonsoir (evening), salut (informal). Vous is used with strangers, in services and at work, and for several people; tu with friends, family and children. Polite formulas: merci, s'il vous plaît / s'il te plaît, excusez-moi / excuse-moi, pardon, de rien.",
         explanation: [
-          "Bonjour is the safe greeting from morning to early evening, with anyone. In shops and offices it is expected: in French-speaking places, you say bonjour to the clerk before asking anything, and it is considered rude not to.",
-          "In the evening, say bonsoir. With friends, use salut (hi / bye). To leave: au revoir (neutral), bonne journée (have a good day), bonne soirée (have a good evening), à demain (see you tomorrow), à bientôt (see you soon).",
-          "French has two words for \"you\". Use vous with people you do not know, in shops and services, at work with managers, and whenever you talk to more than one person. Use tu with friends, family, children and classmates. If unsure, start with vous: the other person may say « on peut se tutoyer » (we can use tu).",
-          "The polite words change with tu and vous: s'il vous plaît / s'il te plaît (please), excusez-moi / excuse-moi (excuse me). Merci (thank you) and pardon (sorry, pardon me) are the same for both.",
+          "# Bonjour, the safe greeting\n{Bonjour} is the safe greeting from morning to early evening, with anyone. In shops and offices it is expected: in French-speaking places, you say {bonjour} to the clerk before asking anything, and it is considered rude not to.",
+          "# Evening, friends, goodbyes\nIn the evening, say {bonsoir}. With friends, use {salut} (hi / bye). To leave: {au revoir} (neutral), {bonne journée} (have a good day), {bonne soirée} (have a good evening), {à demain} (see you tomorrow), {à bientôt} (see you soon).",
+          "# Tu or vous\nFrench has two words for \"you\". Use {vous} with people you do not know, in shops and services, at work with managers, and whenever you talk to more than one person. Use {tu} with friends, family, children and classmates. If unsure, start with {vous}: the other person may say « {on peut se tutoyer} » (we can use {tu}).",
+          "# Polite words change too\nThe polite words change with {tu} and {vous}: {s'il vous plaît} / {s'il te plaît} (please), {excusez-moi} / {excuse-moi} (excuse me). {Merci} (thank you) and {pardon} (sorry, pardon me) are the same for both.",
         ],
         table: {
           caption: "Vous or tu",
@@ -162,9 +162,9 @@ export const A1_PART1: Unit[] = [
           { fr: "bonne journée", en: "have a good day", note: "Said when leaving, never as a greeting." },
         ],
         tips: [
-          "Bonsoir is a greeting, not a way to say good night before bed: for that, say bonne nuit.",
-          "Do not answer « Comment allez-vous ? » with a long story: « Bien, merci, et vous ? » is the usual reply.",
-          "Using tu with a stranger, a clerk or an official can sound rude. Using vous with a friend sounds distant, but it is not rude.",
+          "{Bonsoir} is a greeting, not a way to say good night before bed: for that, say {bonne nuit}.",
+          "Do not answer « {Comment allez-vous ?} » with a long story: « {Bien, merci, et vous ?} » is the usual reply.",
+          "Using {tu} with a stranger, a clerk or an official can sound rude. Using {vous} with a friend sounds distant, but it is not rude.",
         ],
         practice: [
           {
@@ -217,12 +217,12 @@ export const A1_PART1: Unit[] = [
         summary:
           "To introduce yourself: Je m'appelle + name, J'habite à + city, Je viens de + country (learned as a whole phrase for now: de Chine, du Canada, d'Inde). To ask a name: Comment vous appelez-vous ? (formal) or Tu t'appelles comment ? (informal). Je becomes j' and me becomes m' before a vowel or silent h, and spelling aloud uses the French letter names, several of which differ from English (A, E, I, G, J, H, R, U, W, Y, Z).",
         explanation: [
-          "To give your name, say Je m'appelle + your name (literally \"I call myself\"). To ask a stranger's name, say Comment vous appelez-vous ? With a friend or a child, say Tu t'appelles comment ? When you meet someone, you can add enchanté (said by a man) or enchantée (said by a woman): nice to meet you. Both sound the same.",
-          "To say where you live, use J'habite à + the name of the city: J'habite à Montréal. The small word à means in or at here, and it goes before the city name.",
-          "Before a vowel or a silent h, je becomes j' and me becomes m': j'habite (not « je habite »), je m'appelle (not « je me appelle »). Dropping the vowel like this is called elision, and it is not optional in French.",
-          "To say where you come from, use Je viens de + country. The small word changes with the country: je viens de Chine, je viens du Canada, je viens d'Inde, je viens des Philippines. For now, learn the sentence for your own country as one block; unit 5 explains the rule.",
-          "In offices you will often be asked to spell your name. French letters have their own names: most are close to English, but a few are traps (see the table). For a double letter, say deux: Anne = A, deux N, E. For an accent, add its name: é = e accent aigu, è = e accent grave.",
-          "To send a question back, say Et vous ? (formal) or Et toi ? (informal): and you?",
+          "# Your name and theirs\nTo give your name, say {Je m'appelle} + your name (literally \"I call myself\"). To ask a stranger's name, say {Comment vous appelez-vous ?} With a friend or a child, say {Tu t'appelles comment ?} When you meet someone, you can add {enchanté} (said by a man) or {enchantée} (said by a woman): nice to meet you. Both sound the same.",
+          "# Where you live\nTo say where you live, use {J'habite à} + the name of the city: {J'habite à Montréal}. The small word {à} means in or at here, and it goes before the city name.",
+          "# Elision: j' and m'\nBefore a vowel or a silent h, {je} becomes {j'} and {me} becomes {m'}: {j'habite} (not « {!je habite} »), {je m'appelle} (not « {!je me appelle} »). Dropping the vowel like this is called elision, and it is not optional in French.",
+          "# Where you come from\nTo say where you come from, use {Je viens de} + country. The small word changes with the country: {je viens de Chine}, {je viens du Canada}, {je viens d'Inde}, {je viens des Philippines}. For now, learn the sentence for your own country as one block; unit 5 explains the rule.",
+          "# Spelling your name aloud\nIn offices you will often be asked to spell your name. French letters have their own names: most are close to English, but a few are traps (see the table). For a double letter, say {deux}: {Anne} = {A, deux N, E}. For an accent, add its name: é = {e accent aigu}, è = {e accent grave}.",
+          "# Asking back\nTo send a question back, say {Et vous ?} (formal) or {Et toi ?} (informal): and you?",
         ],
         table: {
           caption: "French letter names that trap English speakers",
@@ -267,9 +267,9 @@ export const A1_PART1: Unit[] = [
         ],
         tips: [
           "The most common spelling mistake is mixing up E and I: E sounds like \"uh\", I sounds like \"ee\". The same goes for G (\"zhay\") and J (\"zhee\").",
-          "On Canadian forms, nom means family name and prénom means first name. Chinese names put the family name first, so for Zhang Wei: nom = Zhang, prénom = Wei.",
-          "« Mon nom est Amina » is understood, but « Je m'appelle Amina » is the everyday phrase. Do not mix the two: « Je m'appelle est Amina » is wrong.",
-          "With a city, use à: j'habite à Calgary. You will also see j'habite Calgary, without à; both are correct, but j'habite à is the safe choice.",
+          "On Canadian forms, {nom} means family name and {prénom} means first name. Chinese names put the family name first, so for Zhang Wei: {nom} = Zhang, {prénom} = Wei.",
+          "« {Mon nom est Amina} » is understood, but « {Je m'appelle Amina} » is the everyday phrase. Do not mix the two: « {!Je m'appelle est Amina} » is wrong.",
+          "With a city, use {à}: {j'habite à Calgary}. You will also see {j'habite Calgary}, without {à}; both are correct, but {j'habite à} is the safe choice.",
         ],
         practice: [
           {
@@ -336,12 +336,12 @@ export const A1_PART1: Unit[] = [
         summary:
           "Subject pronouns: je, tu, il, elle, on, nous, vous, ils, elles; ils is used for any group with at least one male, elles only for an all-female group, and on (everyday we) takes the il form. Être (to be) is irregular: je suis, tu es, il/elle/on est, nous sommes, vous êtes, ils/elles sont. After être, a job or nationality takes no article (je suis infirmière, il est canadien), and most add -e for a woman (canadien → canadienne, français → française).",
         explanation: [
-          "Subject pronouns say who is doing something: je (I), tu (you: one person you know well), il (he), elle (she), on (we, in everyday speech), nous (we), vous (you: formal, or more than one person), ils (they), elles (they, only women or feminine things).",
-          "Il and elle also mean it, because every French noun is masculine or feminine (next unit). Ils is used for a group of men or a mixed group, even if there is only one man in it; elles is used only when the whole group is female.",
-          "Être (to be) is the most common verb in French, and it is irregular: learn its six forms by heart (see the table). In vous êtes, the s of vous is linked to êtes with a z sound: \"voo-zet\".",
-          "On is the usual way to say we in conversation: on est à Montréal = nous sommes à Montréal. On always takes the same verb form as il and elle: on est, never « on sommes ».",
-          "For a job or a nationality after être, French uses no article, where English needs a: je suis infirmière (I am a nurse), il est ingénieur (he is an engineer). Nationality words are written with a small letter: elle est chinoise.",
-          "Most jobs and nationalities add -e for a woman: étudiant → étudiante, français → française (the s is now heard, as a z), américain → américaine (the vowel is no longer nasal and the n is heard). Some double the last letter (canadien → canadienne) or change the ending (infirmier → infirmière). Words already ending in -e do not change (comptable, belge). For several people, add -s: elles sont étudiantes; a mixed group takes the masculine: Marie et Paul sont canadiens.",
+          "# Subject pronouns\nSubject pronouns say who is doing something: {je} (I), {tu} (you: one person you know well), {il} (he), {elle} (she), {on} (we, in everyday speech), {nous} (we), {vous} (you: formal, or more than one person), {ils} (they), {elles} (they, only women or feminine things).",
+          "# It, and mixed groups\n{Il} and {elle} also mean it, because every French noun is masculine or feminine (next unit). {Ils} is used for a group of men or a mixed group, even if there is only one man in it; {elles} is used only when the whole group is female.",
+          "# The six forms of être\n{Être} (to be) is the most common verb in French, and it is irregular: learn its six forms by heart (see the table). In {vous êtes}, the s of {vous} is linked to {êtes} with a z sound: \"voo-zet\".",
+          "# On means we\n{On} is the usual way to say we in conversation: {on est à Montréal} = {nous sommes à Montréal}. {On} always takes the same verb form as {il} and {elle}: {on est}, never « {!on sommes} ».",
+          "# No article for jobs\nFor a job or a nationality after {être}, French uses no article, where English needs a: {je suis infirmière} (I am a nurse), {il est ingénieur} (he is an engineer). Nationality words are written with a small letter: {elle est chinoise}.",
+          "# Feminine and plural forms\nMost jobs and nationalities add {-e} for a woman: {étudiant} → {étudiante}, {français} → {française} (the s is now heard, as a z), {américain} → {américaine} (the vowel is no longer nasal and the n is heard). Some double the last letter ({canadien} → {canadienne}) or change the ending ({infirmier} → {infirmière}). Words already ending in {-e} do not change ({comptable}, {belge}). For several people, add {-s}: {elles sont étudiantes}; a mixed group takes the masculine: {Marie et Paul sont canadiens}.",
         ],
         table: {
           caption: "Être (to be), present tense",
@@ -380,10 +380,10 @@ export const A1_PART1: Unit[] = [
           { fr: "caissier / caissière", en: "cashier" },
         ],
         tips: [
-          "No un or une before a job or nationality after je suis, il est, elle est and so on: say « je suis infirmière », not « je suis une infirmière ». English needs a; French does not. (An article comes back with c'est, or when you add a description: you will see this in the c'est / il est lesson.)",
-          "Chinese 是 (shì) never changes, but être changes with the person: je suis, tu es, il est, nous sommes, vous êtes, ils sont. Check the pronoun before you choose the form. Also, for a place Chinese uses 在 (zài), not 是, while French still uses être: je suis à Toronto (我在多伦多).",
-          "A woman talking about herself uses the feminine: je suis étudiante, je suis canadienne. Forgetting the -e is one of the most frequent mistakes in writing.",
-          "On means we in conversation but takes the il form: on est, like il est. « On sommes » is always wrong.",
+          "No {un} or {une} before a job or nationality after {je suis}, {il est}, {elle est} and so on: say « {je suis infirmière} », not « {!je suis une infirmière} ». English needs a; French does not. (An article comes back with {c'est}, or when you add a description: you will see this in the {c'est} / {il est} lesson.)",
+          "Chinese 是 (shì) never changes, but {être} changes with the person: {je suis}, {tu es}, {il est}, {nous sommes}, {vous êtes}, {ils sont}. Check the pronoun before you choose the form. Also, for a place Chinese uses 在 (zài), not 是, while French still uses {être}: {je suis à Toronto} (我在多伦多).",
+          "A woman talking about herself uses the feminine: {je suis étudiante}, {je suis canadienne}. Forgetting the {-e} is one of the most frequent mistakes in writing.",
+          "{On} means we in conversation but takes the {il} form: {on est}, like {il est}. « {!On sommes} » is always wrong.",
         ],
         practice: [
           {
@@ -462,12 +462,12 @@ export const A1_PART1: Unit[] = [
         summary:
           "Every French noun is masculine or feminine, and the article shows it: un/une (a), le/la (the), with l' before a vowel or silent h; in the plural, des (some) and les (the) are used for both genders. Most nouns add a silent -s in the plural (-eau adds -x; nouns ending in -s, -x, -z do not change). Un/une/des introduce something new or not specific; le/la/les refer to something specific or already known, or to a thing in general (le loyer est cher).",
         explanation: [
-          "Every French noun is either masculine or feminine, including things: le bureau (the office) is masculine, la clé (the key) is feminine. The meaning rarely tells you which, so learn every noun together with its article. Some endings help: nouns in -tion and -té are usually feminine (la station, la santé), nouns in -ment usually masculine (l'appartement).",
-          "Un (masculine) and une (feminine) mean a or an. In the plural, both become des, meaning some. English often uses no word at all there, but French needs des: voici des formulaires (here are some forms, or here are forms).",
-          "Le (masculine) and la (feminine) mean the. In the plural, both become les. Before a vowel or a silent h, le and la both become l': l'appartement (m.), l'école (f.), l'hôpital (m.). With l' you cannot hear the gender, so the vocabulary lists note it.",
-          "To make a noun plural, add -s: le formulaire → les formulaires. The -s is silent, so when you listen, the article (le / les) is what tells you it is plural. Nouns ending in -eau add -x (le bureau → les bureaux), and nouns already ending in -s, -x or -z do not change (le pays → les pays). Before a vowel, les and des link with a z sound: les écoles = \"lay-zay-kol\".",
-          "Use un/une/des when you mention something for the first time, or one of many: voici une clé (a key, any key). Use le/la/les when the listener knows which one: the one already mentioned, the only one, or one you specify: voici la clé de l'appartement (the key to the apartment).",
-          "Le/la/les are also used for things in general, where English uses no article: le loyer est cher à Toronto (rent is expensive in Toronto).",
+          "# Every noun has a gender\nEvery French noun is either masculine or feminine, including things: {le bureau} (the office) is masculine, {la clé} (the key) is feminine. The meaning rarely tells you which, so learn every noun together with its article. Some endings help: nouns in {-tion} and {-té} are usually feminine ({la station}, {la santé}), nouns in {-ment} usually masculine ({l'appartement}).",
+          "# A, an, some: un, une, des\n{Un} (masculine) and {une} (feminine) mean a or an. In the plural, both become {des}, meaning some. English often uses no word at all there, but French needs {des}: {voici des formulaires} (here are some forms, or here are forms).",
+          "# The: le, la, l', les\n{Le} (masculine) and {la} (feminine) mean the. In the plural, both become {les}. Before a vowel or a silent h, {le} and {la} both become {l'}: {l'appartement} (m.), {l'école} (f.), {l'hôpital} (m.). With {l'} you cannot hear the gender, so the vocabulary lists note it.",
+          "# Making nouns plural\nTo make a noun plural, add {-s}: {le formulaire} → {les formulaires}. The {-s} is silent, so when you listen, the article ({le} / {les}) is what tells you it is plural. Nouns ending in {-eau} add {-x} ({le bureau} → {les bureaux}), and nouns already ending in {-s}, {-x} or {-z} do not change ({le pays} → {les pays}). Before a vowel, {les} and {des} link with a z sound: {les écoles} = \"lay-zay-kol\".",
+          "# New or already known\nUse {un}/{une}/{des} when you mention something for the first time, or one of many: {voici une clé} (a key, any key). Use {le}/{la}/{les} when the listener knows which one: the one already mentioned, the only one, or one you specify: {voici la clé de l'appartement} (the key to the apartment).",
+          "# Things in general\n{Le}/{la}/{les} are also used for things in general, where English uses no article: {le loyer est cher à Toronto} (rent is expensive in Toronto).",
         ],
         table: {
           caption: "The articles",
@@ -502,10 +502,10 @@ export const A1_PART1: Unit[] = [
           { fr: "voici / voilà", en: "here is, here are / there is, there are (pointing)" },
         ],
         tips: [
-          "Learn every noun with its article, never alone: not « clé » but « la clé ». When the article is l', also learn the gender: l'école (f.).",
-          "English and Chinese often use nouns with no article; French almost never does. « Loyer est cher » is wrong: say « Le loyer est cher ».",
-          "Gender is grammar, not meaning: la personne (the person) is feminine even when the person is a man.",
-          "Do not say le or la before a vowel: « le école », « la épicerie » are wrong. Always l'école, l'épicerie.",
+          "Learn every noun with its article, never alone: not « {clé} » but « {la clé} ». When the article is {l'}, also learn the gender: {l'école} (f.).",
+          "English and Chinese often use nouns with no article; French almost never does. « {!Loyer est cher} » is wrong: say « {Le loyer est cher} ».",
+          "Gender is grammar, not meaning: {la personne} (the person) is feminine even when the person is a man.",
+          "Do not say {le} or {la} before a vowel: « {!le école} », « {!la épicerie} » are wrong. Always {l'école}, {l'épicerie}.",
         ],
         practice: [
           {
@@ -570,12 +570,12 @@ export const A1_PART1: Unit[] = [
         summary:
           "Avoir (to have) is irregular: j'ai, tu as, il/elle/on a, nous avons, vous avez, ils/elles ont. French uses avoir for age (j'ai 30 ans, never « je suis 30 ») and for feelings like hunger and cold (j'ai faim, j'ai froid). Il y a means there is and there are, with the same form for one or many things (il y a une pharmacie, il y a trois chambres).",
         explanation: [
-          "Avoir means to have. Like être, it is irregular, so learn its six forms by heart (see the table). Je becomes j' before ai: j'ai.",
-          "After avoir, a noun needs an article or a number: j'ai un appartement, elle a deux enfants, nous avons une voiture.",
-          "French uses avoir to give an age: avoir + number + ans (years). J'ai 30 ans = I am 30. Never use être for age, and never drop ans. To ask: Quel âge avez-vous ? (formal) or Tu as quel âge ? (informal).",
-          "Il y a means there is or there are, and it never changes: il y a une pharmacie ici (there is a pharmacy here), il y a trois chambres (there are three bedrooms).",
-          "Watch the sound: ils ont (they have) has a z sound, \"eel-zon\", while ils sont (they are) has an s sound, \"eel-son\". In the same way, nous avons and vous avez are linked: \"noo-za-von\", \"voo-za-vay\". In these guides, on is the nasal vowel of bon, with no n sound at the end.",
-          "Some feelings that use be in English use avoir in French: j'ai faim (I am hungry), j'ai soif (thirsty), j'ai froid (cold), j'ai chaud (hot).",
+          "# The six forms of avoir\n{Avoir} means to have. Like {être}, it is irregular, so learn its six forms by heart (see the table). {Je} becomes {j'} before {ai}: {j'ai}.",
+          "# Article or number after it\nAfter {avoir}, a noun needs an article or a number: {j'ai un appartement}, {elle a deux enfants}, {nous avons une voiture}.",
+          "# Age uses avoir\nFrench uses {avoir} to give an age: {avoir} + number + {ans} (years). {J'ai 30 ans} = I am 30. Never use {être} for age, and never drop {ans}. To ask: {Quel âge avez-vous ?} (formal) or {Tu as quel âge ?} (informal).",
+          "# There is: il y a\n{Il y a} means there is or there are, and it never changes: {il y a une pharmacie ici} (there is a pharmacy here), {il y a trois chambres} (there are three bedrooms).",
+          "# Ils ont or ils sont\nWatch the sound: {ils ont} (they have) has a z sound, \"eel-zon\", while {ils sont} (they are) has an s sound, \"eel-son\". In the same way, {nous avons} and {vous avez} are linked: \"noo-za-von\", \"voo-za-vay\". In these guides, on is the nasal vowel of {bon}, with no n sound at the end.",
+          "# Hungry, thirsty, cold, hot\nSome feelings that use be in English use {avoir} in French: {j'ai faim} (I am hungry), {j'ai soif} (thirsty), {j'ai froid} (cold), {j'ai chaud} (hot).",
         ],
         table: {
           caption: "Avoir (to have), present tense",
@@ -614,10 +614,10 @@ export const A1_PART1: Unit[] = [
           { fr: "avoir froid / avoir chaud", en: "to be cold / to be hot", note: "Say j'ai chaud, never « je suis chaud »: in informal Québec French, je suis chaud means I'm tipsy (a bit drunk)." },
         ],
         tips: [
-          "Age uses avoir: j'ai 25 ans (literally, I have 25 years). « Je suis 25 » and « j'ai 25 » are wrong.",
-          "Chinese 有 (yǒu) covers both have and there is. French splits them: j'ai (I have) and il y a (there is).",
-          "There are is also il y a: il y a deux chambres. Do not translate it with sont: « sont deux chambres » is wrong.",
-          "Ils ont (\"eel-zon\", they have) and ils sont (\"eel-son\", they are) differ by one sound. Make the z of ils ont clearly.",
+          "Age uses {avoir}: {j'ai 25 ans} (literally, I have 25 years). « {!Je suis 25} » and « {!j'ai 25} » are wrong.",
+          "Chinese 有 (yǒu) covers both have and there is. French splits them: {j'ai} (I have) and {il y a} (there is).",
+          "There are is also {il y a}: {il y a deux chambres}. Do not translate it with {sont}: « {!sont deux chambres} » is wrong.",
+          "{Ils ont} (\"eel-zon\", they have) and {ils sont} (\"eel-son\", they are) differ by one sound. Make the z of {ils ont} clearly.",
         ],
         practice: [
           {
@@ -681,12 +681,12 @@ export const A1_PART1: Unit[] = [
         summary:
           "0–16 are single words; from 17 numbers are built (dix-sept, vingt-deux), with et for 21, 31, 41, 51, 61 and 71 (vingt et un, soixante et onze). 70 = soixante-dix (60 + 10), 80 = quatre-vingts (s only when no other number follows), 90 = quatre-vingt-dix; Canada uses these forms, not the Belgian/Swiss septante and nonante. Prices are written 12,50 $ (decimal comma, $ after the number) and said douze dollars cinquante or douze cinquante; Canadian phone numbers are often said digit by digit.",
         explanation: [
-          "Numbers 0 to 16 are single words to memorize: zéro, un, deux, trois, quatre, cinq, six, sept, huit, neuf, dix, onze, douze, treize, quatorze, quinze, seize. From 17, they are built: dix-sept (10 + 7), dix-huit, dix-neuf.",
-          "The tens are vingt (20), trente (30), quarante (40), cinquante (50) and soixante (60, the x sounds like s). Add the unit with a hyphen: vingt-deux, trente-cinq. For one, use et without hyphens: vingt et un, trente et un, and so on up to soixante et un.",
-          "From 70 to 99, French counts on from 60 and from 4 × 20. 70 = soixante-dix (60 + 10), 71 = soixante et onze, 72 = soixante-douze, up to 79 = soixante-dix-neuf. 80 = quatre-vingts (4 × 20), 81 = quatre-vingt-un, 90 = quatre-vingt-dix, 99 = quatre-vingt-dix-neuf. 100 = cent.",
-          "Two details: quatre-vingts has an s only when no other number follows (quatre-vingts, but quatre-vingt-cinq), and 81 and 91 take no et (quatre-vingt-un, quatre-vingt-onze).",
-          "Prices: in French, the comma is the decimal mark and the $ sign goes after the number, with a space: 12,50 $. Say douze dollars cinquante, or simply douze cinquante. For age, remember avoir: j'ai 30 ans.",
-          "Phone numbers in Canada have ten digits (area code + seven digits) and are often said one digit at a time: 514 555-0123 = cinq un quatre, cinq cinq cinq, zéro un deux trois. Some people group the digits instead (cinq cent quatorze for 514), so be ready for both. In France, people say them in pairs.",
+          "# Zero to sixteen\nNumbers 0 to 16 are single words to memorize: {zéro}, {un}, {deux}, {trois}, {quatre}, {cinq}, {six}, {sept}, {huit}, {neuf}, {dix}, {onze}, {douze}, {treize}, {quatorze}, {quinze}, {seize}. From 17, they are built: {dix-sept} (10 + 7), {dix-huit}, {dix-neuf}.",
+          "# The tens, 20 to 69\nThe tens are {vingt} (20), {trente} (30), {quarante} (40), {cinquante} (50) and {soixante} (60, the x sounds like s). Add the unit with a hyphen: {vingt-deux}, {trente-cinq}. For one, use {et} without hyphens: {vingt et un}, {trente et un}, and so on up to {soixante et un}.",
+          "# Counting from 70 to 100\nFrom 70 to 99, French counts on from 60 and from 4 × 20. 70 = {soixante-dix} (60 + 10), 71 = {soixante et onze}, 72 = {soixante-douze}, up to 79 = {soixante-dix-neuf}. 80 = {quatre-vingts} (4 × 20), 81 = {quatre-vingt-un}, 90 = {quatre-vingt-dix}, 99 = {quatre-vingt-dix-neuf}. 100 = {cent}.",
+          "# Two spelling details\n{Quatre-vingts} has an s only when no other number follows ({quatre-vingts}, but {quatre-vingt-cinq}), and 81 and 91 take no {et} ({quatre-vingt-un}, {quatre-vingt-onze}).",
+          "# Reading prices\nIn French, the comma is the decimal mark and the $ sign goes after the number, with a space: 12,50 $. Say {douze dollars cinquante}, or simply {douze cinquante}. For age, remember {avoir}: {j'ai 30 ans}.",
+          "# Phone numbers\nPhone numbers in Canada have ten digits (area code + seven digits) and are often said one digit at a time: 514 555-0123 = {cinq un quatre, cinq cinq cinq, zéro un deux trois}. Some people group the digits instead ({cinq cent quatorze} for 514), so be ready for both. In France, people say them in pairs.",
         ],
         table: {
           caption: "How the bigger numbers are built",
@@ -729,10 +729,10 @@ export const A1_PART1: Unit[] = [
           { fr: "le numéro de téléphone", en: "phone number" },
         ],
         tips: [
-          "In Belgium and Switzerland you may hear septante (70) and nonante (90), but in Canada and France the forms are soixante-dix and quatre-vingt-dix.",
-          "Deux, trois, six and dix link to a following vowel with a z sound: deux enfants sounds like « deux zenfants ». Neuf ends with a v sound before ans and heures: neuf ans, neuf heures sound like « neuv ans », « neuv heures ».",
-          "Since the 1990 spelling reform, all parts of a number may be joined with hyphens (vingt-et-un, soixante-et-onze). Both spellings are correct.",
-          "Informal Québec French calls a dollar une piasse and a cent une cenne. Understand them; use dollar in writing.",
+          "In Belgium and Switzerland you may hear {septante} (70) and {nonante} (90), but in Canada and France the forms are {soixante-dix} and {quatre-vingt-dix}.",
+          "{Deux}, {trois}, {six} and {dix} link to a following vowel with a z sound: {deux enfants} sounds like « {deux zenfants} ». {Neuf} ends with a v sound before {ans} and {heures}: {neuf ans}, {neuf heures} sound like « {neuv ans} », « {neuv heures} ».",
+          "Since the 1990 spelling reform, all parts of a number may be joined with hyphens ({vingt-et-un}, {soixante-et-onze}). Both spellings are correct.",
+          "Informal Québec French calls a dollar {une piasse} and a cent {une cenne}. Understand them; use {dollar} in writing.",
         ],
         practice: [
           {
@@ -797,11 +797,11 @@ export const A1_PART1: Unit[] = [
         summary:
           "Qu'est-ce que c'est ? asks what something is; Qui est-ce ? asks who someone is. C'est (plural ce sont) is followed by a determiner + noun or by a name: c'est un médecin, c'est la gare, c'est Marie, ce sont des collègues. Il/elle est (ils/elles sont) is followed by an adjective, a bare job or nationality, or a place: il est médecin, elle est canadienne, il est à Laval.",
         explanation: [
-          "To ask what something is, say Qu'est-ce que c'est ? (what is it? / what is this?). The answer is c'est + un/une/le/la + noun: c'est un formulaire. To ask who someone is, say Qui est-ce ? (who is it?). The answer is c'est + a name, or c'est + a noun with its article: c'est Julie, c'est une collègue.",
-          "C'est means it is, this is, that is, and also he is or she is when a noun with an article follows: c'est un voisin = he's a neighbour. For several things or people, the written form is ce sont: ce sont des clés. In everyday speech people also say c'est des clés.",
-          "Il est / elle est (ils sont / elles sont) are followed by an adjective, by a job or nationality with no article (as in the être lesson), or by a place: elle est infirmière, il est canadien, il est à Laval.",
-          "The same idea can be said both ways: c'est une infirmière = elle est infirmière. What is wrong is mixing them: « elle est une infirmière » (il/elle est + article) and « c'est infirmière » (c'est + bare job).",
-          "So look at the next word. An article (un, une, des, le, la, l', les) or a name: use c'est / ce sont. An adjective about a specific person or thing, a bare job or nationality, or a place: use il/elle est, ils/elles sont.",
+          "# Asking what or who\nTo ask what something is, say {Qu'est-ce que c'est ?} (what is it? / what is this?). The answer is {c'est} + {un}/{une}/{le}/{la} + noun: {c'est un formulaire}. To ask who someone is, say {Qui est-ce ?} (who is it?). The answer is {c'est} + a name, or {c'est} + a noun with its article: {c'est Julie}, {c'est une collègue}.",
+          "# C'est and ce sont\n{C'est} means it is, this is, that is, and also he is or she is when a noun with an article follows: {c'est un voisin} = he's a neighbour. For several things or people, the written form is {ce sont}: {ce sont des clés}. In everyday speech people also say {c'est des clés}.",
+          "# What follows il est\n{Il est} / {elle est} ({ils sont} / {elles sont}) are followed by an adjective, by a job or nationality with no article (as in the {être} lesson), or by a place: {elle est infirmière}, {il est canadien}, {il est à Laval}.",
+          "# Two ways, never mixed\nThe same idea can be said both ways: {c'est une infirmière} = {elle est infirmière}. What is wrong is mixing them: « {!elle est une infirmière} » ({il}/{elle est} + article) and « {!c'est infirmière} » ({c'est} + bare job).",
+          "# Look at the next word\nSo look at the next word. An article ({un}, {une}, {des}, {le}, {la}, {l'}, {les}) or a name: use {c'est} / {ce sont}. An adjective about a specific person or thing, a bare job or nationality, or a place: use {il}/{elle est}, {ils}/{elles sont}.",
         ],
         table: {
           caption: "Which one? Look at what comes next",
@@ -838,10 +838,10 @@ export const A1_PART1: Unit[] = [
           { fr: "très", en: "very" },
         ],
         tips: [
-          "Do not put un or une after il est / elle est: « Il est un médecin » is wrong. Say « Il est médecin » or « C'est un médecin ».",
-          "Never put a bare job after c'est: « C'est infirmière » is wrong. Say « C'est une infirmière » or « Elle est infirmière ».",
-          "English speakers often say « elle est une amie » by habit. With an article, use c'est: c'est une amie (she's a friend).",
-          "To react to a thing or a situation in general, use c'est + adjective, always in the masculine singular form: c'est cher ! c'est bon, c'est difficile.",
+          "Do not put {un} or {une} after {il est} / {elle est}: « {!Il est un médecin} » is wrong. Say « {Il est médecin} » or « {C'est un médecin} ».",
+          "Never put a bare job after {c'est}: « {!C'est infirmière} » is wrong. Say « {C'est une infirmière} » or « {Elle est infirmière} ».",
+          "English speakers often say « {!elle est une amie} » by habit. With an article, use {c'est}: {c'est une amie} (she's a friend).",
+          "To react to a thing or a situation in general, use {c'est} + adjective, always in the masculine singular form: {c'est cher !} {c'est bon}, {c'est difficile}.",
         ],
         practice: [
           {
@@ -921,12 +921,12 @@ export const A1_PART1: Unit[] = [
         summary:
           "Most French verbs end in -er and follow one pattern: remove -er and add -e, -es, -e, -ons, -ez, -ent (je parle, nous parlons, ils parlent). The endings -e, -es and -ent are silent, so je parle, tu parles, il parle and ils parlent sound the same. Je becomes j' before a vowel or silent h (j'habite, j'aime), and one French present form covers both I work and I am working.",
         explanation: [
-          "The infinitive is the dictionary form of a verb, like to speak in English. Most French infinitives end in -er: parler (to speak), travailler (to work), habiter (to live). Almost all of them are regular: they follow the same pattern.",
-          "To use the verb, remove -er to get the stem (parl-), then add the ending for the person: je parle, tu parles, il parle, nous parlons, vous parlez, ils parlent (see the table).",
-          "The endings -e, -es and -ent are silent. So je parle, tu parles, il parle and ils parlent all sound the same: \"parl\". Only the nous form (-ons, a nasal \"on\") and the vous form (-ez, like \"ay\") sound different. Never pronounce the -ent of ils parlent.",
-          "Before a vowel or a silent h, je becomes j': j'habite, j'aime, j'étudie. With nous, vous, ils and elles, the s links to the vowel with a z sound: nous habitons = \"noo-za-bee-ton\", ils aiment = \"eel-zem\".",
-          "The French present covers both English forms: je travaille = I work and I am working. There is no French form like « je suis travaille ».",
-          "Verbs ending in -ger and -cer change their spelling with nous, to keep the soft sound: nous mangeons (not « mangons »), nous commençons (not « commencons »).",
+          "# Infinitives in -er\nThe infinitive is the dictionary form of a verb, like to speak in English. Most French infinitives end in {-er}: {parler} (to speak), {travailler} (to work), {habiter} (to live). Almost all of them are regular: they follow the same pattern.",
+          "# Stem plus ending\nTo use the verb, remove {-er} to get the stem ({parl-}), then add the ending for the person: {je parle}, {tu parles}, {il parle}, {nous parlons}, {vous parlez}, {ils parlent} (see the table).",
+          "# Silent endings\nThe endings {-e}, {-es} and {-ent} are silent. So {je parle}, {tu parles}, {il parle} and {ils parlent} all sound the same: \"parl\". Only the {nous} form ({-ons}, a nasal \"on\") and the {vous} form ({-ez}, like \"ay\") sound different. Never pronounce the {-ent} of {ils parlent}.",
+          "# J' and linking sounds\nBefore a vowel or a silent h, {je} becomes {j'}: {j'habite}, {j'aime}, {j'étudie}. With {nous}, {vous}, {ils} and {elles}, the s links to the vowel with a z sound: {nous habitons} = \"noo-za-bee-ton\", {ils aiment} = \"eel-zem\".",
+          "# I work, I am working\nThe French present covers both English forms: {je travaille} = I work and I am working. There is no French form like « {!je suis travaille} ».",
+          "# Spelling changes: -ger, -cer\nVerbs ending in {-ger} and {-cer} change their spelling with {nous}, to keep the soft sound: {nous mangeons} (not « {!mangons} »), {nous commençons} (not « {!commencons} »).",
         ],
         table: {
           caption: "Regular -er verbs, present tense",
@@ -966,10 +966,10 @@ export const A1_PART1: Unit[] = [
           { fr: "le soir", en: "evening; in the evening" },
         ],
         tips: [
-          "Never pronounce the -ent of ils parlent: it sounds exactly like il parle. Saying \"parlent\" with a final sound is a very common beginner mistake.",
-          "There is no be + -ing form in French: I am working = je travaille. « Je suis travaille » is wrong.",
-          "Chercher, écouter and regarder already contain the English preposition: je cherche un emploi (I'm looking for a job), j'écoute la radio (I'm listening to the radio). Do not add pour or à.",
-          "Chinese verbs never change, but French verbs change with the subject. In writing, check the ending every time: je parle, tu parles, nous parlons, ils parlent.",
+          "Never pronounce the {-ent} of {ils parlent}: it sounds exactly like {il parle}. Saying \"parlent\" with a final sound is a very common beginner mistake.",
+          "There is no be + -ing form in French: I am working = {je travaille}. « {!Je suis travaille} » is wrong.",
+          "{Chercher}, {écouter} and {regarder} already contain the English preposition: {je cherche un emploi} (I'm looking for a job), {j'écoute la radio} (I'm listening to the radio). Do not add {pour} or {à}.",
+          "Chinese verbs never change, but French verbs change with the subject. In writing, check the ending every time: {je parle}, {tu parles}, {nous parlons}, {ils parlent}.",
         ],
         practice: [
           {
@@ -1033,11 +1033,11 @@ export const A1_PART1: Unit[] = [
         summary:
           "To make a verb negative, put ne before it and pas after it: je ne travaille pas; ne becomes n' before a vowel or silent h (je n'habite pas ici, il n'y a pas). After a negative verb, un, une and des become de (d' before a vowel): je n'ai pas de voiture, il n'y a pas d'école. Le/la/les do not change, and after être the article stays (ce n'est pas un problème). In casual speech ne is often dropped (j'ai pas le temps), but it is written.",
         explanation: [
-          "To say not, French uses two words around the verb: ne before it and pas after it. Je travaille → je ne travaille pas (I don't work). There is no word for English don't / doesn't.",
-          "Before a vowel or a silent h, ne becomes n': je n'habite pas ici, elle n'est pas canadienne. With il y a: il n'y a pas.",
-          "After a negative verb, un, une and des become de, or d' before a vowel: j'ai une voiture → je n'ai pas de voiture; il y a des chaises → il n'y a pas de chaises; j'ai des enfants → je n'ai pas d'enfants. Think of it as not any.",
-          "Two exceptions. Le, la, l' and les do not change: je ne cherche pas la gare. And after être, the article stays: c'est un problème → ce n'est pas un problème.",
-          "In conversation, ne is very often dropped: j'ai pas le temps, c'est pas grave. This is normal informal French, especially in Québec, but always write ne, especially in the TCF.",
+          "# Ne before, pas after\nTo say not, French uses two words around the verb: {ne} before it and {pas} after it. {Je travaille} → {je ne travaille pas} (I don't work). There is no word for English don't / doesn't.",
+          "# Ne becomes n'\nBefore a vowel or a silent h, {ne} becomes {n'}: {je n'habite pas ici}, {elle n'est pas canadienne}. With {il y a}: {il n'y a pas}.",
+          "# Un, une, des become de\nAfter a negative verb, {un}, {une} and {des} become {de}, or {d'} before a vowel: {j'ai une voiture} → {je n'ai pas de voiture}; {il y a des chaises} → {il n'y a pas de chaises}; {j'ai des enfants} → {je n'ai pas d'enfants}. Think of it as not any.",
+          "# When the article stays\nTwo exceptions. {Le}, {la}, {l'} and {les} do not change: {je ne cherche pas la gare}. And after {être}, the article stays: {c'est un problème} → {ce n'est pas un problème}.",
+          "# Dropping ne in speech\nIn conversation, {ne} is very often dropped: {j'ai pas le temps}, {c'est pas grave}. This is normal informal French, especially in Québec, but always write {ne}, especially in the TCF.",
         ],
         table: {
           caption: "From positive to negative",
@@ -1076,10 +1076,10 @@ export const A1_PART1: Unit[] = [
           { fr: "ici", en: "here" },
         ],
         tips: [
-          "In writing, pas alone is not enough: put ne before the verb and pas after it. « Je pas travaille » and « Je ne pas travaille » are wrong.",
-          "Non answers a question; inside a sentence you need ne... pas: Non, je ne travaille pas.",
-          "Remember de after the negative: j'ai un permis → je n'ai pas de permis (not « pas un permis »). The exceptions are le/la/les and être: ce n'est pas un problème.",
-          "In Québec conversation, ne almost always disappears: j'ai pas d'auto, c'est pas grave. Understand it, but write ne.",
+          "In writing, {pas} alone is not enough: put {ne} before the verb and {pas} after it. « {!Je pas travaille} » and « {!Je ne pas travaille} » are wrong.",
+          "{Non} answers a question; inside a sentence you need {ne... pas}: {Non, je ne travaille pas}.",
+          "Remember {de} after the negative: {j'ai un permis} → {je n'ai pas de permis} (not « {!pas un permis} »). The exceptions are {le}/{la}/{les} and {être}: {ce n'est pas un problème}.",
+          "In Québec conversation, {ne} almost always disappears: {j'ai pas d'auto}, {c'est pas grave}. Understand it, but write {ne}.",
         ],
         practice: [
           {
@@ -1143,12 +1143,12 @@ export const A1_PART1: Unit[] = [
         summary:
           "Yes/no questions: rising intonation (Vous travaillez ici ?), est-ce que + sentence (Est-ce que vous travaillez ici ?), or inversion with a hyphen, the most formal (Travaillez-vous ici ?). Question words go first with est-ce que or inversion (Où est-ce que vous habitez ? Où habitez-vous ?) or at the end in speech (Vous habitez où ?); what is qu'est-ce que at the start and quoi at the end. Quel/quelle/quels/quelles agrees with the noun (Quelle est votre adresse ?).",
         explanation: [
-          "The simplest question is a normal sentence said with a rising voice: Vous travaillez ici ? This is very common in conversation. English do / does has no equivalent: there is nothing to add.",
-          "Est-ce que (said \"ess-kuh\") at the start turns any sentence into a question: Est-ce que vous parlez français ? Before a vowel it becomes est-ce qu': Est-ce qu'il y a une pharmacie ici ? It is neutral and safe in speech and writing.",
-          "Inversion puts the verb before the pronoun, joined by a hyphen: Parlez-vous français ? Avez-vous un rendez-vous ? It is formal; at this level, use it mostly with vous.",
-          "Question words: où (where), quand (when), comment (how), combien (how much, how many; combien de + noun), pourquoi (why; the answer starts with parce que, because), qui (who). They can go in three places: Où est-ce que vous habitez ? / Où habitez-vous ? / Vous habitez où ? All three are correct.",
-          "For what, use qu'est-ce que at the start (Qu'est-ce que vous cherchez ?), quoi at the end in speech (Vous cherchez quoi ?), or que with inversion (Que cherchez-vous ?).",
-          "Quel means which or what before a noun, or before être + noun. It agrees with the noun: quel (m.), quelle (f.), quels (m. pl.), quelles (f. pl.), all pronounced the same: Quel âge avez-vous ? Quelle est votre adresse ? (votre = your, with vous; possessives come in unit 4.)",
+          "# Rising intonation\nThe simplest question is a normal sentence said with a rising voice: {Vous travaillez ici ?} This is very common in conversation. English do / does has no equivalent: there is nothing to add.",
+          "# Adding est-ce que\n{Est-ce que} (said \"ess-kuh\") at the start turns any sentence into a question: {Est-ce que vous parlez français ?} Before a vowel it becomes {est-ce qu'}: {Est-ce qu'il y a une pharmacie ici ?} It is neutral and safe in speech and writing.",
+          "# Inversion, the formal way\nInversion puts the verb before the pronoun, joined by a hyphen: {Parlez-vous français ?} {Avez-vous un rendez-vous ?} It is formal; at this level, use it mostly with {vous}.",
+          "# Question words\n{Où} (where), {quand} (when), {comment} (how), {combien} (how much, how many; {combien de} + noun), {pourquoi} (why; the answer starts with {parce que}, because), {qui} (who). They can go in three places: {Où est-ce que vous habitez ?} / {Où habitez-vous ?} / {Vous habitez où ?} All three are correct.",
+          "# Asking what\nFor what, use {qu'est-ce que} at the start ({Qu'est-ce que vous cherchez ?}), {quoi} at the end in speech ({Vous cherchez quoi ?}), or {que} with inversion ({Que cherchez-vous ?}).",
+          "# Quel and its four forms\n{Quel} means which or what before a noun, or before {être} + noun. It agrees with the noun: {quel} (m.), {quelle} (f.), {quels} (m. pl.), {quelles} (f. pl.), all pronounced the same: {Quel âge avez-vous ?} {Quelle est votre adresse ?} ({votre} = your, with {vous}; possessives come in unit 4.)",
         ],
         table: {
           caption: "Question words",
@@ -1190,10 +1190,10 @@ export const A1_PART1: Unit[] = [
           { fr: "le courriel", en: "email", note: "Canadian term; in France people often say le mail or l'e-mail." },
         ],
         tips: [
-          "Do not translate English do / does: Do you work here? = Vous travaillez ici ? or Est-ce que vous travaillez ici ?",
-          "Use quel, not qu'est-ce que, before être + noun: Quel est votre nom ? (« Qu'est-ce que est votre nom ? » is wrong).",
-          "Inversion sounds formal. In conversation, people mostly use intonation (Vous habitez où ?); in forms and formal emails, use est-ce que or inversion.",
-          "In casual Québec French you will hear -tu added to make a yes/no question: Tu parles-tu français ? C'est-tu loin ? Understand it, but do not write it.",
+          "Do not translate English do / does: Do you work here? = {Vous travaillez ici ?} or {Est-ce que vous travaillez ici ?}",
+          "Use {quel}, not {qu'est-ce que}, before {être} + noun: {Quel est votre nom ?} (« {!Qu'est-ce que est votre nom ?} » is wrong).",
+          "Inversion sounds formal. In conversation, people mostly use intonation ({Vous habitez où ?}); in forms and formal emails, use {est-ce que} or inversion.",
+          "In casual Québec French you will hear {-tu} added to make a yes/no question: {Tu parles-tu français ?} {C'est-tu loin ?} Understand it, but do not write it.",
         ],
         practice: [
           {
@@ -1257,12 +1257,12 @@ export const A1_PART1: Unit[] = [
         summary:
           "Quelle heure est-il ? — Il est 8 h 30 (huit heures trente / huit heures et demie). À + time says when something happens (à 9 h), and schedules use the 24-hour clock, written with h (14 h 15). Days and months take no capital letter and no preposition (lundi, le lundi = every Monday); dates are le + number + month (le 3 mai), le premier (1er) for the first, and en for months and years (en mai, en 2026).",
         explanation: [
-          "To ask the time, say Quelle heure est-il ? (in conversation: Il est quelle heure ?). The answer always starts with il est: il est une heure, il est huit heures, il est huit heures dix.",
-          "In writing, the hour is marked with h, not a colon: 8 h 30, read huit heures trente. In conversation you also hear et quart (quarter past), et demie (half past) and moins le quart (quarter to): 8 h 45 = neuf heures moins le quart. Noon is midi, midnight is minuit.",
-          "Schedules, appointments, transit and the TCF use the 24-hour clock: 14 h = quatorze heures (2 p.m.), 19 h 30 = dix-neuf heures trente. In conversation people also use the 12-hour clock with du matin, de l'après-midi or du soir: huit heures du soir.",
-          "To say when something happens, use à: le cours commence à 9 h. From … to … is de … à …: je travaille de 9 h à 17 h.",
-          "Days and months are written with a small letter. A day alone means the nearest one (this coming Monday, or last Monday when you talk about the past): lundi = on Monday; with le it means every week: le lundi = on Mondays.",
-          "Dates are le + number + month, with no of and no th: le 3 mai, le 15 juin. The first of the month is le premier, written 1er: le 1er juillet. Use en for a month or a year: en mai, en 2026 (deux mille vingt-six).",
+          "# Asking the time\nTo ask the time, say {Quelle heure est-il ?} (in conversation: {Il est quelle heure ?}). The answer always starts with {il est}: {il est une heure}, {il est huit heures}, {il est huit heures dix}.",
+          "# Writing and saying the hour\nIn writing, the hour is marked with h, not a colon: 8 h 30, read {huit heures trente}. In conversation you also hear {et quart} (quarter past), {et demie} (half past) and {moins le quart} (quarter to): 8 h 45 = {neuf heures moins le quart}. Noon is {midi}, midnight is {minuit}.",
+          "# The 24-hour clock\nSchedules, appointments, transit and the TCF use the 24-hour clock: 14 h = {quatorze heures} (2 p.m.), 19 h 30 = {dix-neuf heures trente}. In conversation people also use the 12-hour clock with {du matin}, {de l'après-midi} or {du soir}: {huit heures du soir}.",
+          "# At, from, to\nTo say when something happens, use {à}: {le cours commence à 9 h}. From … to … is {de} … {à} …: {je travaille de 9 h à 17 h}.",
+          "# Days and months\nDays and months are written with a small letter. A day alone means the nearest one (this coming Monday, or last Monday when you talk about the past): {lundi} = on Monday; with {le} it means every week: {le lundi} = on Mondays.",
+          "# Writing dates\nDates are {le} + number + month, with no of and no th: {le 3 mai}, {le 15 juin}. The first of the month is {le premier}, written 1er: {le 1er juillet}. Use {en} for a month or a year: {en mai}, {en 2026} ({deux mille vingt-six}).",
         ],
         table: {
           caption: "Telling the time",
@@ -1303,10 +1303,10 @@ export const A1_PART1: Unit[] = [
           { fr: "l'horaire (m.)", en: "schedule, timetable" },
         ],
         tips: [
-          "To tell the time, always use il est: il est trois heures. In French texts, write the hour with h: 15 h 30, not 15:30.",
-          "No capital letters for days and months, and no word for on or of: lundi, le 3 mai (not « le 3 de mai »).",
-          "Québec: le déjeuner means breakfast, le dîner means lunch and le souper means dinner, so « à l'heure du dîner » means at noon. In France: le petit-déjeuner, le déjeuner (lunch), le dîner (dinner).",
-          "Canadian forms often ask for dates as AAAA-MM-JJ (année, mois, jour = year, month, day): 2026-05-03 is May 3, 2026. Some forms use JJ-MM-AAAA, so always check the order.",
+          "To tell the time, always use {il est}: {il est trois heures}. In French texts, write the hour with h: 15 h 30, not 15:30.",
+          "No capital letters for days and months, and no word for on or of: {lundi}, {le 3 mai} (not « {!le 3 de mai} »).",
+          "Québec: {le déjeuner} means breakfast, {le dîner} means lunch and {le souper} means dinner, so « {à l'heure du dîner} » means at noon. In France: {le petit-déjeuner}, {le déjeuner} (lunch), {le dîner} (dinner).",
+          "Canadian forms often ask for dates as AAAA-MM-JJ ({année}, {mois}, {jour} = year, month, day): 2026-05-03 is May 3, 2026. Some forms use JJ-MM-AAAA, so always check the order.",
         ],
         practice: [
           {
@@ -1384,11 +1384,11 @@ export const A1_PART1: Unit[] = [
         summary:
           "Possessive adjectives agree with the thing owned, not with the owner: mon/ton/son before a masculine noun, ma/ta/sa before a feminine noun, mes/tes/ses before a plural; notre/votre/leur for one thing and nos/vos/leurs for several. Before a feminine noun starting with a vowel or silent h, use mon/ton/son (mon amie, son adresse). Son, sa and ses mean both his and her.",
         explanation: [
-          "My, your, his and so on agree with the noun that follows, the thing or person owned: mon père (masculine), ma mère (feminine), mes parents (plural).",
-          "Son, sa and ses mean his or her: the choice depends only on the noun after them. Sa mère can be his mother or her mother. Paul et sa sœur = Paul and his sister; Marie et son frère = Marie and her brother.",
-          "Before a feminine noun that starts with a vowel or a silent h, ma, ta and sa become mon, ton and son, to avoid two vowels meeting: mon amie, ton école, son adresse. The n links to the vowel: mon amie = \"mon-na-mee\".",
-          "With several owners: notre (our), votre (your) and leur (their) for one thing; nos, vos and leurs for several. Notre fils, nos enfants; leur fille, leurs enfants. Leur has no feminine form.",
-          "Ton, ta, tes go with tu; votre, vos go with vous. On forms and with officials, it is always votre: votre nom, votre adresse.",
+          "# Agreeing with the thing owned\nMy, your, his and so on agree with the noun that follows, the thing or person owned: {mon père} (masculine), {ma mère} (feminine), {mes parents} (plural).",
+          "# Son, sa, ses: his or her\n{Son}, {sa} and {ses} mean his or her: the choice depends only on the noun after them. {Sa mère} can be his mother or her mother. {Paul et sa sœur} = Paul and his sister; {Marie et son frère} = Marie and her brother.",
+          "# Mon before a vowel\nBefore a feminine noun that starts with a vowel or a silent h, {ma}, {ta} and {sa} become {mon}, {ton} and {son}, to avoid two vowels meeting: {mon amie}, {ton école}, {son adresse}. The n links to the vowel: {mon amie} = \"mon-na-mee\".",
+          "# Several owners\nWith several owners: {notre} (our), {votre} (your) and {leur} (their) for one thing; {nos}, {vos} and {leurs} for several. {Notre fils}, {nos enfants}; {leur fille}, {leurs enfants}. {Leur} has no feminine form.",
+          "# Ton or votre\n{Ton}, {ta}, {tes} go with {tu}; {votre}, {vos} go with {vous}. On forms and with officials, it is always {votre}: {votre nom}, {votre adresse}.",
         ],
         table: {
           caption: "Possessive adjectives",
@@ -1425,10 +1425,10 @@ export const A1_PART1: Unit[] = [
           { fr: "le copain / la copine", en: "boyfriend / girlfriend; friend", note: "Québec, informal: le chum (boyfriend) / la blonde (girlfriend, whatever her hair colour)." },
         ],
         tips: [
-          "Son, sa and ses agree with the thing owned, never with the owner: Marc et sa sœur (his sister), Anne et son frère (her brother). French has no separate words for his and her.",
-          "Before a vowel, even feminine nouns take mon, ton or son: mon école, son amie. « Ma école » is always wrong.",
-          "Leur (one thing) and leurs (several): leur fils, leurs enfants. Leur never takes an e.",
-          "Chinese 我的 (wǒ de) has one form, but French changes the word with the noun: mon frère, ma sœur, mes frères. Check the gender and number of the noun, not of the person speaking. And where written Chinese has 他的 / 她的 for his / her, French son, sa, ses never show whether the owner is a man or a woman.",
+          "{Son}, {sa} and {ses} agree with the thing owned, never with the owner: {Marc et sa sœur} (his sister), {Anne et son frère} (her brother). French has no separate words for his and her.",
+          "Before a vowel, even feminine nouns take {mon}, {ton} or {son}: {mon école}, {son amie}. « {!Ma école} » is always wrong.",
+          "{Leur} (one thing) and {leurs} (several): {leur fils}, {leurs enfants}. {Leur} never takes an e.",
+          "Chinese 我的 (wǒ de) has one form, but French changes the word with the noun: {mon frère}, {ma sœur}, {mes frères}. Check the gender and number of the noun, not of the person speaking. And where written Chinese has 他的 / 她的 for his / her, French {son}, {sa}, {ses} never show whether the owner is a man or a woman.",
         ],
         practice: [
           {
@@ -1492,12 +1492,12 @@ export const A1_PART1: Unit[] = [
         summary:
           "Adjectives agree with the noun they describe: add -e for feminine and -s for plural (grand, grande, grands, grandes); adjectives already ending in -e do not change in the feminine (jeune, sympathique), and a mixed group takes the masculine plural. Most adjectives go after the noun (une collègue sympathique), but a few short common ones such as grand, petit, jeune and joli go before (un petit appartement). After être, the adjective agrees with the subject (elle est grande).",
         explanation: [
-          "Adjectives describe a person or thing: grand (tall), sympathique (nice). In French, they agree with the noun they describe: masculine or feminine, singular or plural.",
-          "The dictionary form is the masculine singular. Add -e for the feminine, -s for the plural, and -es for the feminine plural: patient, patiente, patients, patientes. After être, the adjective agrees with the subject: il est grand, elle est grande, ils sont grands.",
-          "The -s is silent, but adding -e often makes a silent final consonant heard: petit (\"puh-tee\") → petite (\"puh-teet\"), grand (nasal an, silent d) → grande (same nasal vowel, and the d is heard). Adjectives ending in a vowel sound the same in both forms: fatigué / fatiguée.",
-          "Adjectives that already end in -e do not change in the feminine: un jeune homme, une jeune femme; il est sympathique, elle est sympathique. Adjectives ending in -s do not change in the masculine plural: gris → gris. For a mixed group, use the masculine plural: Paul et Marie sont grands.",
-          "Most adjectives go after the noun, unlike in English: une collègue sympathique (a nice colleague), des cheveux noirs (black hair). A few short, common ones go before: grand, petit, jeune, joli: une jeune femme, un petit appartement.",
-          "To describe hair and eyes, use avoir + les: il a les cheveux noirs (he has black hair), elle a les yeux bleus (she has blue eyes). Les cheveux is always plural in French.",
+          "# Adjectives agree\nAdjectives describe a person or thing: {grand} (tall), {sympathique} (nice). In French, they agree with the noun they describe: masculine or feminine, singular or plural.",
+          "# Adding -e and -s\nThe dictionary form is the masculine singular. Add {-e} for the feminine, {-s} for the plural, and {-es} for the feminine plural: {patient}, {patiente}, {patients}, {patientes}. After {être}, the adjective agrees with the subject: {il est grand}, {elle est grande}, {ils sont grands}.",
+          "# Hearing the feminine\nThe {-s} is silent, but adding {-e} often makes a silent final consonant heard: {petit} (\"puh-tee\") → {petite} (\"puh-teet\"), {grand} (nasal an, silent d) → {grande} (same nasal vowel, and the d is heard). Adjectives ending in a vowel sound the same in both forms: {fatigué} / {fatiguée}.",
+          "# Words that do not change\nAdjectives that already end in {-e} do not change in the feminine: {un jeune homme}, {une jeune femme}; {il est sympathique}, {elle est sympathique}. Adjectives ending in {-s} do not change in the masculine plural: {gris} → {gris}. For a mixed group, use the masculine plural: {Paul et Marie sont grands}.",
+          "# Before or after the noun\nMost adjectives go after the noun, unlike in English: {une collègue sympathique} (a nice colleague), {des cheveux noirs} (black hair). A few short, common ones go before: {grand}, {petit}, {jeune}, {joli}: {une jeune femme}, {un petit appartement}.",
+          "# Hair and eyes\nTo describe hair and eyes, use {avoir} + {les}: {il a les cheveux noirs} (he has black hair), {elle a les yeux bleus} (she has blue eyes). {Les cheveux} is always plural in French.",
         ],
         table: {
           caption: "Adjective agreement",
@@ -1538,10 +1538,10 @@ export const A1_PART1: Unit[] = [
           { fr: "noir, bleu, vert, gris, blond", en: "black, blue, green, grey, blond", note: "Regular: noire, bleue, verte, grise, blonde." },
         ],
         tips: [
-          "A woman describing herself adds -e: je suis fatiguée, je suis patiente. This is one of the most frequent mistakes in writing.",
-          "Most adjectives go after the noun: une voisine sympathique, not « une sympathique voisine ». Only a few short ones like grand, petit, jeune and joli go before.",
-          "For hair and eyes, French uses les, not a possessive: elle a les yeux bleus = her eyes are blue. And hair is plural: les cheveux.",
-          "Listen for the feminine: the final consonant is heard only when the -e is there. Petit ends in \"ee\", petite ends in a t sound.",
+          "A woman describing herself adds {-e}: {je suis fatiguée}, {je suis patiente}. This is one of the most frequent mistakes in writing.",
+          "Most adjectives go after the noun: {une voisine sympathique}, not « {!une sympathique voisine} ». Only a few short ones like {grand}, {petit}, {jeune} and {joli} go before.",
+          "For hair and eyes, French uses {les}, not a possessive: {elle a les yeux bleus} = her eyes are blue. And hair is plural: {les cheveux}.",
+          "Listen for the feminine: the final consonant is heard only when the {-e} is there. {Petit} ends in \"ee\", {petite} ends in a t sound.",
         ],
         practice: [
           {
@@ -1605,12 +1605,12 @@ export const A1_PART1: Unit[] = [
         summary:
           "Aimer, adorer, détester and préférer are followed either by le/la/les + noun, because the thing is meant in general (j'aime le hockey, je déteste la neige), or by an infinitive (j'aime cuisiner). Nuances: j'adore > j'aime beaucoup > j'aime / j'aime bien > je n'aime pas > je n'aime pas du tout > je déteste; with people, j'aime means love and j'aime bien means like. In the negative, le/la/les stay (je n'aime pas le froid), and préférer changes its accent (je préfère, nous préférons).",
         explanation: [
-          "To talk about tastes, use aimer (to like, to love), adorer (to love), préférer (to prefer) and détester (to hate). They are all -er verbs.",
-          "Before a noun, use le, la, l' or les, because you mean the thing in general: j'aime le sport, j'adore la musique, je déteste les moustiques. English drops the article (I like sport); French cannot.",
-          "Before another verb, use the infinitive directly, with nothing in between: j'aime marcher (I like walking / I like to walk), je déteste attendre (I hate waiting).",
-          "To make it stronger or weaker: j'adore, j'aime beaucoup, j'aime or j'aime bien, je n'aime pas beaucoup, je n'aime pas, je n'aime pas du tout, je déteste. With people, j'aime means I love (romantically); to say you like someone, use j'aime bien.",
-          "In the negative, ne... pas goes around the verb, but le, la and les do not change to de (that rule is only for un, une, des): je n'aime pas le froid.",
-          "Préférer changes its accent when the ending is silent: je préfère, tu préfères, il préfère, ils préfèrent, but nous préférons, vous préférez. To agree with someone: moi aussi (me too) after a positive sentence, moi non plus (me neither) after a negative one.",
+          "# Four verbs of taste\nTo talk about tastes, use {aimer} (to like, to love), {adorer} (to love), {préférer} (to prefer) and {détester} (to hate). They are all {-er} verbs.",
+          "# Article before a noun\nBefore a noun, use {le}, {la}, {l'} or {les}, because you mean the thing in general: {j'aime le sport}, {j'adore la musique}, {je déteste les moustiques}. English drops the article (I like sport); French cannot.",
+          "# Infinitive before a verb\nBefore another verb, use the infinitive directly, with nothing in between: {j'aime marcher} (I like walking / I like to walk), {je déteste attendre} (I hate waiting).",
+          "# Stronger or weaker\nTo make it stronger or weaker: {j'adore}, {j'aime beaucoup}, {j'aime} or {j'aime bien}, {je n'aime pas beaucoup}, {je n'aime pas}, {je n'aime pas du tout}, {je déteste}. With people, {j'aime} means I love (romantically); to say you like someone, use {j'aime bien}.",
+          "# The negative keeps le, la, les\nIn the negative, {ne... pas} goes around the verb, but {le}, {la} and {les} do not change to {de} (that rule is only for {un}, {une}, {des}): {je n'aime pas le froid}.",
+          "# Préférer, moi aussi, moi non plus\n{Préférer} changes its accent when the ending is silent: {je préfère}, {tu préfères}, {il préfère}, {ils préfèrent}, but {nous préférons}, {vous préférez}. To agree with someone: {moi aussi} (me too) after a positive sentence, {moi non plus} (me neither) after a negative one.",
         ],
         table: {
           caption: "From love to hate",
@@ -1651,10 +1651,10 @@ export const A1_PART1: Unit[] = [
           { fr: "moi aussi / moi non plus", en: "me too / me neither" },
         ],
         tips: [
-          "Keep the article before a noun: j'aime le café, j'adore les films. « J'aime café » is wrong.",
-          "After the negative, le/la/les stay: je n'aime pas le froid (not « pas de froid »). The change to de is only for un/une/des: je n'ai pas de voiture.",
-          "With people, j'aime means I love. To say you like a colleague or a neighbour, say j'aime bien: j'aime bien ma voisine.",
-          "Moi aussi answers a positive sentence (J'aime le ski. — Moi aussi.), moi non plus a negative one (Je n'aime pas le froid. — Moi non plus.).",
+          "Keep the article before a noun: {j'aime le café}, {j'adore les films}. « {!J'aime café} » is wrong.",
+          "After the negative, {le}/{la}/{les} stay: {je n'aime pas le froid} (not « {!pas de froid} »). The change to {de} is only for {un}/{une}/{des}: {je n'ai pas de voiture}.",
+          "With people, {j'aime} means I love. To say you like a colleague or a neighbour, say {j'aime bien}: {j'aime bien ma voisine}.",
+          "{Moi aussi} answers a positive sentence ({J'aime le ski.} — {Moi aussi.}), {moi non plus} a negative one ({Je n'aime pas le froid.} — {Moi non plus.}).",
         ],
         practice: [
           {

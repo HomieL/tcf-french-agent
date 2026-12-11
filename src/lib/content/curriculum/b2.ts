@@ -24,12 +24,12 @@ export const B2_UNITS: Unit[] = [
         summary:
           "Concession admits a fact that does not change the conclusion: bien que / quoique + subjunctive, même si + indicative, malgré + noun, and pourtant / cependant / néanmoins / toutefois before a second clause. Opposition contrasts two facts: alors que / tandis que + indicative, en revanche (formal) or par contre (everyday).",
         explanation: [
-          "There are two kinds of contrast. Concession means admitting a fact that does not change your conclusion: \"Although the rent is high, I'm staying.\" Opposition means setting two facts side by side to show how they differ: \"Rents are rising in the city, whereas they are stable in the suburbs.\" Both are central at B2: TCF writing task 3 and speaking task 3 reward a speaker who acknowledges the other side before defending a view.",
-          "Bien que and its more formal synonym quoique are followed by the subjunctive: Bien que le loyer soit cher, je reste. Même si means almost the same thing but is followed by the indicative: Même si le loyer est cher, je reste. Choosing the wrong mood after one of these two is a very common mistake at B2.",
-          "Malgré (despite) is a preposition, not a conjunction: it is followed by a noun or a pronoun, never by a subject and verb. Malgré la hausse des loyers, malgré cela. To keep a full clause, switch to bien que or même si.",
-          "Alors que and tandis que (whereas, while) introduce a real fact to contrast with another one, so they take the indicative: Mon frère a trouvé un emploi, alors que moi, je cherche encore. Tandis que can also simply mean \"while\" in time (two actions happening at once).",
-          "Sentence adverbs link two complete sentences: pourtant (and yet), cependant and toutefois (however), néanmoins (nevertheless), en revanche (on the other hand). They are followed by an ordinary indicative clause and usually by a comma: Le projet est coûteux. Néanmoins, il est nécessaire. Mais is the neutral everyday choice; the others give your text a more formal, structured tone.",
-          "Two strong B2 structures: certes … mais (admittedly … but) concedes the other side before your counterargument: Certes, le télétravail est pratique, mais il isole certains employés. Avoir beau + infinitive means \"no matter how much\": J'ai beau chercher, je ne trouve rien.",
+          "# Concession vs opposition\nThere are two kinds of contrast. Concession means admitting a fact that does not change your conclusion: \"Although the rent is high, I'm staying.\" Opposition means setting two facts side by side to show how they differ: \"Rents are rising in the city, whereas they are stable in the suburbs.\" Both are central at B2: TCF writing task 3 and speaking task 3 reward a speaker who acknowledges the other side before defending a view.",
+          "# Bien que vs même si\n{Bien que} and its more formal synonym {quoique} are followed by the subjunctive: {Bien que le loyer soit cher, je reste}. {Même si} means almost the same thing but is followed by the indicative: {Même si le loyer est cher, je reste}. Choosing the wrong mood after one of these two is a very common mistake at B2.",
+          "# Malgré takes a noun\n{Malgré} (despite) is a preposition, not a conjunction: it is followed by a noun or a pronoun, never by a subject and verb. {Malgré la hausse des loyers}, {malgré cela}. To keep a full clause, switch to {bien que} or {même si}.",
+          "# Alors que and tandis que\n{Alors que} and {tandis que} (whereas, while) introduce a real fact to contrast with another one, so they take the indicative: {Mon frère a trouvé un emploi, alors que moi, je cherche encore}. {Tandis que} can also simply mean \"while\" in time (two actions happening at once).",
+          "# Linking adverbs\nSentence adverbs link two complete sentences: {pourtant} (and yet), {cependant} and {toutefois} (however), {néanmoins} (nevertheless), {en revanche} (on the other hand). They are followed by an ordinary indicative clause and usually by a comma: {Le projet est coûteux}. {Néanmoins, il est nécessaire}. {Mais} is the neutral everyday choice; the others give your text a more formal, structured tone.",
+          "# Certes and avoir beau\nTwo strong B2 structures: {certes} … {mais} (admittedly … but) concedes the other side before your counterargument: {Certes, le télétravail est pratique, mais il isole certains employés}. {Avoir beau} + infinitive means \"no matter how much\": {J'ai beau chercher, je ne trouve rien}.",
         ],
         table: {
           caption: "Connectors of concession and opposition",
@@ -65,9 +65,9 @@ export const B2_UNITS: Unit[] = [
           { fr: "avoir beau + infinitif", en: "no matter how much / however hard (one tries)" },
         ],
         tips: [
-          "After même si, use the same tenses as after si: never the subjunctive or the conditional. Même si c'est cher (not *même si ce soit cher); Même si j'avais le temps, je n'irais pas.",
-          "Never put a subject and verb after malgré: *malgré il fait froid → malgré le froid, or bien qu'il fasse froid. Malgré que + subjunctive is heard in everyday speech but is criticized in careful writing; use bien que in the exam.",
-          "Vary your connectors: a TCF task 3 text that uses only mais sounds simple. Try certes … mais to concede, then toutefois or néanmoins to come back to your view.",
+          "After {même si}, use the same tenses as after {si}: never the subjunctive or the conditional. {Même si c'est cher} (not *{!même si ce soit cher}); {Même si j'avais le temps, je n'irais pas}.",
+          "Never put a subject and verb after {malgré}: *{!malgré il fait froid} → {malgré le froid}, or {bien qu'il fasse froid}. {Malgré que} + subjunctive is heard in everyday speech but is criticized in careful writing; use {bien que} in the exam.",
+          "Vary your connectors: a TCF task 3 text that uses only {mais} sounds simple. Try {certes} … {mais} to concede, then {toutefois} or {néanmoins} to come back to your view.",
         ],
         practice: [
           {
@@ -132,11 +132,11 @@ export const B2_UNITS: Unit[] = [
         summary:
           "Pour que, afin que, avant que, à condition que, sans que, à moins que, de peur que and jusqu'à ce que are followed by the subjunctive; avant que, à moins que and de peur que may add a ne that is not a negation (avant qu'il ne parte). When both clauses have the same subject, use the preposition + infinitive instead: pour, afin de, avant de, à condition de, sans, à moins de. Après que takes the indicative.",
         explanation: [
-          "Some conjunctions always trigger the subjunctive because what follows them is not presented as a fact: a goal (pour que, afin que = so that), an event that has not happened yet (avant que = before, jusqu'à ce que = until), a condition (à condition que, pourvu que = provided that), an exception (à moins que = unless) or something that does not happen (sans que = without).",
-          "Reminder of the forms: start from the ils form of the present, drop -ent and add -e, -es, -e, -ions, -iez, -ent (ils prennent → que je prenne, que nous prenions). The irregular ones to know by heart: être (que je sois), avoir (que j'aie), faire (que je fasse), pouvoir (que je puisse), aller (que j'aille), savoir (que je sache), vouloir (que je veuille).",
-          "If the person doing both actions is the same, French does not use que + subjunctive. It uses a preposition + infinitive: Je travaille le soir pour payer mes études (not *pour que je paie). The subjunctive is needed only when the subjects are different: Je travaille le soir pour que mes enfants puissent étudier. The table pairs each conjunction with its preposition.",
-          "After avant que, à moins que and de peur que, formal French often adds a ne that has no negative meaning, called the expletive ne: Partons avant qu'il ne pleuve = Let's leave before it rains. It is optional: avant qu'il pleuve is also correct and more common in speech. Never add pas, which would make the sentence negative.",
-          "Après que (after) is followed by the indicative in standard grammar, because the action has already happened: après qu'il a signé le contrat. Many speakers use the subjunctive here, but careful writing prefers the indicative. With the same subject, use après + past infinitive. The past infinitive is avoir or être (chosen as in the passé composé) + the past participle: après avoir signé le contrat, après être arrivée. Après always needs this past form: say après avoir mangé, never *après manger.",
+          "# Why these take the subjunctive\nSome conjunctions always trigger the subjunctive because what follows them is not presented as a fact: a goal ({pour que}, {afin que} = so that), an event that has not happened yet ({avant que} = before, {jusqu'à ce que} = until), a condition ({à condition que}, {pourvu que} = provided that), an exception ({à moins que} = unless) or something that does not happen ({sans que} = without).",
+          "# Subjunctive forms reminder\nStart from the {ils} form of the present, drop {-ent} and add {-e}, {-es}, {-e}, {-ions}, {-iez}, {-ent} ({ils prennent} → {que je prenne}, {que nous prenions}). The irregular ones to know by heart: {être} ({que je sois}), {avoir} ({que j'aie}), {faire} ({que je fasse}), {pouvoir} ({que je puisse}), {aller} ({que j'aille}), {savoir} ({que je sache}), {vouloir} ({que je veuille}).",
+          "# Same subject: use the infinitive\nIf the person doing both actions is the same, French does not use {que} + subjunctive. It uses a preposition + infinitive: {Je travaille le soir pour payer mes études} (not *{!pour que je paie}). The subjunctive is needed only when the subjects are different: {Je travaille le soir pour que mes enfants puissent étudier}. The table pairs each conjunction with its preposition.",
+          "# The expletive ne\nAfter {avant que}, {à moins que} and {de peur que}, formal French often adds a {ne} that has no negative meaning, called the expletive {ne}: {Partons avant qu'il ne pleuve} = Let's leave before it rains. It is optional: {avant qu'il pleuve} is also correct and more common in speech. Never add {pas}, which would make the sentence negative.",
+          "# Après que takes the indicative\n{Après que} (after) is followed by the indicative in standard grammar, because the action has already happened: {après qu'il a signé le contrat}. Many speakers use the subjunctive here, but careful writing prefers the indicative. With the same subject, use {après} + past infinitive. The past infinitive is {avoir} or {être} (chosen as in the passé composé) + the past participle: {après avoir signé le contrat}, {après être arrivée}. {Après} always needs this past form: say {après avoir mangé}, never *{!après manger}.",
         ],
         table: {
           caption: "Conjunction + subjunctive or preposition + infinitive",
@@ -172,10 +172,10 @@ export const B2_UNITS: Unit[] = [
           { fr: "de peur que / de crainte que", en: "for fear that (formal)" },
         ],
         tips: [
-          "Same subject → infinitive: *Je me dépêche pour que j'arrive à l'heure → Je me dépêche pour arriver à l'heure. And never mix the two forms: *avant de que, *pour de.",
-          "The expletive ne is not negative: à moins qu'il ne pleuve = unless it rains. Leaving it out is correct; adding pas changes the meaning.",
-          "Après que takes the indicative in the exam (après qu'elle est partie), even though you will often hear the subjunctive.",
-          "Avant que vs avant de: before + a different person → avant que + subjunctive; before + the same person → avant de + infinitive (Relisez votre texte avant de l'envoyer).",
+          "Same subject → infinitive: *{!Je me dépêche pour que j'arrive à l'heure} → {Je me dépêche pour arriver à l'heure}. And never mix the two forms: *{!avant de que}, *{!pour de}.",
+          "The expletive {ne} is not negative: {à moins qu'il ne pleuve} = unless it rains. Leaving it out is correct; adding {pas} changes the meaning.",
+          "{Après que} takes the indicative in the exam ({après qu'elle est partie}), even though you will often hear the subjunctive.",
+          "{Avant que} vs {avant de}: before + a different person → {avant que} + subjunctive; before + the same person → {avant de} + infinitive ({Relisez votre texte avant de l'envoyer}).",
         ],
         practice: [
           {
@@ -244,12 +244,12 @@ export const B2_UNITS: Unit[] = [
         summary:
           "To stress one element, French frames it: c'est + subject + qui (C'est la direction qui décide; the verb agrees with the stressed subject), c'est + any other element + que (C'est en 2019 que je suis arrivé). To announce a key idea, start with ce qui (subject), ce que (direct object) or ce dont (verbs with de), then c'est: Ce qui m'inquiète, c'est le coût.",
         explanation: [
-          "English often stresses a word with the voice. French prefers to change the structure: it frames the important element with c'est … qui / que, or announces it with ce qui / ce que / ce dont … c'est. This is called mise en relief (highlighting), and it is a clear sign of B2 speaking and writing.",
-          "C'est … qui highlights the subject. The verb after qui agrees with the highlighted subject, not with c'est: C'est moi qui ai envoyé le dossier, C'est nous qui payons. Pronouns take their stressed form: moi, toi, lui, elle, nous, vous, eux, elles.",
-          "C'est … que highlights anything else: a direct object, a place, a time, a cause. C'est ce quartier que je préfère. C'est à Halifax que nous nous sommes installés. C'est parce que les loyers sont trop élevés que les jeunes partent. A preposition stays with the highlighted element: C'est à ma conseillère que j'ai parlé.",
-          "Ce qui / ce que / ce dont … c'est announces an idea and reveals it at the end. Choose by the verb of the first part: ce qui when \"ce\" is its subject (Ce qui me plaît, c'est…), ce que when it is the direct object (Ce que je veux, c'est…), ce dont when the verb takes de, such as avoir besoin de, parler de, se plaindre de (Ce dont les familles ont besoin, c'est de logements abordables). With ce dont, careful style repeats the de after c'est (c'est de logements…); c'est + noun alone (c'est des logements…) is also heard, especially in speech.",
-          "With a plural, careful writing uses ce sont: Ce sont les jeunes qui partent. Ce qui m'inquiète, ce sont les prix. In speech, c'est is accepted before a plural.",
-          "In TCF task 3 or a spoken argument, one or two of these structures make your position clear: Ce qui me semble essentiel, c'est… Do not use them in every sentence, or the text sounds forced.",
+          "# Emphasis through structure\nEnglish often stresses a word with the voice. French prefers to change the structure: it frames the important element with {c'est} … {qui} / {que}, or announces it with {ce qui} / {ce que} / {ce dont} … {c'est}. This is called {mise en relief} (highlighting), and it is a clear sign of B2 speaking and writing.",
+          "# C'est … qui for the subject\n{C'est} … {qui} highlights the subject. The verb after {qui} agrees with the highlighted subject, not with {c'est}: {C'est moi qui ai envoyé le dossier}, {C'est nous qui payons}. Pronouns take their stressed form: {moi}, {toi}, {lui}, {elle}, {nous}, {vous}, {eux}, {elles}.",
+          "# C'est … que for the rest\n{C'est} … {que} highlights anything else: a direct object, a place, a time, a cause. {C'est ce quartier que je préfère}. {C'est à Halifax que nous nous sommes installés}. {C'est parce que les loyers sont trop élevés que les jeunes partent}. A preposition stays with the highlighted element: {C'est à ma conseillère que j'ai parlé}.",
+          "# Ce qui, ce que, ce dont\n{Ce qui} / {ce que} / {ce dont} … {c'est} announces an idea and reveals it at the end. Choose by the verb of the first part: {ce qui} when \"{ce}\" is its subject ({Ce qui me plaît, c'est…}), {ce que} when it is the direct object ({Ce que je veux, c'est…}), {ce dont} when the verb takes {de}, such as {avoir besoin de}, {parler de}, {se plaindre de} ({Ce dont les familles ont besoin, c'est de logements abordables}). With {ce dont}, careful style repeats the {de} after {c'est} ({c'est de logements…}); {c'est} + noun alone ({c'est des logements…}) is also heard, especially in speech.",
+          "# Ce sont with plurals\nWith a plural, careful writing uses {ce sont}: {Ce sont les jeunes qui partent}. {Ce qui m'inquiète, ce sont les prix}. In speech, {c'est} is accepted before a plural.",
+          "# Use it sparingly\nIn TCF task 3 or a spoken argument, one or two of these structures make your position clear: {Ce qui me semble essentiel, c'est…} Do not use them in every sentence, or the text sounds forced.",
         ],
         table: {
           caption: "Structures of emphasis",
@@ -281,9 +281,9 @@ export const B2_UNITS: Unit[] = [
           { fr: "avoir besoin de / se plaindre de", en: "to need / to complain about", note: "Verbs with de → ce dont: ce dont je me plains." },
         ],
         tips: [
-          "After c'est moi qui, the verb agrees with moi: C'est moi qui suis responsable, C'est vous qui avez raison (not *c'est moi qui est).",
-          "Use que, never où, after c'est + place or time: *C'est à Toronto où j'habite → C'est à Toronto que j'habite.",
-          "Check the verb before choosing ce que or ce dont: avoir besoin de takes de, so *Ce que j'ai besoin → Ce dont j'ai besoin.",
+          "After {c'est moi qui}, the verb agrees with {moi}: {C'est moi qui suis responsable}, {C'est vous qui avez raison} (not *{!c'est moi qui est}).",
+          "Use {que}, never {où}, after {c'est} + place or time: *{!C'est à Toronto où j'habite} → {C'est à Toronto que j'habite}.",
+          "Check the verb before choosing {ce que} or {ce dont}: {avoir besoin de} takes {de}, so *{!Ce que j'ai besoin} → {Ce dont j'ai besoin}.",
         ],
         practice: [
           {
@@ -363,11 +363,11 @@ export const B2_UNITS: Unit[] = [
         summary:
           "The past conditional is avoir or être in the present conditional + past participle (j'aurais travaillé, elle serait partie). It expresses regrets and reproaches (j'aurais dû, tu aurais pu), the result of an unreal past condition with si + plus-que-parfait (Si j'avais su, je serais venu), and unconfirmed past facts in the news (L'incendie aurait fait deux blessés).",
         explanation: [
-          "The past conditional is built like the passé composé, but the auxiliary is in the present conditional: j'aurais, tu aurais, il aurait, nous aurions, vous auriez, ils auraient, or je serais, tu serais… The choice between avoir and être and the agreement rules do not change: elle serait partie, nous aurions fini.",
-          "Regrets and reproaches use devoir and pouvoir. J'aurais dû = I should have; j'aurais pu = I could have; Tu aurais pu me prévenir ! = You could have warned me! (a reproach). J'aurais aimé / j'aurais voulu = I would have liked to.",
-          "To imagine a past that did not happen, use si + plus-que-parfait in the condition and the past conditional in the result: Si j'avais déposé ma demande plus tôt, j'aurais reçu une réponse avant l'été. The conditional is never used right after si. The two parts can be swapped: J'aurais reçu une réponse si j'avais déposé ma demande plus tôt.",
-          "The time frames can be mixed. A past condition with a present result: Si j'avais appris le français plus jeune, je serais bilingue aujourd'hui (si + plus-que-parfait → present conditional). A general condition with a past result: Si j'étais plus prudent, je n'aurais pas signé ce bail (si + imparfait → past conditional).",
-          "In the news, the past conditional marks information that is not confirmed, like \"reportedly\" or \"allegedly\": Selon la police, le conducteur aurait perdu le contrôle de son véhicule. You will meet it often in TCF reading and listening items about current events.",
+          "# Forming the past conditional\nThe past conditional is built like the passé composé, but the auxiliary is in the present conditional: {j'aurais}, {tu aurais}, {il aurait}, {nous aurions}, {vous auriez}, {ils auraient}, or {je serais}, {tu serais}… The choice between {avoir} and {être} and the agreement rules do not change: {elle serait partie}, {nous aurions fini}.",
+          "# Regrets and reproaches\nRegrets and reproaches use {devoir} and {pouvoir}. {J'aurais dû} = I should have; {j'aurais pu} = I could have; {Tu aurais pu me prévenir !} = You could have warned me! (a reproach). {J'aurais aimé} / {j'aurais voulu} = I would have liked to.",
+          "# An unreal past with si\nTo imagine a past that did not happen, use {si} + plus-que-parfait in the condition and the past conditional in the result: {Si j'avais déposé ma demande plus tôt, j'aurais reçu une réponse avant l'été}. The conditional is never used right after {si}. The two parts can be swapped: {J'aurais reçu une réponse si j'avais déposé ma demande plus tôt}.",
+          "# Mixed time frames\nThe time frames can be mixed. A past condition with a present result: {Si j'avais appris le français plus jeune, je serais bilingue aujourd'hui} ({si} + plus-que-parfait → present conditional). A general condition with a past result: {Si j'étais plus prudent, je n'aurais pas signé ce bail} ({si} + imparfait → past conditional).",
+          "# Unconfirmed facts in the news\nIn the news, the past conditional marks information that is not confirmed, like \"reportedly\" or \"allegedly\": {Selon la police, le conducteur aurait perdu le contrôle de son véhicule}. You will meet it often in TCF reading and listening items about current events.",
         ],
         table: {
           caption: "Forms of the past conditional",
@@ -400,10 +400,10 @@ export const B2_UNITS: Unit[] = [
           { fr: "selon / d'après", en: "according to", note: "Often followed by a conditional in the news." },
         ],
         tips: [
-          "Never put the conditional right after si: *Si j'aurais su → Si j'avais su.",
-          "Choose the auxiliary as in the passé composé: je serais venu (not *j'aurais venu), and make the participle agree with être: elles seraient arrivées.",
-          "Je devrais (present conditional) gives advice for now or later; j'aurais dû (past conditional) is a regret about the past. Je devrais économiser ≠ J'aurais dû économiser.",
-          "When you summarize a news item, keep the conditional for unconfirmed facts: le suspect aurait fui. Turning it into a passé composé (le suspect a fui) presents a rumour as a fact.",
+          "Never put the conditional right after {si}: *{!Si j'aurais su} → {Si j'avais su}.",
+          "Choose the auxiliary as in the passé composé: {je serais venu} (not *{!j'aurais venu}), and make the participle agree with {être}: {elles seraient arrivées}.",
+          "{Je devrais} (present conditional) gives advice for now or later; {j'aurais dû} (past conditional) is a regret about the past. {Je devrais économiser} ≠ {J'aurais dû économiser}.",
+          "When you summarize a news item, keep the conditional for unconfirmed facts: {le suspect aurait fui}. Turning it into a passé composé ({le suspect a fui}) presents a rumour as a fact.",
         ],
         practice: [
           {
@@ -467,11 +467,11 @@ export const B2_UNITS: Unit[] = [
         summary:
           "The passive is être, in the tense of the active verb, + a past participle agreeing with the subject: La loi a été adoptée par le Parlement. The agent is introduced by par, or by de with verbs of feeling or description (respecté de, entouré de, composé de). Only verbs with a direct object can be passive; French often prefers on, a pronominal verb (Ce produit se vend bien) or se faire + infinitive.",
         explanation: [
-          "In an active sentence, the subject does the action. In a passive sentence, the subject undergoes it, and the direct object of the active sentence becomes the subject: Le conseil municipal adopte le budget → Le budget est adopté par le conseil municipal.",
-          "To form it, put être in the tense of the active verb and add the past participle, which agrees with the subject like an adjective. The tense is carried by être: est construite (present), a été construite (passé composé), était construite (imparfait), sera construite (future), serait construite (conditional), soit construite (subjunctive).",
-          "Only a direct object (no preposition) can become the subject of a passive verb. With verbs such as demander à, répondre à, permettre à, the person comes after à, so the person cannot become the subject: you cannot say *Les employés ont été demandés de… Say On a demandé aux employés de…, or in administrative style Il a été demandé aux employés de…",
-          "The person or thing doing the action (the agent) is introduced by par: La décision a été prise par la direction. With verbs of feeling, de is common, especially in formal style: être respecté de tous, être aimé de ses élèves (par is also possible). With verbs that describe a state, de is the normal choice: être composé de, être couvert de, être entouré de, être rempli de. Very often the agent is simply left out, because it is unknown or unimportant.",
-          "The passive suits news, reports and formal writing, where the action matters more than who did it. French uses it less than English, though. Common alternatives: on (On a fermé le pont), a pronominal verb for general facts (Les billets se vendent en ligne), and se faire + infinitive for something that happens to a person (Il s'est fait licencier = he got laid off).",
+          "# Active vs passive\nIn an active sentence, the subject does the action. In a passive sentence, the subject undergoes it, and the direct object of the active sentence becomes the subject: {Le conseil municipal adopte le budget} → {Le budget est adopté par le conseil municipal}.",
+          "# Être + past participle\nTo form it, put {être} in the tense of the active verb and add the past participle, which agrees with the subject like an adjective. The tense is carried by {être}: {est construite} (present), {a été construite} (passé composé), {était construite} (imparfait), {sera construite} (future), {serait construite} (conditional), {soit construite} (subjunctive).",
+          "# Only direct objects qualify\nOnly a direct object (no preposition) can become the subject of a passive verb. With verbs such as {demander à}, {répondre à}, {permettre à}, the person comes after {à}, so the person cannot become the subject: you cannot say *{!Les employés ont été demandés de}… Say {On a demandé aux employés de}…, or in administrative style {Il a été demandé aux employés de}…",
+          "# Par or de for the agent\nThe person or thing doing the action (the agent) is introduced by {par}: {La décision a été prise par la direction}. With verbs of feeling, {de} is common, especially in formal style: {être respecté de tous}, {être aimé de ses élèves} ({par} is also possible). With verbs that describe a state, {de} is the normal choice: {être composé de}, {être couvert de}, {être entouré de}, {être rempli de}. Very often the agent is simply left out, because it is unknown or unimportant.",
+          "# Alternatives to the passive\nThe passive suits news, reports and formal writing, where the action matters more than who did it. French uses it less than English, though. Common alternatives: {on} ({On a fermé le pont}), a pronominal verb for general facts ({Les billets se vendent en ligne}), and {se faire} + infinitive for something that happens to a person ({Il s'est fait licencier} = he got laid off).",
         ],
         table: {
           caption: "The passive in each tense",
@@ -505,10 +505,10 @@ export const B2_UNITS: Unit[] = [
           { fr: "se faire licencier", en: "to be laid off, to be dismissed", note: "In Québec, a layoff (often temporary, for lack of work) is une mise à pied: être mis(e) à pied. In France, une mise à pied is a disciplinary suspension." },
         ],
         tips: [
-          "The participle agrees with the subject: Les mesures ont été annoncées, La loi sera adoptée.",
-          "A person introduced by à cannot become the subject of a passive: *J'ai été demandé de signer → On m'a demandé de signer.",
-          "Do not put every sentence in the passive: two or three in a TCF text sound natural and formal; more sounds heavy. In speech, on is the usual choice.",
-          "With se faire + infinitive, the participle fait never agrees: Elle s'est fait renvoyer (not *faite).",
+          "The participle agrees with the subject: {Les mesures ont été annoncées}, {La loi sera adoptée}.",
+          "A person introduced by {à} cannot become the subject of a passive: *{!J'ai été demandé de signer} → {On m'a demandé de signer}.",
+          "Do not put every sentence in the passive: two or three in a TCF text sound natural and formal; more sounds heavy. In speech, {on} is the usual choice.",
+          "With {se faire} + infinitive, the participle {fait} never agrees: {Elle s'est fait renvoyer} (not *{!faite}).",
         ],
         practice: [
           {
@@ -587,11 +587,11 @@ export const B2_UNITS: Unit[] = [
         summary:
           "After a preposition, use lequel / laquelle / lesquels / lesquelles, agreeing with the noun replaced: la raison pour laquelle, le bureau dans lequel. With à they contract to auquel, auxquels, auxquelles (à laquelle does not change); after a compound preposition ending in de (près de, à côté de, au cours de) they become duquel, desquels, desquelles (de laquelle). For people, preposition + qui is usual: la collègue avec qui je travaille.",
         explanation: [
-          "You already know qui, que, dont and où. When the verb or expression needs another preposition (avec, pour, sur, dans, par, sans, à…), use the preposition + lequel. Lequel agrees in gender and number with the noun it replaces: lequel (masculine singular), laquelle (feminine singular), lesquels (masculine plural), lesquelles (feminine plural). L'entreprise pour laquelle je travaille.",
-          "With à, the masculine and plural forms contract, like au and aux: à + lequel = auquel, à + lesquels = auxquels, à + lesquelles = auxquelles. À laquelle stays in two words. This happens with verbs built with à: participer à, s'inscrire à, penser à, faire face à. Le programme auquel je me suis inscrit.",
-          "With de, dont is the normal choice when de comes right after the verb or noun: le projet dont je parle. But when de is the end of a longer preposition (près de, à côté de, au cours de, au sujet de, à cause de, en face de), dont is impossible and you must use duquel, de laquelle, desquels or desquelles: le parc près duquel j'habite.",
-          "For people, preposition + qui is the usual choice: la personne à qui j'ai parlé, les collègues avec qui je travaille. Lequel is also possible for people, but it sounds more formal. After parmi (among) and entre (between), always use lesquels / lesquelles, even for people: les candidats parmi lesquels…",
-          "Some combinations are very useful in arguments: la raison pour laquelle (the reason why), les conditions dans lesquelles (the conditions in which), le moyen par lequel (the means by which), la réunion au cours de laquelle (the meeting during which). For a place or a time, où can replace dans lequel: la ville où je vis = la ville dans laquelle je vis.",
+          "# Preposition + lequel\nYou already know {qui}, {que}, {dont} and {où}. When the verb or expression needs another preposition ({avec}, {pour}, {sur}, {dans}, {par}, {sans}, {à}…), use the preposition + {lequel}. {Lequel} agrees in gender and number with the noun it replaces: {lequel} (masculine singular), {laquelle} (feminine singular), {lesquels} (masculine plural), {lesquelles} (feminine plural). {L'entreprise pour laquelle je travaille}.",
+          "# Contractions with à\nWith {à}, the masculine and plural forms contract, like {au} and {aux}: {à} + {lequel} = {auquel}, {à} + {lesquels} = {auxquels}, {à} + {lesquelles} = {auxquelles}. {À laquelle} stays in two words. This happens with verbs built with {à}: {participer à}, {s'inscrire à}, {penser à}, {faire face à}. {Le programme auquel je me suis inscrit}.",
+          "# Duquel, not dont\nWith {de}, {dont} is the normal choice when {de} comes right after the verb or noun: {le projet dont je parle}. But when {de} is the end of a longer preposition ({près de}, {à côté de}, {au cours de}, {au sujet de}, {à cause de}, {en face de}), {dont} is impossible and you must use {duquel}, {de laquelle}, {desquels} or {desquelles}: {le parc près duquel j'habite}.",
+          "# Qui for people\nFor people, preposition + {qui} is the usual choice: {la personne à qui j'ai parlé}, {les collègues avec qui je travaille}. {Lequel} is also possible for people, but it sounds more formal. After {parmi} (among) and {entre} (between), always use {lesquels} / {lesquelles}, even for people: {les candidats parmi lesquels}…",
+          "# Useful set phrases\nSome combinations are very useful in arguments: {la raison pour laquelle} (the reason why), {les conditions dans lesquelles} (the conditions in which), {le moyen par lequel} (the means by which), {la réunion au cours de laquelle} (the meeting during which). For a place or a time, {où} can replace {dans lequel}: {la ville où je vis} = {la ville dans laquelle je vis}.",
         ],
         table: {
           caption: "Forms of lequel",
@@ -622,10 +622,10 @@ export const B2_UNITS: Unit[] = [
           { fr: "ce à quoi", en: "what (after a verb with à)", note: "For an idea, not a noun: Ce à quoi je m'attends, c'est une réponse claire." },
         ],
         tips: [
-          "Dont is impossible after a compound preposition: *le parc près dont j'habite → le parc près duquel j'habite.",
-          "Always contract: *à lequel → auquel, *de lesquels → desquels. But à laquelle and de laquelle never contract.",
-          "Lequel agrees with the noun it replaces, not with the subject of the verb: la société pour laquelle ils travaillent.",
-          "English puts the preposition at the end (the company I work for); French always puts it before the relative: l'entreprise pour laquelle je travaille.",
+          "{Dont} is impossible after a compound preposition: *{!le parc près dont j'habite} → {le parc près duquel j'habite}.",
+          "Always contract: *{!à lequel} → {auquel}, *{!de lesquels} → {desquels}. But {à laquelle} and {de laquelle} never contract.",
+          "{Lequel} agrees with the noun it replaces, not with the subject of the verb: {la société pour laquelle ils travaillent}.",
+          "English puts the preposition at the end (the company I work for); French always puts it before the relative: {l'entreprise pour laquelle je travaille}.",
         ],
         practice: [
           {
@@ -689,11 +689,11 @@ export const B2_UNITS: Unit[] = [
         summary:
           "Before the verb, two object pronouns follow a fixed order: me/te/se/nous/vous → le/la/les → lui/leur → y → en (Je vous l'envoie, Je le lui ai dit, Il y en a). In the affirmative imperative they follow the verb with hyphens, direct before indirect (Envoyez-le-moi; moi becomes m' before en: Donnez-m'en). A past participle agrees with a preceding direct object: Ces documents, je les lui ai envoyés.",
         explanation: [
-          "You know the direct object pronouns le, la, les, the indirect pronouns lui and leur, the pronouns me, te, nous, vous (direct or indirect), and y and en. When a sentence replaces two nouns, both pronouns go before the verb in a fixed order.",
-          "The order is: (1) me, te, se, nous, vous → (2) le, la, les → (3) lui, leur → (4) y → (5) en. So: Elle me le donne. Je le lui donne. Je leur en parle. Il y en a. Me, te, nous, vous never combine with lui or leur: say Je vous présenterai à elle (I'll introduce you to her).",
-          "The tricky point is the third person: me/te/nous/vous come before le/la/les, but le/la/les come before lui/leur. Memory aid: when both pronouns are third person, the direct one (le, la, les) comes first. Il me l'envoie, but il le lui envoie.",
-          "In compound tenses, the pair goes before the auxiliary, and the negation surrounds the whole group: Je le lui ai expliqué, Je ne le lui ai pas expliqué. With a verb + infinitive, the pair goes before the infinitive: Je vais vous l'envoyer. A past participle with avoir agrees with a direct object pronoun placed before it: La facture ? Je la leur ai envoyée.",
-          "In the affirmative imperative, the pronouns follow the verb, joined by hyphens, in the order direct → indirect → y → en: Envoyez-le-moi, Donne-la-leur. Moi and toi become m' and t' before en: Donnez-m'en. In the negative imperative, the normal order before the verb comes back: Ne me l'envoyez pas.",
+          "# Two pronouns together\nYou know the direct object pronouns {le}, {la}, {les}, the indirect pronouns {lui} and {leur}, the pronouns {me}, {te}, {nous}, {vous} (direct or indirect), and {y} and {en}. When a sentence replaces two nouns, both pronouns go before the verb in a fixed order.",
+          "# The fixed order\nThe order is: (1) {me}, {te}, {se}, {nous}, {vous} → (2) {le}, {la}, {les} → (3) {lui}, {leur} → (4) {y} → (5) {en}. So: {Elle me le donne}. {Je le lui donne}. {Je leur en parle}. {Il y en a}. {Me}, {te}, {nous}, {vous} never combine with {lui} or {leur}: say {Je vous présenterai à elle} (I'll introduce you to her).",
+          "# The third-person trap\nThe tricky point is the third person: {me}/{te}/{nous}/{vous} come before {le}/{la}/{les}, but {le}/{la}/{les} come before {lui}/{leur}. Memory aid: when both pronouns are third person, the direct one ({le}, {la}, {les}) comes first. {Il me l'envoie}, but {il le lui envoie}.",
+          "# Compound tenses and infinitives\nIn compound tenses, the pair goes before the auxiliary, and the negation surrounds the whole group: {Je le lui ai expliqué}, {Je ne le lui ai pas expliqué}. With a verb + infinitive, the pair goes before the infinitive: {Je vais vous l'envoyer}. A past participle with {avoir} agrees with a direct object pronoun placed before it: {La facture ? Je la leur ai envoyée}.",
+          "# Pronouns in the imperative\nIn the affirmative imperative, the pronouns follow the verb, joined by hyphens, in the order direct → indirect → {y} → {en}: {Envoyez-le-moi}, {Donne-la-leur}. {Moi} and {toi} become {m'} and {t'} before {en}: {Donnez-m'en}. In the negative imperative, the normal order before the verb comes back: {Ne me l'envoyez pas}.",
         ],
         table: {
           caption: "Order before the verb: me/te/se/nous/vous → le/la/les → lui/leur → y → en",
@@ -728,9 +728,9 @@ export const B2_UNITS: Unit[] = [
           { fr: "il y en a", en: "there is / there are some (of them)" },
         ],
         tips: [
-          "Third-person trap: *Je lui le donne → Je le lui donne. With two third-person pronouns, le/la/les comes first.",
-          "In the affirmative imperative, write Donne-le-moi, not *Donne-moi-le, which is heard in casual speech but is nonstandard: avoid it in writing.",
-          "In casual speech, le/la/les often disappears before lui/leur: « Le livre ? Je lui ai rendu hier » for Je le lui ai rendu hier. In a TCF text, write both pronouns. (With dire, je lui ai dit on its own is fine: dire can be used without an object.)",
+          "Third-person trap: *{!Je lui le donne} → {Je le lui donne}. With two third-person pronouns, {le}/{la}/{les} comes first.",
+          "In the affirmative imperative, write {Donne-le-moi}, not *{!Donne-moi-le}, which is heard in casual speech but is nonstandard: avoid it in writing.",
+          "In casual speech, {le}/{la}/{les} often disappears before {lui}/{leur}: « {Le livre ? Je lui ai rendu hier} » for {Je le lui ai rendu hier}. In a TCF text, write both pronouns. (With {dire}, {je lui ai dit} on its own is fine: {dire} can be used without an object.)",
         ],
         practice: [
           {
@@ -794,12 +794,12 @@ export const B2_UNITS: Unit[] = [
         summary:
           "Formal French often replaces a clause with a noun: les loyers augmentent → l'augmentation des loyers; dès qu'il est arrivé → dès son arrivée. Nouns from verbs often end in -tion/-sion, -ure, -ance/-ence (feminine) or -ment, -age (masculine); nouns from adjectives in -té/-ité, -esse, -eur (feminine). The subject of the verb becomes a de + noun complement and an adverb becomes an adjective.",
         explanation: [
-          "Nominalization means turning a verb or an adjective into a noun. Instead of « parce que les prix ont augmenté », formal French writes « en raison de l'augmentation des prix ». The sentence becomes shorter and more objective, which is why this style fills headlines, reports and argumentative essays.",
-          "Nouns made from verbs have typical endings, and the ending tells you the gender. Feminine: -tion / -sion / -ation (augmenter → l'augmentation, décider → la décision), -ure (fermer → la fermeture, ouvrir → l'ouverture), -ance / -ence (croître → la croissance). Masculine: -ment (développer → le développement, licencier → le licenciement), -age (recycler → le recyclage).",
-          "Some nouns come from the past participle, and they are usually feminine: arriver → l'arrivée, entrer → l'entrée, sortir → la sortie. Others come from the bare stem of the verb, and their gender must be checked: baisser → la baisse, hausser → la hausse, but reculer → le recul, refuser → le refus, retourner → le retour. Others must simply be learned: choisir → le choix, vendre → la vente, perdre → la perte, naître → la naissance.",
-          "Nouns made from adjectives are mostly feminine: -té / -ité (précaire → la précarité, rapide → la rapidité), -esse (faible → la faiblesse, jeune → la jeunesse), -eur (lent → la lenteur, long → la longueur).",
-          "The rest of the sentence changes too. The subject of the verb becomes a complement with de: les loyers augmentent → l'augmentation des loyers. An adverb becomes an adjective: augmenter rapidement → une augmentation rapide. A time clause becomes a preposition + noun: dès qu'il est arrivé → dès son arrivée; avant que la loi soit adoptée → avant l'adoption de la loi.",
-          "Use nominalization where it helps: the first sentence of TCF task 3 (Face à la hausse du coût de la vie…), titles, conclusions, formal letters. A text made only of nouns becomes heavy and hard to read, so keep active verbs in most sentences.",
+          "# Verbs and adjectives as nouns\nNominalization means turning a verb or an adjective into a noun. Instead of « {parce que les prix ont augmenté} », formal French writes « {en raison de l'augmentation des prix} ». The sentence becomes shorter and more objective, which is why this style fills headlines, reports and argumentative essays.",
+          "# Verb endings show gender\nNouns made from verbs have typical endings, and the ending tells you the gender. Feminine: {-tion} / {-sion} / {-ation} ({augmenter} → {l'augmentation}, {décider} → {la décision}), {-ure} ({fermer} → {la fermeture}, {ouvrir} → {l'ouverture}), {-ance} / {-ence} ({croître} → {la croissance}). Masculine: {-ment} ({développer} → {le développement}, {licencier} → {le licenciement}), {-age} ({recycler} → {le recyclage}).",
+          "# Participles, stems, irregulars\nSome nouns come from the past participle, and they are usually feminine: {arriver} → {l'arrivée}, {entrer} → {l'entrée}, {sortir} → {la sortie}. Others come from the bare stem of the verb, and their gender must be checked: {baisser} → {la baisse}, {hausser} → {la hausse}, but {reculer} → {le recul}, {refuser} → {le refus}, {retourner} → {le retour}. Others must simply be learned: {choisir} → {le choix}, {vendre} → {la vente}, {perdre} → {la perte}, {naître} → {la naissance}.",
+          "# Nouns from adjectives\nNouns made from adjectives are mostly feminine: {-té} / {-ité} ({précaire} → {la précarité}, {rapide} → {la rapidité}), {-esse} ({faible} → {la faiblesse}, {jeune} → {la jeunesse}), {-eur} ({lent} → {la lenteur}, {long} → {la longueur}).",
+          "# Reshaping the sentence\nThe rest of the sentence changes too. The subject of the verb becomes a complement with {de}: {les loyers augmentent} → {l'augmentation des loyers}. An adverb becomes an adjective: {augmenter rapidement} → {une augmentation rapide}. A time clause becomes a preposition + noun: {dès qu'il est arrivé} → {dès son arrivée}; {avant que la loi soit adoptée} → {avant l'adoption de la loi}.",
+          "# When to use it\nUse nominalization where it helps: the first sentence of TCF task 3 ({Face à la hausse du coût de la vie}…), titles, conclusions, formal letters. A text made only of nouns becomes heavy and hard to read, so keep active verbs in most sentences.",
         ],
         table: {
           caption: "Common nominalizations",
@@ -837,9 +837,9 @@ export const B2_UNITS: Unit[] = [
           { fr: "permettre (+ nom)", en: "to allow, to make possible" },
         ],
         tips: [
-          "Learn the gender with the ending: -tion, -sion, -ure, -ance, -ence, -té and -esse nouns are feminine; -ment and -age nouns are masculine. The main exceptions: la page, la plage, l'image, la cage, la nage, la rage (-age); l'été, le côté, le comité (-té); le silence (-ence).",
-          "Keep the de of the complement and contract it: les prix augmentent → l'augmentation des prix (de + les = des), not *l'augmentation les prix.",
-          "An adverb turns into an adjective that agrees with the new noun: baisser fortement → une forte baisse.",
+          "Learn the gender with the ending: {-tion}, {-sion}, {-ure}, {-ance}, {-ence}, {-té} and {-esse} nouns are feminine; {-ment} and {-age} nouns are masculine. The main exceptions: {la page}, {la plage}, {l'image}, {la cage}, {la nage}, {la rage} ({-age}); {l'été}, {le côté}, {le comité} ({-té}); {le silence} ({-ence}).",
+          "Keep the {de} of the complement and contract it: {les prix augmentent} → {l'augmentation des prix} ({de} + {les} = {des}), not *{!l'augmentation les prix}.",
+          "An adverb turns into an adjective that agrees with the new noun: {baisser fortement} → {une forte baisse}.",
         ],
         practice: [
           {

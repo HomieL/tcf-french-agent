@@ -1,6 +1,7 @@
 import { parseExerciseContent } from "@/lib/domain/exercise";
 import { normalizeAnswer } from "@/lib/domain/text";
 import { KNOWLEDGE_POINT_KEYS } from "@/lib/content/knowledge-points";
+import { richProblems } from "@/lib/content/rich-text";
 import { practiceToContent } from "./practice";
 import type { Unit } from "./types";
 
@@ -43,6 +44,8 @@ export function checkCurriculum(units: Unit[]): string[] {
       const minVocab = u.level === "A1" || u.level === "A2" ? 6 : 4;
       if (l.vocabulary.length < minVocab) problems.push(`${lat}: at least ${minVocab} vocabulary items at ${u.level}`);
       if (l.tips.length === 0) problems.push(`${lat}: at least one tip`);
+      l.explanation.forEach((p, i) => richProblems(p, { heading: true }).forEach((m) => problems.push(`${lat} explanation[${i}]: ${m}`)));
+      l.tips.forEach((t, i) => richProblems(t, { heading: false }).forEach((m) => problems.push(`${lat} tips[${i}]: ${m}`)));
       if (l.table) {
         const w = l.table.head.length;
         if (l.table.rows.some((r) => r.length !== w)) problems.push(`${lat}: table rows must have ${w} cells`);

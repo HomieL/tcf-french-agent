@@ -103,12 +103,15 @@ export interface Lesson {
    * point, whose summary lives in knowledge-points.ts.
    */
   summary?: string;
-  /** Short paragraphs in plain English. Beginners first: one idea per paragraph. */
+  /**
+   * Short paragraphs in plain English, one rule each. Each starts with a `# Title` line (the rule card's
+   * heading) and marks French with `{…}` (see `content/rich-text.ts`); `{fr} (meaning)` runs become a glossary.
+   */
   explanation: string[];
   table?: LessonTable;
   examples: LessonExample[];
   vocabulary: VocabItem[];
-  /** "Watch out" notes: frequent mistakes, false friends, Québec vs France usage. */
+  /** "Watch out" notes: frequent mistakes, false friends, Québec vs France usage. French marked with `{…}`. */
   tips: string[];
   practice: PracticeItem[];
 }

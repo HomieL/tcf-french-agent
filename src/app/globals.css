@@ -147,3 +147,21 @@ h3 {
 @utility kbd {
   @apply inline-flex h-6 min-w-6 items-center justify-center rounded-md border border-line bg-surface-2 px-1.5 text-xs font-semibold text-muted;
 }
+/* Small uppercase label above a title. */
+@utility eyebrow {
+  @apply text-xs font-semibold uppercase tracking-wider text-muted;
+}
+/* French inside English lesson prose: set apart by weight and colour, playable when a voice exists. */
+@utility fr-term {
+  @apply font-semibold text-accent-strong;
+}
+@utility fr-term-button {
+  @apply inline cursor-pointer rounded-sm text-left align-baseline underline decoration-accent/40 decoration-dotted decoration-2 underline-offset-4 transition-colors hover:bg-accent-soft hover:decoration-accent;
+  font: inherit;
+  font-weight: 600;
+  line-height: inherit;
+}
+/* A wrong form quoted as a warning: struck through in the mistake colour. */
+@utility fr-wrong {
+  @apply font-semibold text-bad line-through decoration-2;
+}

@@ -23,12 +23,12 @@ export const B1_UNITS: Unit[] = [
         category: "grammar",
         goal: "You can tell a past story, using the imparfait for the background and the passé composé for the events.",
         explanation: [
-          "Both tenses talk about the past. The choice does not depend on how long ago something happened, but on the role it plays in your story. The passé composé gives the events: what happened, then what happened next. The imparfait paints the scene: descriptions, circumstances, ongoing states, feelings and habits.",
-          "A quick test: if the sentence answers \"and then what happened?\", it is an event, so use the passé composé. If it answers \"what was the situation?\", it is background, so use the imparfait. Il neigeait (scene), le bus n'est pas arrivé (event), alors j'ai pris un taxi (event).",
-          "Interrupted actions: an action in progress (imparfait) is cut off by a sudden event (passé composé). Je préparais le repas quand le propriétaire a appelé. Quand or lorsque usually introduces the event; pendant que (while) introduces the action in progress. To stress that something was in progress, use être en train de in the imparfait: j'étais en train de travailler.",
-          "Habits and repeated actions in the past take the imparfait: d'habitude, je prenais le métro; chaque hiver, nous allions skier. A single occasion, or a counted number of times, takes the passé composé: ce matin-là, j'ai pris mon vélo; je suis allé trois fois à la clinique.",
-          "A closed period of time, presented as a finished block, takes the passé composé, even if it lasted years: nous avons habité à Winnipeg pendant trois ans (and then we moved). Use the imparfait only if that period is the background of another event: nous habitions à Winnipeg quand notre fille est née.",
-          "Some verbs of state change meaning slightly in the passé composé, because it marks a change at a precise moment: je savais (I knew) / j'ai su (I found out); j'avais peur (I was afraid) / j'ai eu peur (I got scared); je ne pouvais pas (I wasn't able to) / je n'ai pas pu (I didn't manage to, so it did not happen).",
+          "# Events versus scene\nBoth tenses talk about the past. The choice does not depend on how long ago something happened, but on the role it plays in your story. The passé composé gives the events: what happened, then what happened next. The imparfait paints the scene: descriptions, circumstances, ongoing states, feelings and habits.",
+          "# A quick test\nIf the sentence answers \"and then what happened?\", it is an event, so use the passé composé. If it answers \"what was the situation?\", it is background, so use the imparfait. {Il neigeait} (scene), {le bus n'est pas arrivé} (event), {alors j'ai pris un taxi} (event).",
+          "# Interrupted actions\nAn action in progress (imparfait) is cut off by a sudden event (passé composé). {Je préparais le repas quand le propriétaire a appelé.} {Quand} or {lorsque} usually introduces the event; {pendant que} (while) introduces the action in progress. To stress that something was in progress, use {être en train de} in the imparfait: {j'étais en train de travailler}.",
+          "# Habits and single occasions\nHabits and repeated actions in the past take the imparfait: {d'habitude, je prenais le métro}; {chaque hiver, nous allions skier}. A single occasion, or a counted number of times, takes the passé composé: {ce matin-là, j'ai pris mon vélo}; {je suis allé trois fois à la clinique}.",
+          "# Closed periods of time\nA closed period of time, presented as a finished block, takes the passé composé, even if it lasted years: {nous avons habité à Winnipeg pendant trois ans} (and then we moved). Use the imparfait only if that period is the background of another event: {nous habitions à Winnipeg quand notre fille est née}.",
+          "# Verbs that change meaning\nSome verbs of state change meaning slightly in the passé composé, because it marks a change at a precise moment: {je savais} (I knew) / {j'ai su} (I found out); {j'avais peur} (I was afraid) / {j'ai eu peur} (I got scared); {je ne pouvais pas} (I wasn't able to) / {je n'ai pas pu} (I didn't manage to, so it did not happen).",
         ],
         table: {
           caption: "Which past tense?",
@@ -60,9 +60,9 @@ export const B1_UNITS: Unit[] = [
           { fr: "être en train de + infinitive", en: "to be in the middle of doing something" },
         ],
         tips: [
-          "Do not choose the tense by length of time. J'ai vécu dix ans à Toronto is correct: the ten years are a closed block. Je vivais à Toronto is background: Je vivais à Toronto quand j'ai rencontré ma femme.",
-          "English \"would\" for past habits is the imparfait in French, not the conditional: Every summer we would go camping = Chaque été, nous faisions du camping.",
-          "For a scene, use il y avait (there was / there were): il y avait beaucoup de monde. Il y a eu is for an event that happened: il y a eu un accident sur l'autoroute.",
+          "Do not choose the tense by length of time. {J'ai vécu dix ans à Toronto} is correct: the ten years are a closed block. {Je vivais à Toronto} is background: {Je vivais à Toronto quand j'ai rencontré ma femme}.",
+          "English \"would\" for past habits is the imparfait in French, not the conditional: Every summer we would go camping = {Chaque été, nous faisions du camping}.",
+          "For a scene, use {il y avait} (there was / there were): {il y avait beaucoup de monde}. {Il y a eu} is for an event that happened: {il y a eu un accident sur l'autoroute}.",
         ],
         practice: [
           {
@@ -127,12 +127,12 @@ export const B1_UNITS: Unit[] = [
         category: "grammar",
         goal: "You can make past participles agree after être, and after avoir when the direct object comes before the verb.",
         explanation: [
-          "The past participle (arrivé, fini, écrit, pris) sometimes takes the same endings as an adjective: -e for feminine, -s for plural, -es for feminine plural. Most of the time you cannot hear it (arrivé and arrivée sound the same), but in writing it is checked, including in the TCF writing tasks. Participles ending in a consonant do change sound: écrit → écrite, pris → prise, fait → faite, ouvert → ouverte.",
-          "Rule 1, with être: the participle agrees with the subject, like an adjective after être. Elle est arrivée. Nous sommes partis. Les colis sont arrivés. When on means \"we\", the participle usually agrees with the people meant: on est rentrés tard (on est rentrées for a group of women). The plain form (on est rentré) is also accepted.",
-          "Rule 2, with avoir: the participle does not agree with the subject. Elle a mangé. Mes collègues ont travaillé. This is the default: when in doubt with avoir, write the plain form.",
-          "The one exception with avoir: the participle agrees with the direct object when that object comes before the verb. The direct object is the person or thing that receives the action directly, with no preposition (j'ai envoyé quoi ? la lettre). It comes before the verb in three cases: an object pronoun (La lettre ? Je l'ai envoyée.), the relative que (les documents que j'ai envoyés), and a question with quel or combien de (Quelles offres avez-vous reçues ?). If the object comes after the verb, there is no agreement: J'ai envoyé la lettre.",
-          "No agreement with en or with indirect objects (lui, leur, and nouns after à): Des factures ? J'en ai payé trois. Je leur ai parlé hier.",
-          "Reflexive verbs (se lever, s'inscrire) use être, and most of them agree with the subject: Elle s'est inscrite au cours. Ils se sont installés à Moncton. The main exception: when a direct object follows the verb, the participle stays plain: Elle s'est lavé les mains. It also stays plain when se means \"to each other\" with a verb built with à (parler à, téléphoner à): Ils se sont parlé hier.",
+          "# Endings like an adjective\nThe past participle ({arrivé}, {fini}, {écrit}, {pris}) sometimes takes the same endings as an adjective: {-e} for feminine, {-s} for plural, {-es} for feminine plural. Most of the time you cannot hear it ({arrivé} and {arrivée} sound the same), but in writing it is checked, including in the TCF writing tasks. Participles ending in a consonant do change sound: {écrit} → {écrite}, {pris} → {prise}, {fait} → {faite}, {ouvert} → {ouverte}.",
+          "# Être: agree with the subject\nRule 1, with {être}: the participle agrees with the subject, like an adjective after {être}. {Elle est arrivée.} {Nous sommes partis.} {Les colis sont arrivés.} When {on} means \"we\", the participle usually agrees with the people meant: {on est rentrés tard} ({on est rentrées} for a group of women). The plain form ({on est rentré}) is also accepted.",
+          "# Avoir: no agreement by default\nRule 2, with {avoir}: the participle does not agree with the subject. {Elle a mangé.} {Mes collègues ont travaillé.} This is the default: when in doubt with {avoir}, write the plain form.",
+          "# Direct object before the verb\nThe one exception with {avoir}: the participle agrees with the direct object when that object comes before the verb. The direct object is the person or thing that receives the action directly, with no preposition ({j'ai envoyé quoi ? la lettre}). It comes before the verb in three cases: an object pronoun ({La lettre ? Je l'ai envoyée.}), the relative {que} ({les documents que j'ai envoyés}), and a question with {quel} or {combien de} ({Quelles offres avez-vous reçues ?}). If the object comes after the verb, there is no agreement: {J'ai envoyé la lettre.}",
+          "# En and indirect objects\nNo agreement with {en} or with indirect objects ({lui}, {leur}, and nouns after {à}): {Des factures ? J'en ai payé trois.} {Je leur ai parlé hier.}",
+          "# Reflexive verbs\nReflexive verbs ({se lever}, {s'inscrire}) use {être}, and most of them agree with the subject: {Elle s'est inscrite au cours.} {Ils se sont installés à Moncton.} The main exception: when a direct object follows the verb, the participle stays plain: {Elle s'est lavé les mains.} It also stays plain when {se} means \"to each other\" with a verb built with {à} ({parler à}, {téléphoner à}): {Ils se sont parlé hier.}",
         ],
         table: {
           caption: "When does the participle agree?",
@@ -167,9 +167,9 @@ export const B1_UNITS: Unit[] = [
           { fr: "la clé", en: "key", note: "Also spelled la clef." },
         ],
         tips: [
-          "Agreement depends on the gender of the noun, so learn nouns with their article: la demande → je l'ai envoyée; le formulaire → je l'ai envoyé.",
-          "Never make the participle agree with the subject after avoir: « elle a mangée » is one of the most frequent mistakes. Elle a mangé.",
-          "Before a vowel, le and la both become l'. Look back to the noun to find the gender: La décision ? Je l'ai prise. Le rapport ? Je l'ai pris.",
+          "Agreement depends on the gender of the noun, so learn nouns with their article: {la demande} → {je l'ai envoyée}; {le formulaire} → {je l'ai envoyé}.",
+          "Never make the participle agree with the subject after {avoir}: « {!elle a mangée} » is one of the most frequent mistakes. {Elle a mangé.}",
+          "Before a vowel, {le} and {la} both become {l'}. Look back to the noun to find the gender: {La décision ? Je l'ai prise.} {Le rapport ? Je l'ai pris.}",
         ],
         practice: [
           {
@@ -235,11 +235,11 @@ export const B1_UNITS: Unit[] = [
         summary:
           "The plus-que-parfait (\"had done\") is the imparfait of avoir or être plus the past participle (j'avais fini, elle était partie), with the same choice of auxiliary and the same agreement rules as the passé composé. It marks an action that happened before another past moment in a story: Quand je suis arrivé, la réunion avait déjà commencé.",
         explanation: [
-          "When you tell a story in the past, you sometimes need to go further back: something had already happened before the main events. English uses \"had + participle\" (I had finished). French uses the plus-que-parfait.",
-          "Formation: the imparfait of avoir or être, plus the past participle. The auxiliary is the same as in the passé composé: j'ai mangé → j'avais mangé; elle est partie → elle était partie; nous nous sommes inscrits → nous nous étions inscrits. The agreement rules do not change either.",
-          "Use: in a story told with the passé composé and the imparfait, the plus-que-parfait marks the earlier step. Quand je suis arrivé au bureau, la réunion avait déjà commencé: the meeting started before you arrived. Compare: Quand je suis arrivé, la réunion a commencé: it started at that moment, once you were there.",
-          "It often explains a cause in the past: Je n'ai pas pu entrer : j'avais oublié mes clés. It also goes well with déjà, ne… pas encore and ne… jamais: Il n'avait jamais vu autant de neige avant de venir au Canada.",
-          "You will also meet it after a reporting verb in the past: Elle m'a dit qu'elle avait trouvé un appartement (she told me she had found an apartment). And in the fixed exclamation Si j'avais su ! (If only I had known!).",
+          "# Going further back\nWhen you tell a story in the past, you sometimes need to go further back: something had already happened before the main events. English uses \"had + participle\" (I had finished). French uses the plus-que-parfait.",
+          "# How to form it\nThe imparfait of {avoir} or {être}, plus the past participle. The auxiliary is the same as in the passé composé: {j'ai mangé} → {j'avais mangé}; {elle est partie} → {elle était partie}; {nous nous sommes inscrits} → {nous nous étions inscrits}. The agreement rules do not change either.",
+          "# Marking the earlier step\nIn a story told with the passé composé and the imparfait, the plus-que-parfait marks the earlier step. {Quand je suis arrivé au bureau, la réunion avait déjà commencé}: the meeting started before you arrived. Compare: {Quand je suis arrivé, la réunion a commencé}: it started at that moment, once you were there.",
+          "# Explaining a past cause\nIt often explains a cause in the past: {Je n'ai pas pu entrer : j'avais oublié mes clés.} It also goes well with {déjà}, {ne… pas encore} and {ne… jamais}: {Il n'avait jamais vu autant de neige avant de venir au Canada.}",
+          "# Reported speech and regrets\nYou will also meet it after a reporting verb in the past: {Elle m'a dit qu'elle avait trouvé un appartement} (she told me she had found an apartment). And in the fixed exclamation {Si j'avais su !} (If only I had known!).",
         ],
         table: {
           caption: "Formation: imparfait of avoir or être + past participle",
@@ -272,9 +272,9 @@ export const B1_UNITS: Unit[] = [
           { fr: "Si j'avais su !", en: "If only I had known!" },
         ],
         tips: [
-          "When the order matters, do not use the passé composé for the earlier action: « Quand je suis arrivé, le film a commencé » means it started when you arrived; « le film avait commencé » means it had already started.",
-          "Keep the auxiliary of the passé composé: je suis parti → j'étais parti, never « j'avais parti ».",
-          "English often drops the past perfect (I realized I forgot my keys). French keeps it: Je me suis rendu compte que j'avais oublié mes clés.",
+          "When the order matters, do not use the passé composé for the earlier action: « {Quand je suis arrivé, le film a commencé} » means it started when you arrived; « {le film avait commencé} » means it had already started.",
+          "Keep the auxiliary of the passé composé: {je suis parti} → {j'étais parti}, never « {!j'avais parti} ».",
+          "English often drops the past perfect (I realized I forgot my keys). French keeps it: {Je me suis rendu compte que j'avais oublié mes clés.}",
         ],
         practice: [
           {
@@ -354,11 +354,11 @@ export const B1_UNITS: Unit[] = [
         category: "grammar",
         goal: "You can make polite requests, express wishes and give advice with the conditional.",
         explanation: [
-          "The conditional is roughly English \"would\": I would like, it would be. At B1 it has four main jobs: being polite, saying what you wish, giving advice, and imagining (with si, in the next lesson).",
-          "Formation: the future stem plus the imparfait endings -ais, -ais, -ait, -ions, -iez, -aient. For regular verbs the stem is the infinitive, without the final -e of -re verbs: parler → je parlerais, finir → je finirais, prendre → je prendrais. Irregular verbs use the same stem as in the future: être → ser-, avoir → aur-, aller → ir-, faire → fer-, pouvoir → pourr-, vouloir → voudr-, devoir → devr-, venir → viendr-, falloir → il faudrait.",
-          "Politeness: the conditional softens a request. Je voudrais, j'aimerais, pourriez-vous… ?, auriez-vous… ?, ça vous dérangerait de… ? sound much more polite than je veux or pouvez-vous in a shop, an office or an email.",
-          "Wishes and advice: j'aimerais travailler en santé; je préférerais un appartement près du métro. To advise, use tu devrais / vous devriez, il faudrait, il vaudrait mieux, or à ta place / à votre place + conditional: À votre place, je demanderais une augmentation. On pourrait… makes a suggestion.",
-          "In the news, the conditional signals information that is not confirmed: Selon les premières informations, il y aurait trois blessés (three people are reportedly injured). The journalist is not taking responsibility for the fact.",
+          "# Four jobs of the conditional\nThe conditional is roughly English \"would\": I would like, it would be. At B1 it has four main jobs: being polite, saying what you wish, giving advice, and imagining (with {si}, in the next lesson).",
+          "# Future stem, imparfait endings\nThe future stem plus the imparfait endings {-ais}, {-ais}, {-ait}, {-ions}, {-iez}, {-aient}. For regular verbs the stem is the infinitive, without the final {-e} of {-re} verbs: {parler} → {je parlerais}, {finir} → {je finirais}, {prendre} → {je prendrais}. Irregular verbs use the same stem as in the future: {être} → {ser-}, {avoir} → {aur-}, {aller} → {ir-}, {faire} → {fer-}, {pouvoir} → {pourr-}, {vouloir} → {voudr-}, {devoir} → {devr-}, {venir} → {viendr-}, {falloir} → {il faudrait}.",
+          "# Polite requests\nThe conditional softens a request. {Je voudrais}, {j'aimerais}, {pourriez-vous… ?}, {auriez-vous… ?}, {ça vous dérangerait de… ?} sound much more polite than {je veux} or {pouvez-vous} in a shop, an office or an email.",
+          "# Wishes and advice\n{J'aimerais travailler en santé}; {je préférerais un appartement près du métro}. To advise, use {tu devrais} / {vous devriez}, {il faudrait}, {il vaudrait mieux}, or {à ta place} / {à votre place} + conditional: {À votre place, je demanderais une augmentation.} {On pourrait…} makes a suggestion.",
+          "# Unconfirmed news\nIn the news, the conditional signals information that is not confirmed: {Selon les premières informations, il y aurait trois blessés} (three people are reportedly injured). The journalist is not taking responsibility for the fact.",
         ],
         table: {
           caption: "Conditional stems and endings",
@@ -397,9 +397,9 @@ export const B1_UNITS: Unit[] = [
           { fr: "On pourrait…", en: "We could…" },
         ],
         tips: [
-          "J'aimerais (conditional, ends in -s) and j'aimerai (future) sound almost the same but mean different things: J'aimerais un reçu = I'd like a receipt. In writing, check for the final s.",
-          "Je pourrais (conditional: I could, I would be able to) is not je pouvais (imparfait: I was able to, I used to be able to). The conditional keeps the double r of the future stem.",
-          "Never use the conditional directly after si in a hypothesis: « si j'aurais » is wrong. The next lesson shows the right pattern.",
+          "{J'aimerais} (conditional, ends in -s) and {j'aimerai} (future) sound almost the same but mean different things: {J'aimerais un reçu} = I'd like a receipt. In writing, check for the final s.",
+          "{Je pourrais} (conditional: I could, I would be able to) is not {je pouvais} (imparfait: I was able to, I used to be able to). The conditional keeps the double r of the future stem.",
+          "Never use the conditional directly after {si} in a hypothesis: « {!si j'aurais} » is wrong. The next lesson shows the right pattern.",
         ],
         practice: [
           {
@@ -467,11 +467,11 @@ export const B1_UNITS: Unit[] = [
         category: "grammar",
         goal: "You can talk about real conditions and imaginary situations with si.",
         explanation: [
-          "Si (if) introduces a condition. The tense after si depends on how real the situation is. At B1 you need two patterns.",
-          "Real or likely condition: si + présent, then the futur in the main part of the sentence. S'il neige demain, l'école sera fermée. The main part can also be in the présent (a general rule) or the imperative (an instruction): Si vous êtes malade, restez à la maison.",
-          "Imaginary or unlikely situation, or one that is not true now: si + imparfait, then the conditionnel présent. Si j'avais une voiture, j'irais au travail en voiture (I don't have one). Si j'étais toi, je refuserais.",
-          "The golden rule: never put the futur or the conditional directly after si in these sentences. Not « si j'aurai », not « si j'aurais ». The future or conditional goes in the other half of the sentence.",
-          "The si part can come first or second: J'irais plus souvent au cinéma si les billets coûtaient moins cher. Put a comma after the si part when it comes first. Si + il becomes s'il, but si elle and si on keep the i.",
+          "# Conditions with si\n{Si} (if) introduces a condition. The tense after {si} depends on how real the situation is. At B1 you need two patterns.",
+          "# Real or likely conditions\n{Si} + présent, then the futur in the main part of the sentence. {S'il neige demain, l'école sera fermée.} The main part can also be in the présent (a general rule) or the imperative (an instruction): {Si vous êtes malade, restez à la maison.}",
+          "# Imaginary situations\nImaginary or unlikely situation, or one that is not true now: {si} + imparfait, then the conditionnel présent. {Si j'avais une voiture, j'irais au travail en voiture} (I don't have one). {Si j'étais toi, je refuserais.}",
+          "# The golden rule\nNever put the futur or the conditional directly after {si} in these sentences. Not « {!si j'aurai} », not « {!si j'aurais} ». The future or conditional goes in the other half of the sentence.",
+          "# Word order, comma, s'il\nThe {si} part can come first or second: {J'irais plus souvent au cinéma si les billets coûtaient moins cher.} Put a comma after the {si} part when it comes first. {Si} + {il} becomes {s'il}, but {si elle} and {si on} keep the i.",
         ],
         table: {
           caption: "The two main patterns",
@@ -503,10 +503,10 @@ export const B1_UNITS: Unit[] = [
           { fr: "gagner à la loterie", en: "to win the lottery" },
         ],
         tips: [
-          "The most frequent error is the conditional after si: « Si j'aurais le temps, je viendrais » → Si j'avais le temps, je viendrais.",
-          "Si + il → s'il, si + ils → s'ils, but si elle and si on do not change: s'il pleut, si elle vient, si on part.",
-          "Au cas où (in case) is the exception: it takes the conditional. Au cas où il y aurait une tempête, gardez de l'eau à la maison.",
-          "Et si on + imparfait makes a suggestion, with no second half: Et si on commandait une pizza ? (How about ordering a pizza?)",
+          "The most frequent error is the conditional after {si}: « {!Si j'aurais le temps, je viendrais} » → {Si j'avais le temps, je viendrais}.",
+          "{Si} + {il} → {s'il}, {si} + {ils} → {s'ils}, but {si elle} and {si on} do not change: {s'il pleut}, {si elle vient}, {si on part}.",
+          "{Au cas où} (in case) is the exception: it takes the conditional. {Au cas où il y aurait une tempête, gardez de l'eau à la maison.}",
+          "{Et si on} + imparfait makes a suggestion, with no second half: {Et si on commandait une pizza ?} (How about ordering a pizza?)",
         ],
         practice: [
           {
@@ -574,11 +574,11 @@ export const B1_UNITS: Unit[] = [
         category: "grammar",
         goal: "You can use the subjunctive after expressions of necessity, wish and emotion.",
         explanation: [
-          "The subjunctive is a verb mood: a set of forms used not to state facts, but to talk about what someone needs, wants or feels about an action. It almost always comes after que, in a second part of the sentence that has its own subject: Il faut que tu partes.",
-          "Formation for most verbs: take the ils form of the present, remove -ent, and add -e, -es, -e, -ions, -iez, -ent. Ils finissent → que je finisse; ils prennent → que je prenne. For nous and vous, the forms look like the imparfait: que nous prenions, que vous veniez. For -er verbs, je, tu, il and ils sound the same as in the present: que je parle.",
-          "A few common verbs are irregular and must be learned: être (que je sois, que nous soyons), avoir (que j'aie, qu'il ait, que nous ayons), aller (que j'aille, que nous allions), faire (que je fasse), pouvoir (que je puisse), savoir (que je sache), vouloir (que je veuille, que nous voulions).",
-          "The triggers at B1: necessity (il faut que, il est important que, il est nécessaire que), will and wishes (je veux que, je voudrais que, j'aimerais que, je souhaite que, je préfère que), and emotions (je suis content que, je regrette que, j'ai peur que, c'est dommage que). Doubt and some conjunctions (bien que, pour que, avant que) also take it; you will see them in the next lesson and at B2.",
-          "When both parts of the sentence have the same subject, use an infinitive instead of que + subjunctive: Je veux partir (not « je veux que je parte »); je suis contente de te voir. Il faut + infinitive gives a general obligation: il faut remplir le formulaire.",
+          "# What the subjunctive is\nThe subjunctive is a verb mood: a set of forms used not to state facts, but to talk about what someone needs, wants or feels about an action. It almost always comes after {que}, in a second part of the sentence that has its own subject: {Il faut que tu partes.}",
+          "# Formation for most verbs\nTake the {ils} form of the present, remove {-ent}, and add {-e}, {-es}, {-e}, {-ions}, {-iez}, {-ent}. {Ils finissent} → {que je finisse}; {ils prennent} → {que je prenne}. For {nous} and {vous}, the forms look like the imparfait: {que nous prenions}, {que vous veniez}. For {-er} verbs, {je}, {tu}, {il} and {ils} sound the same as in the present: {que je parle}.",
+          "# Irregular verbs\nA few common verbs are irregular and must be learned: {être (que je sois, que nous soyons)}, {avoir (que j'aie, qu'il ait, que nous ayons)}, {aller (que j'aille, que nous allions)}, {faire (que je fasse)}, {pouvoir (que je puisse)}, {savoir (que je sache)}, {vouloir (que je veuille, que nous voulions)}.",
+          "# Need, wishes and emotions\nThe triggers at B1: necessity ({il faut que}, {il est important que}, {il est nécessaire que}), will and wishes ({je veux que}, {je voudrais que}, {j'aimerais que}, {je souhaite que}, {je préfère que}), and emotions ({je suis content que}, {je regrette que}, {j'ai peur que}, {c'est dommage que}). Doubt and some conjunctions ({bien que}, {pour que}, {avant que}) also take it; you will see them in the next lesson and at B2.",
+          "# Same subject: the infinitive\nWhen both parts of the sentence have the same subject, use an infinitive instead of {que} + subjunctive: {Je veux partir} (not « {!je veux que je parte} »); {je suis contente de te voir}. {Il faut} + infinitive gives a general obligation: {il faut remplir le formulaire}.",
         ],
         table: {
           caption: "Present subjunctive of common verbs",
@@ -616,10 +616,10 @@ export const B1_UNITS: Unit[] = [
           { fr: "je regrette que", en: "I'm sorry that, I regret that" },
         ],
         tips: [
-          "Espérer is the trap: although it expresses a hope, it takes the indicative. J'espère que tu vas bien, not « que tu ailles bien ».",
-          "Same subject → infinitive: Je veux finir ce rapport, not « je veux que je finisse ce rapport ».",
-          "English uses an object + infinitive where French needs que + subjunctive: My boss wants me to stay = Mon patron veut que je reste (never « veut moi rester »).",
-          "In formal writing you may see a ne with no negative meaning after j'ai peur que: j'ai peur qu'il ne soit en retard. It is optional; it does not mean \"not\".",
+          "{Espérer} is the trap: although it expresses a hope, it takes the indicative. {J'espère que tu vas bien}, not « {!que tu ailles bien} ».",
+          "Same subject → infinitive: {Je veux finir ce rapport}, not « {!je veux que je finisse ce rapport} ».",
+          "English uses an object + infinitive where French needs {que} + subjunctive: My boss wants me to stay = {Mon patron veut que je reste} (never « {!veut moi rester} »).",
+          "In formal writing you may see a {ne} with no negative meaning after {j'ai peur que}: {j'ai peur qu'il ne soit en retard}. It is optional; it does not mean \"not\".",
         ],
         practice: [
           {
@@ -685,12 +685,12 @@ export const B1_UNITS: Unit[] = [
         summary:
           "Introduce an opinion with à mon avis, selon moi, pour moi, or je pense / je crois / je trouve que + indicative. In the negative (je ne pense pas que) and with doubt (je doute que, je ne suis pas sûr que), standard written French uses the subjunctive (the indicative is often heard in casual speech). Agree or disagree with je suis (tout à fait) d'accord / je ne suis pas d'accord (avec), and balance two sides with d'un côté… de l'autre or d'une part… d'autre part.",
         explanation: [
-          "In TCF speaking task 3 and writing task 3, you must give your opinion and defend it. A simple, clear pattern works well: an opinion phrase, a reason, then an example from real life.",
-          "Phrases with no que are followed by an ordinary sentence: à mon avis, selon moi, d'après moi, pour moi. À mon avis, le télétravail est une bonne solution. One opinion phrase per sentence is enough: « à mon avis, je pense que… » says the same thing twice.",
-          "Opinion verbs in the affirmative take the indicative, because you present the idea as true: je pense que, je crois que, je trouve que, je suis sûr(e) que, il me semble que. Je pense que les loyers sont trop élevés. Je crois que la ville devrait investir dans le transport en commun.",
-          "In the negative, the idea becomes uncertain, and standard written French uses the subjunctive: Je ne pense pas que ce soit une bonne idée. Je ne crois pas qu'il puisse venir. Doubt works the same way: je doute que, je ne suis pas sûr(e) que + subjunctive. In casual speech you will also hear the indicative (je ne pense pas que c'est…), but in the exam and in writing, use the subjunctive. In formal questions with inversion you may also see it: Pensez-vous que ce soit utile ?",
-          "To react to someone else: je suis d'accord avec vous, je suis tout à fait d'accord, vous avez raison; or je ne suis pas (du tout) d'accord, je ne partage pas cet avis. Disagreeing politely is normal in Canadian workplaces and in the exam: acknowledge the other view, then give yours.",
-          "To weigh two sides: d'un côté… de l'autre (côté)…, or more formally d'une part… d'autre part… Then conclude with your position: en somme, pour conclure, je pense que…",
+          "# Opinion, reason, example\nIn TCF speaking task 3 and writing task 3, you must give your opinion and defend it. A simple, clear pattern works well: an opinion phrase, a reason, then an example from real life.",
+          "# Phrases without que\nPhrases with no {que} are followed by an ordinary sentence: {à mon avis}, {selon moi}, {d'après moi}, {pour moi}. {À mon avis, le télétravail est une bonne solution.} One opinion phrase per sentence is enough: « {à mon avis, je pense que…} » says the same thing twice.",
+          "# Affirmative: the indicative\nOpinion verbs in the affirmative take the indicative, because you present the idea as true: {je pense que}, {je crois que}, {je trouve que}, {je suis sûr(e) que}, {il me semble que}. {Je pense que les loyers sont trop élevés.} {Je crois que la ville devrait investir dans le transport en commun.}",
+          "# Negative or doubt: subjunctive\nIn the negative, the idea becomes uncertain, and standard written French uses the subjunctive: {Je ne pense pas que ce soit une bonne idée.} {Je ne crois pas qu'il puisse venir.} Doubt works the same way: {je doute que}, {je ne suis pas sûr(e) que} + subjunctive. In casual speech you will also hear the indicative ({je ne pense pas que c'est…}), but in the exam and in writing, use the subjunctive. In formal questions with inversion you may also see it: {Pensez-vous que ce soit utile ?}",
+          "# Agreeing and disagreeing\nTo react to someone else: {je suis d'accord avec vous}, {je suis tout à fait d'accord}, {vous avez raison}; or {je ne suis pas (du tout) d'accord}, {je ne partage pas cet avis}. Disagreeing politely is normal in Canadian workplaces and in the exam: acknowledge the other view, then give yours.",
+          "# Weighing two sides\nTo weigh two sides: {d'un côté… de l'autre (côté)…}, or more formally {d'une part… d'autre part…} Then conclude with your position: {en somme}, {pour conclure}, {je pense que…}",
         ],
         table: {
           caption: "Opinion phrases and the mood that follows",
@@ -725,9 +725,9 @@ export const B1_UNITS: Unit[] = [
           { fr: "en somme", en: "all in all, in short" },
         ],
         tips: [
-          "« Dans mon opinion » is a word-for-word copy of English: say à mon avis or selon moi.",
-          "No subjunctive after an affirmative opinion verb: « Je pense que ce soit utile » is wrong → Je pense que c'est utile. The subjunctive comes with the negative: Je ne pense pas que ce soit utile.",
-          "Être d'accord uses être: je suis d'accord, never « j'ai d'accord ». Avoir raison uses avoir: tu as raison, never « tu es raison ».",
+          "« {!Dans mon opinion} » is a word-for-word copy of English: say {à mon avis} or {selon moi}.",
+          "No subjunctive after an affirmative opinion verb: « {!Je pense que ce soit utile} » is wrong → {Je pense que c'est utile}. The subjunctive comes with the negative: {Je ne pense pas que ce soit utile}.",
+          "{Être d'accord} uses {être}: {je suis d'accord}, never « {!j'ai d'accord} ». {Avoir raison} uses {avoir}: {tu as raison}, never « {!tu es raison} ».",
         ],
         practice: [
           {
@@ -807,12 +807,12 @@ export const B1_UNITS: Unit[] = [
         category: "grammar",
         goal: "You can join two sentences with qui, que, dont and où to give details about a person, a thing, a place or a time.",
         explanation: [
-          "A relative pronoun joins two sentences that share a noun, so you don't repeat it. J'ai un collègue. Ce collègue parle cinq langues. → J'ai un collègue qui parle cinq langues. The choice of pronoun depends on the role the noun plays in the second sentence.",
-          "Qui is the subject of the next verb: it does the action (who, which, that). It is usually followed directly by a verb, or by an object pronoun and a verb: la femme qui m'a appelé. Qui never drops its i: l'homme qui est arrivé.",
-          "Que is the direct object: the next verb already has its own subject. Le logement que nous avons visité (nous is the subject; we visited the apartment). Que becomes qu' before a vowel: l'offre qu'elle a reçue. Remember the previous lessons: avoir + que before it → the participle agrees.",
-          "Dont replaces de + noun. Use it with verbs and expressions built with de: parler de, avoir besoin de, se souvenir de, s'occuper de, être fier de. Le document dont j'ai besoin (j'ai besoin du document). It also means \"whose\": la candidate dont le CV est sur la table.",
-          "Où refers to a place or a time: la ville où j'habite, le jour où je suis arrivé. After a word of time (le jour, le moment, l'année), French uses où where English uses \"when\".",
-          "How to choose: look at what follows. A verb → qui. A subject + verb → que, dont or où. Then check the verb: does it take de (dont)? Is it a place or a time (où)? Otherwise, it is a direct object (que).",
+          "# Joining two sentences\nA relative pronoun joins two sentences that share a noun, so you don't repeat it. {J'ai un collègue.} {Ce collègue parle cinq langues.} → {J'ai un collègue qui parle cinq langues.} The choice of pronoun depends on the role the noun plays in the second sentence.",
+          "# Qui, the subject\n{Qui} is the subject of the next verb: it does the action (who, which, that). It is usually followed directly by a verb, or by an object pronoun and a verb: {la femme qui m'a appelé}. {Qui} never drops its i: {l'homme qui est arrivé}.",
+          "# Que, the direct object\n{Que} is the direct object: the next verb already has its own subject. {Le logement que nous avons visité} ({nous} is the subject; we visited the apartment). {Que} becomes {qu'} before a vowel: {l'offre qu'elle a reçue}. Remember the previous lessons: {avoir} + {que} before it → the participle agrees.",
+          "# Dont, for de + noun\n{Dont} replaces {de} + noun. Use it with verbs and expressions built with {de}: {parler de}, {avoir besoin de}, {se souvenir de}, {s'occuper de}, {être fier de}. {Le document dont j'ai besoin} ({j'ai besoin du document}). It also means \"whose\": {la candidate dont le CV est sur la table}.",
+          "# Où, for place and time\n{Où} refers to a place or a time: {la ville où j'habite}, {le jour où je suis arrivé}. After a word of time ({le jour}, {le moment}, {l'année}), French uses {où} where English uses \"when\".",
+          "# How to choose\nLook at what follows. A verb → {qui}. A subject + verb → {que}, {dont} or {où}. Then check the verb: does it take {de} ({dont})? Is it a place or a time ({où})? Otherwise, it is a direct object ({que}).",
         ],
         table: {
           caption: "Choosing the relative pronoun",
@@ -844,10 +844,10 @@ export const B1_UNITS: Unit[] = [
           { fr: "se servir de", en: "to use" },
         ],
         tips: [
-          "After le jour, le moment or l'année, use où, not quand: le jour où je suis arrivé.",
-          "English often drops the relative (the house we bought); French never does: la maison que nous avons achetée.",
-          "With dont, don't repeat the de part: le document dont j'ai besoin (not « dont j'en ai besoin »); la candidate dont le CV… (not « dont son CV »).",
-          "Que becomes qu' before a vowel, but qui never does: l'homme qui est arrivé, la femme qu'il a aidée.",
+          "After {le jour}, {le moment} or {l'année}, use {où}, not {quand}: {le jour où je suis arrivé}.",
+          "English often drops the relative (the house we bought); French never does: {la maison que nous avons achetée}.",
+          "With {dont}, don't repeat the {de} part: {le document dont j'ai besoin} (not « {!dont j'en ai besoin} »); {la candidate dont le CV…} (not « {!dont son CV} »).",
+          "{Que} becomes {qu'} before a vowel, but {qui} never does: {l'homme qui est arrivé}, {la femme qu'il a aidée}.",
         ],
         practice: [
           {
@@ -911,12 +911,12 @@ export const B1_UNITS: Unit[] = [
         category: "discourse",
         goal: "You can link the ideas of an argument with connectors of cause, consequence, opposition and addition.",
         explanation: [
-          "At A2 you used et, mais, parce que and donc. At B1, and in TCF writing task 3, examiners look for a wider and accurate range of connectors: words that show how two ideas are related.",
-          "Cause: parce que answers pourquoi; car is more formal and never starts a sentence; puisque (since) gives a cause the listener already knows; comme (as) starts the sentence. Grâce à + noun gives a positive cause (thanks to), à cause de + noun a negative one (because of).",
-          "Consequence: donc, alors (more spoken), c'est pourquoi, par conséquent (formal). Le métro était en panne ; par conséquent, beaucoup d'employés sont arrivés en retard.",
-          "Opposition: mais, cependant, toutefois (both formal \"however\"), pourtant (and yet: the result is surprising), en revanche (on the other hand: two facts in contrast). Par contre means the same as en revanche and is very common in speech. Other ways to concede, such as bien que and malgré, come at B2.",
-          "Addition: de plus, en outre (formal), par ailleurs (besides, also), en plus (spoken). Le quartier est calme ; de plus, il y a une école à côté.",
-          "Punctuation: connectors such as cependant, pourtant, de plus and par conséquent often start a new sentence or follow a semicolon, and are followed by a comma. Grâce à and à cause de are followed by a noun, not a full clause: à cause de la neige, but parce qu'il neige.",
+          "# A wider range of connectors\nAt A2 you used {et}, {mais}, {parce que} and {donc}. At B1, and in TCF writing task 3, examiners look for a wider and accurate range of connectors: words that show how two ideas are related.",
+          "# Giving a cause\n{Parce que} answers {pourquoi}; {car} is more formal and never starts a sentence; {puisque} (since) gives a cause the listener already knows; {comme} (as) starts the sentence. {Grâce à} + noun gives a positive cause (thanks to), {à cause de} + noun a negative one (because of).",
+          "# Showing a consequence\n{Donc}, {alors} (more spoken), {c'est pourquoi}, {par conséquent} (formal). {Le métro était en panne ; par conséquent, beaucoup d'employés sont arrivés en retard.}",
+          "# Opposition and contrast\n{Mais}, {cependant}, {toutefois} (both formal \"however\"), {pourtant} (and yet: the result is surprising), {en revanche} (on the other hand: two facts in contrast). {Par contre} means the same as {en revanche} and is very common in speech. Other ways to concede, such as {bien que} and {malgré}, come at B2.",
+          "# Adding an argument\n{De plus}, {en outre} (formal), {par ailleurs} (besides, also), {en plus} (spoken). {Le quartier est calme ; de plus, il y a une école à côté.}",
+          "# Punctuation and what follows\nConnectors such as {cependant}, {pourtant}, {de plus} and {par conséquent} often start a new sentence or follow a semicolon, and are followed by a comma. {Grâce à} and {à cause de} are followed by a noun, not a full clause: {à cause de la neige}, but {parce qu'il neige}.",
         ],
         table: {
           caption: "Connectors by relation",
@@ -950,10 +950,10 @@ export const B1_UNITS: Unit[] = [
           { fr: "de plus / en outre", en: "moreover, in addition" },
         ],
         tips: [
-          "À cause de and grâce à take a noun: à cause de la grève. Before a full clause (subject + verb), use parce que: parce qu'il y a une grève.",
-          "Car cannot start a sentence or answer a question. « Pourquoi ? — Parce que… », never « Car… ».",
-          "Grâce à is only for good results. For a bad result, use à cause de: à cause du verglas, j'ai glissé.",
-          "Don't repeat donc in every sentence: vary with c'est pourquoi, par conséquent or alors.",
+          "{À cause de} and {grâce à} take a noun: {à cause de la grève}. Before a full clause (subject + verb), use {parce que}: {parce qu'il y a une grève}.",
+          "{Car} cannot start a sentence or answer a question. « {Pourquoi ?} — {Parce que…} », never « {!Car…} ».",
+          "{Grâce à} is only for good results. For a bad result, use {à cause de}: {à cause du verglas, j'ai glissé}.",
+          "Don't repeat {donc} in every sentence: vary with {c'est pourquoi}, {par conséquent} or {alors}.",
         ],
         practice: [
           {
@@ -1019,12 +1019,12 @@ export const B1_UNITS: Unit[] = [
         summary:
           "Report statements with dire que + clause (il dit qu'il est malade), yes/no questions with demander si (elle demande si tu viens), and questions with a question word by keeping the word and using normal word order (il veut savoir où vous habitez); qu'est-ce que becomes ce que and qu'est-ce qui becomes ce qui. With a present-tense reporting verb the tenses do not change, but pronouns and possessives change to fit the new speaker; orders become dire de + infinitive.",
         explanation: [
-          "Reported (indirect) speech tells what someone said without quoting their exact words. Direct: Le propriétaire dit : « Le chauffage est réparé. » Reported: Le propriétaire dit que le chauffage est réparé. The quotation marks disappear and a linking word joins the two parts.",
-          "Statements: dire que, expliquer que, répondre que, annoncer que + a full sentence. Que becomes qu' before a vowel, and it can never be dropped, unlike English \"that\": Elle dit qu'elle arrive.",
-          "Yes/no questions: demander si. There is no inversion, no est-ce que and no question mark: Il demande si le poste est encore disponible. Si becomes s' only before il and ils: il demande s'il peut partir.",
-          "Questions with a question word: keep où, quand, comment, pourquoi, combien or quel, and use the normal order subject + verb: Elle veut savoir où vous habitez (not « où habitez-vous »). Qu'est-ce que becomes ce que, and qu'est-ce qui becomes ce qui: Il demande ce que tu veux. Elle demande ce qui se passe.",
-          "Pronouns and possessives change to fit who is speaking: Marc : « Je cherche mon badge. » → Marc dit qu'il cherche son badge. Elle me dit : « Vous pouvez partir. » → Elle me dit que je peux partir. Orders become dire de + infinitive: Le médecin me dit : « Reposez-vous. » → Le médecin me dit de me reposer.",
-          "With a reporting verb in the present (il dit, elle demande), the tenses stay as they were. When the reporting verb is in the past (il a dit, elle a demandé), the tenses usually move one step back: présent → imparfait, passé composé → plus-que-parfait, futur → conditionnel. « Je cherche un emploi » → Hier, Sophie m'a dit qu'elle cherchait un emploi.",
+          "# Direct and reported speech\nReported (indirect) speech tells what someone said without quoting their exact words. Direct: {Le propriétaire dit : « Le chauffage est réparé. »} Reported: {Le propriétaire dit que le chauffage est réparé.} The quotation marks disappear and a linking word joins the two parts.",
+          "# Reporting statements\n{Dire que}, {expliquer que}, {répondre que}, {annoncer que} + a full sentence. {Que} becomes {qu'} before a vowel, and it can never be dropped, unlike English \"that\": {Elle dit qu'elle arrive.}",
+          "# Yes/no questions\n{Demander si}. There is no inversion, no {est-ce que} and no question mark: {Il demande si le poste est encore disponible.} {Si} becomes {s'} only before {il} and {ils}: {il demande s'il peut partir}.",
+          "# Questions with a question word\nKeep {où}, {quand}, {comment}, {pourquoi}, {combien} or {quel}, and use the normal order subject + verb: {Elle veut savoir où vous habitez} (not « {!où habitez-vous} »). {Qu'est-ce que} becomes {ce que}, and {qu'est-ce qui} becomes {ce qui}: {Il demande ce que tu veux.} {Elle demande ce qui se passe.}",
+          "# Pronouns, possessives and orders\nPronouns and possessives change to fit who is speaking: {Marc} : « {Je cherche mon badge.} » → {Marc dit qu'il cherche son badge.} {Elle me dit : « Vous pouvez partir. »} → {Elle me dit que je peux partir.} Orders become {dire de} + infinitive: {Le médecin me dit : « Reposez-vous. »} → {Le médecin me dit de me reposer.}",
+          "# Reporting verbs in the past\nWith a reporting verb in the present ({il dit}, {elle demande}), the tenses stay as they were. When the reporting verb is in the past ({il a dit}, {elle a demandé}), the tenses usually move one step back: présent → imparfait, passé composé → plus-que-parfait, futur → conditionnel. « {Je cherche un emploi} » → {Hier, Sophie m'a dit qu'elle cherchait un emploi.}",
         ],
         table: {
           caption: "From direct to reported speech (reporting verb in the present)",
@@ -1058,10 +1058,10 @@ export const B1_UNITS: Unit[] = [
           { fr: "dire à quelqu'un de + infinitive", en: "to tell someone to do something" },
         ],
         tips: [
-          "Don't keep the question word order: « Il demande où habitez-vous » → Il demande où vous habitez.",
-          "Qu'est-ce que becomes ce que: « Il demande qu'est-ce que tu veux » → Il demande ce que tu veux.",
-          "Si becomes s' only before il and ils: s'il, s'ils; but si elle, si on.",
-          "Never drop que, even where English drops \"that\": He says he is sick = Il dit qu'il est malade.",
+          "Don't keep the question word order: « {!Il demande où habitez-vous} » → {Il demande où vous habitez}.",
+          "{Qu'est-ce que} becomes {ce que}: « {!Il demande qu'est-ce que tu veux} » → {Il demande ce que tu veux}.",
+          "{Si} becomes {s'} only before {il} and {ils}: {s'il}, {s'ils}; but {si elle}, {si on}.",
+          "Never drop {que}, even where English drops \"that\": He says he is sick = {Il dit qu'il est malade}.",
         ],
         practice: [
           {
@@ -1127,12 +1127,12 @@ export const B1_UNITS: Unit[] = [
         summary:
           "The gérondif is en + the present participle: the nous form of the present without -ons, plus -ant (en parlant, en finissant, en prenant); the irregular forms are en étant, en ayant, en sachant. Its subject is always the subject of the main verb. It expresses simultaneity (en conduisant), manner or means (en regardant des séries) and condition (en partant tôt, vous éviterez la circulation).",
         explanation: [
-          "The gérondif is en + a verb form ending in -ant. It usually matches English \"while / by / when + -ing\": en travaillant = while working, or by working.",
-          "Formation: take the nous form of the present, remove -ons and add -ant. Nous parlons → en parlant; nous finissons → en finissant; nous prenons → en prenant; nous faisons → en faisant. Spelling changes stay: nous mangeons → en mangeant, nous commençons → en commençant. Only three verbs are irregular: être → en étant, avoir → en ayant, savoir → en sachant.",
-          "Use 1, at the same time: two actions done by the same person at the same moment. J'écoute la radio en conduisant. Tout en + -ant stresses that the two things happen together, sometimes with a contrast: Elle travaille à temps plein tout en suivant des cours.",
-          "Use 2, manner or means: how is it done? Il a appris le français en regardant des séries. On économise en cuisinant à la maison.",
-          "Use 3, condition: en + -ant can replace si + présent. En partant à 7 h, vous éviterez la circulation (= si vous partez à 7 h).",
-          "The same-subject rule: the person doing the -ant action must be the subject of the main verb. « En arrivant au bureau, le patron m'a appelé » means the boss was the one arriving. If the subjects are different, use quand: Quand je suis arrivé au bureau, le patron m'a appelé.",
+          "# What the gérondif is\nThe gérondif is {en} + a verb form ending in {-ant}. It usually matches English \"while / by / when + -ing\": {en travaillant} = while working, or by working.",
+          "# How to form it\nTake the {nous} form of the present, remove {-ons} and add {-ant}. {Nous parlons} → {en parlant}; {nous finissons} → {en finissant}; {nous prenons} → {en prenant}; {nous faisons} → {en faisant}. Spelling changes stay: {nous mangeons} → {en mangeant}, {nous commençons} → {en commençant}. Only three verbs are irregular: {être} → {en étant}, {avoir} → {en ayant}, {savoir} → {en sachant}.",
+          "# At the same time\nTwo actions done by the same person at the same moment. {J'écoute la radio en conduisant.} {Tout en} + {-ant} stresses that the two things happen together, sometimes with a contrast: {Elle travaille à temps plein tout en suivant des cours.}",
+          "# Manner or means\nHow is it done? {Il a appris le français en regardant des séries.} {On économise en cuisinant à la maison.}",
+          "# Expressing a condition\n{En} + {-ant} can replace {si} + présent. {En partant à 7 h, vous éviterez la circulation} (= {si vous partez à 7 h}).",
+          "# The same-subject rule\nThe person doing the {-ant} action must be the subject of the main verb. « {En arrivant au bureau, le patron m'a appelé} » means the boss was the one arriving. If the subjects are different, use {quand}: {Quand je suis arrivé au bureau, le patron m'a appelé.}",
         ],
         table: {
           caption: "Forming the gérondif",
@@ -1169,10 +1169,10 @@ export const B1_UNITS: Unit[] = [
           { fr: "déneiger", en: "to clear snow, to shovel", note: "Québec: déneiger son entrée = to clear one's driveway." },
         ],
         tips: [
-          "The gérondif never follows a verb like aimer, adorer or commencer: I like cooking = j'aime cuisiner, not « j'aime en cuisinant ».",
-          "French has no « je suis + -ant » tense: I'm working = je travaille (or je suis en train de travailler).",
-          "Check the subject: « En sortant du métro, la pluie a commencé » says the rain left the metro. Write: Quand je suis sorti du métro, il a commencé à pleuvoir.",
-          "Without en, the -ant form is mostly written style. You will see it in job ads: candidats ayant de l'expérience = candidates who have experience.",
+          "The gérondif never follows a verb like {aimer}, {adorer} or {commencer}: I like cooking = {j'aime cuisiner}, not « {!j'aime en cuisinant} ».",
+          "French has no « {je suis} + {-ant} » tense: I'm working = {je travaille} (or {je suis en train de travailler}).",
+          "Check the subject: « {!En sortant du métro, la pluie a commencé} » says the rain left the metro. Write: {Quand je suis sorti du métro, il a commencé à pleuvoir.}",
+          "Without {en}, the {-ant} form is mostly written style. You will see it in job ads: {candidats ayant de l'expérience} = candidates who have experience.",
         ],
         practice: [
           {

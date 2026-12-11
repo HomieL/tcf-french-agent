@@ -24,11 +24,11 @@ export const A1_PART2: Unit[] = [
         summary:
           "Aller (to go) and venir (to come) are irregular: je vais, tu vas, il va, nous allons, vous allez, ils vont; je viens, tu viens, il vient, nous venons, vous venez, ils viennent. À and de merge with le and les: à + le = au, à + les = aux, de + le = du, de + les = des; à la, à l', de la, de l' do not change.",
         explanation: [
-          "Aller means to go. It is irregular, so its forms must be memorized, but you will use them every day. Put à (to, at) before the place: je vais à la pharmacie (I'm going to the pharmacy).",
-          "Venir means to come. Put de (from) before the place: je viens de la banque (I'm coming from the bank). Before a vowel, de becomes d': je viens d'Ottawa.",
-          "À and de merge with le and les. À + le becomes au, and à + les becomes aux: je vais au travail, je vais aux toilettes. De + le becomes du, and de + les becomes des: je viens du bureau. With la and l', nothing changes: à la gare, à l'école, de la gare, de l'hôpital.",
-          "To go to a person's place, use chez + the person, not à: je vais chez le médecin (to the doctor's), je vais chez Marie (to Marie's place). Chez moi means at my place, at home.",
-          "You already know one use of aller: Comment allez-vous ? and Ça va ? ask how someone is. They come from the same verb.",
+          "# Aller and à\n{Aller} means to go. It is irregular, so its forms must be memorized, but you will use them every day. Put {à} (to, at) before the place: {je vais à la pharmacie} (I'm going to the pharmacy).",
+          "# Venir and de\n{Venir} means to come. Put {de} (from) before the place: {je viens de la banque} (I'm coming from the bank). Before a vowel, {de} becomes {d'}: {je viens d'Ottawa}.",
+          "# Au, aux, du, des\n{À} and {de} merge with {le} and {les}. {À} + {le} becomes {au}, and {à} + {les} becomes {aux}: {je vais au travail}, {je vais aux toilettes}. {De} + {le} becomes {du}, and {de} + {les} becomes {des}: {je viens du bureau}. With {la} and {l'}, nothing changes: {à la gare}, {à l'école}, {de la gare}, {de l'hôpital}.",
+          "# Chez for people\nTo go to a person's place, use {chez} + the person, not {à}: {je vais chez le médecin} (to the doctor's), {je vais chez Marie} (to Marie's place). {Chez moi} means at my place, at home.",
+          "# Ça va comes from aller\nYou already know one use of {aller}: {Comment allez-vous ?} and {Ça va ?} ask how someone is. They come from the same verb.",
         ],
         table: {
           caption: "aller and venir in the present",
@@ -67,9 +67,9 @@ export const A1_PART2: Unit[] = [
           { fr: "à pied", en: "on foot" },
         ],
         tips: [
-          "Before a noun, never write « à le » or « de le »: they always become au and du. « Je vais à le parc » is wrong; say « Je vais au parc ». À les and de les become aux and des.",
-          "With transport, use en for vehicles you ride inside (en autobus, en métro, en voiture) and à for à pied (on foot) and à vélo (by bike).",
-          "Je viens de has a second meaning that you will meet in unit 7: with an infinitive, it means I have just (je viens d'arriver = I have just arrived).",
+          "Before a noun, never write « {!à le} » or « {!de le} »: they always become {au} and {du}. « {!Je vais à le parc} » is wrong; say « {Je vais au parc} ». {À les} and {de les} become {aux} and {des}.",
+          "With transport, use {en} for vehicles you ride inside ({en autobus}, {en métro}, {en voiture}) and {à} for {à pied} (on foot) and {à vélo} (by bike).",
+          "{Je viens de} has a second meaning that you will meet in unit 7: with an infinitive, it means I have just ({je viens d'arriver} = I have just arrived).",
         ],
         practice: [
           {
@@ -132,11 +132,11 @@ export const A1_PART2: Unit[] = [
         category: "grammar",
         goal: "You can say in which city, province and country you live, where you are going and where you come from.",
         explanation: [
-          "Before a city, use à: j'habite à Montréal, je vais à Vancouver. City names usually have no article.",
-          "Countries have a gender, like all nouns. Most countries that end in -e are feminine: la France, la Chine, l'Inde, la Belgique. Most others are masculine: le Canada, le Maroc, le Brésil, le Japon. A few exceptions end in -e but are masculine: le Mexique, le Cambodge. Some countries are plural: les États-Unis, les Philippines.",
-          "To say in or to a country, use en + a feminine country (en France, en Chine), au + a masculine country (au Canada, au Maroc), aux + a plural country (aux États-Unis, aux Philippines). A masculine country that starts with a vowel also takes en: en Iran, en Afghanistan.",
-          "To say from, use de + a city (je viens de Toronto, d'Ottawa), de / d' with no article + a feminine country (de France, d'Algérie), du + a masculine country (du Canada, du Mexique) and des + a plural country (des États-Unis).",
-          "To say in or to a province, the same rules apply: au Québec, au Manitoba, au Nouveau-Brunswick (masculine); en Colombie-Britannique, en Nouvelle-Écosse, en Alberta (feminine); en Ontario (masculine, but it starts with a vowel).",
+          "# Cities take à\nBefore a city, use {à}: {j'habite à Montréal}, {je vais à Vancouver}. City names usually have no article.",
+          "# Countries have a gender\nCountries have a gender, like all nouns. Most countries that end in {-e} are feminine: {la France}, {la Chine}, {l'Inde}, {la Belgique}. Most others are masculine: {le Canada}, {le Maroc}, {le Brésil}, {le Japon}. A few exceptions end in {-e} but are masculine: {le Mexique}, {le Cambodge}. Some countries are plural: {les États-Unis}, {les Philippines}.",
+          "# In or to a country\nTo say in or to a country, use {en} + a feminine country ({en France}, {en Chine}), {au} + a masculine country ({au Canada}, {au Maroc}), {aux} + a plural country ({aux États-Unis}, {aux Philippines}). A masculine country that starts with a vowel also takes {en}: {en Iran}, {en Afghanistan}.",
+          "# Saying where you are from\nTo say from, use {de} + a city ({je viens de Toronto}, {d'Ottawa}), {de} / {d'} with no article + a feminine country ({de France}, {d'Algérie}), {du} + a masculine country ({du Canada}, {du Mexique}) and {des} + a plural country ({des États-Unis}).",
+          "# Provinces follow the same rules\nTo say in or to a province, the same rules apply: {au Québec}, {au Manitoba}, {au Nouveau-Brunswick} (masculine); {en Colombie-Britannique}, {en Nouvelle-Écosse}, {en Alberta} (feminine); {en Ontario} (masculine, but it starts with a vowel).",
         ],
         table: {
           caption: "Prepositions with places",
@@ -175,10 +175,10 @@ export const A1_PART2: Unit[] = [
           { fr: "la Colombie-Britannique", en: "British Columbia" },
         ],
         tips: [
-          "Do not use dans with countries: « J'habite dans le Canada » is wrong; say « J'habite au Canada ».",
-          "À Québec means in Quebec City; au Québec means in the province. The same name, a different preposition.",
-          "Aller always needs a preposition before a place: je vais à Toronto, never « je vais Toronto ».",
-          "After venir de, feminine countries lose their article: je viens de France, d'Inde (not « de la France »).",
+          "Do not use {dans} with countries: « {!J'habite dans le Canada} » is wrong; say « {J'habite au Canada} ».",
+          "{À Québec} means in Quebec City; {au Québec} means in the province. The same name, a different preposition.",
+          "{Aller} always needs a preposition before a place: {je vais à Toronto}, never « {!je vais Toronto} ».",
+          "After {venir de}, feminine countries lose their article: {je viens de France}, {d'Inde} (not « {!de la France} »).",
         ],
         practice: [
           {
@@ -242,11 +242,11 @@ export const A1_PART2: Unit[] = [
         summary:
           "Location words: sur (on), sous (under), dans (in), devant (in front of), derrière (behind), entre (between), and with de: à côté de (next to), près de (near), loin de (far from), en face de (across from); de contracts as usual (à côté du parc). Ask Où est… ? / Où sont… ?; il y a says what is in a place; ici = here, là = there (often here in speech), là-bas = over there.",
         explanation: [
-          "To ask where one thing is, say Où est… ? For several things, say Où sont… ?: Où est la pharmacie ? Où sont les clés ?",
-          "Short location words go straight before the noun: sur la table (on the table), sous la chaise (under the chair), dans le sac (in the bag), devant la porte (in front of the door), derrière l'immeuble (behind the building), entre la banque et le café (between the bank and the café).",
-          "Some location words end in de: à côté de (next to), près de (near), loin de (far from), en face de (across from). The de merges with le and les, as with venir: à côté du parc, près des magasins, but en face de la gare, loin de l'hôpital.",
-          "Il y a (there is, there are) says what is in a place: Il y a une pharmacie près d'ici. To ask, say Est-ce qu'il y a… ? In the negative, un/une/des become de: Il n'y a pas de banque ici.",
-          "Ici means here and là-bas means over there. Là means there, but in everyday speech it often means here: je suis là (I'm here).",
+          "# Où est, où sont\nTo ask where one thing is, say {Où est… ?} For several things, say {Où sont… ?}: {Où est la pharmacie ?} {Où sont les clés ?}",
+          "# Sur, sous, dans and more\nShort location words go straight before the noun: {sur la table} (on the table), {sous la chaise} (under the chair), {dans le sac} (in the bag), {devant la porte} (in front of the door), {derrière l'immeuble} (behind the building), {entre la banque et le café} (between the bank and the café).",
+          "# Location words with de\nSome location words end in {de}: {à côté de} (next to), {près de} (near), {loin de} (far from), {en face de} (across from). The {de} merges with {le} and {les}, as with {venir}: {à côté du parc}, {près des magasins}, but {en face de la gare}, {loin de l'hôpital}.",
+          "# Il y a: there is\n{Il y a} (there is, there are) says what is in a place: {Il y a une pharmacie près d'ici.} To ask, say {Est-ce qu'il y a… ?} In the negative, {un}/{une}/{des} become {de}: {Il n'y a pas de banque ici.}",
+          "# Ici, là, là-bas\n{Ici} means here and {là-bas} means over there. {Là} means there, but in everyday speech it often means here: {je suis là} (I'm here).",
         ],
         table: {
           caption: "Prepositions of place",
@@ -289,9 +289,9 @@ export const A1_PART2: Unit[] = [
           { fr: "le guichet automatique", en: "ATM, cash machine", note: "Common in Canada; France says le distributeur." },
         ],
         tips: [
-          "Do not drop the de: à côté de la banque, près du métro, not « à côté la banque ». With no noun after them, à côté and près stand alone: la banque est à côté (the bank is next door).",
-          "Devant and derrière never take de, even though English says in front of: devant la gare, not « devant de la gare ».",
-          "In Chinese the place word comes after the noun (桌子上, on the table); in French the preposition comes before it: sur la table.",
+          "Do not drop the {de}: {à côté de la banque}, {près du métro}, not « {!à côté la banque} ». With no noun after them, {à côté} and {près} stand alone: {la banque est à côté} (the bank is next door).",
+          "{Devant} and {derrière} never take {de}, even though English says in front of: {devant la gare}, not « {!devant de la gare} ».",
+          "In Chinese the place word comes after the noun (桌子上, on the table); in French the preposition comes before it: {sur la table}.",
         ],
         practice: [
           {
@@ -355,12 +355,12 @@ export const A1_PART2: Unit[] = [
         summary:
           "The imperative gives instructions with no subject pronoun, using the tu, nous or vous form of the present: tourne, tournons, tournez. The tu form of -er verbs and of aller drops its final s (tourne, va). Prendre: prends, prenons, prenez. Negative: ne + verb + pas (ne tournez pas).",
         explanation: [
-          "The imperative is the verb form for instructions: Tournez à gauche (Turn left). Take the present-tense form for tu, nous or vous and remove the pronoun: vous tournez → tournez.",
-          "Use the vous form with strangers and with several people, the tu form with friends and family, and the nous form to say let's: continuons (let's keep going).",
-          "For -er verbs, the tu form loses its final s: tu regardes → regarde, tu continues → continue. Aller does the same: tu vas → va.",
-          "Prendre (to take) is irregular: prends (tu), prenons (nous), prenez (vous). Prenez la deuxième rue à droite (Take the second street on the right).",
-          "To say don't, put ne… pas around the verb: Ne tournez pas ici. Before a vowel, ne becomes n': N'oublie pas ta carte (Don't forget your card).",
-          "In directions you will hear à gauche (left), à droite (right), tout droit (straight ahead) and jusqu'à (as far as, up to): Continuez tout droit jusqu'au feu (Keep going straight to the traffic light).",
+          "# Giving instructions\nThe imperative is the verb form for instructions: {Tournez à gauche} (Turn left). Take the present-tense form for {tu}, {nous} or {vous} and remove the pronoun: {vous tournez} → {tournez}.",
+          "# Which form to use\nUse the {vous} form with strangers and with several people, the {tu} form with friends and family, and the {nous} form to say let's: {continuons} (let's keep going).",
+          "# The tu form drops its s\nFor {-er} verbs, the {tu} form loses its final s: {tu regardes} → {regarde}, {tu continues} → {continue}. {Aller} does the same: {tu vas} → {va}.",
+          "# Prendre is irregular\n{Prendre} (to take) is irregular: {prends} ({tu}), {prenons} ({nous}), {prenez} ({vous}). {Prenez la deuxième rue à droite} (Take the second street on the right).",
+          "# Saying don't\nTo say don't, put {ne… pas} around the verb: {Ne tournez pas ici.} Before a vowel, {ne} becomes {n'}: {N'oublie pas ta carte} (Don't forget your card).",
+          "# Direction words\nIn directions you will hear {à gauche} (left), {à droite} (right), {tout droit} (straight ahead) and {jusqu'à} (as far as, up to): {Continuez tout droit jusqu'au feu} (Keep going straight to the traffic light).",
         ],
         table: {
           caption: "Imperative forms",
@@ -398,9 +398,9 @@ export const A1_PART2: Unit[] = [
           { fr: "jusqu'à", en: "as far as, until", note: "jusqu'à + le = jusqu'au" },
         ],
         tips: [
-          "À droite (right) and tout droit (straight ahead) sound alike but mean different things. Listen for tout.",
-          "Do not add s to the tu form of -er verbs: « Tournes à gauche » is wrong; say « Tourne à gauche ». One exception you will hear often: vas-y (go ahead), where the s comes back before y.",
-          "The imperative is not rude in French. Staff and signs use it all the time (Attendez ici, Entrez), and adding s'il vous plaît makes it polite.",
+          "{À droite} (right) and {tout droit} (straight ahead) sound alike but mean different things. Listen for {tout}.",
+          "Do not add s to the {tu} form of {-er} verbs: « {!Tournes à gauche} » is wrong; say « {Tourne à gauche} ». One exception you will hear often: {vas-y} (go ahead), where the s comes back before {y}.",
+          "The imperative is not rude in French. Staff and signs use it all the time ({Attendez ici}, {Entrez}), and adding {s'il vous plaît} makes it polite.",
         ],
         practice: [
           {
@@ -478,12 +478,12 @@ export const A1_PART2: Unit[] = [
         summary:
           "Vouloir (want), pouvoir (can, may) and devoir (must, have to) are irregular and are followed by an infinitive: je veux partir, tu peux entrer, nous devons payer. Il faut + infinitive (you have to, in general) never changes. In the negative, ne… pas goes around the conjugated verb: je ne peux pas venir; il ne faut pas means must not.",
         explanation: [
-          "Vouloir (to want), pouvoir (to be able to, can) and devoir (to have to, must) are irregular. They share a pattern: the je and tu forms end in -x or -s, the il form in -t, and nous and vous use another stem (voul-, pouv-, dev-).",
-          "The verb that follows them stays in the infinitive, the dictionary form ending in -er, -ir, -oir or -re: Je veux acheter un billet. Vous pouvez payer ici. Nous devons partir à 8 h.",
-          "Vouloir can also take a noun: Je veux un café. In a shop, je veux sounds blunt; the polite je voudrais (I would like) comes in the next lesson.",
-          "Pouvoir asks for permission and makes requests: Est-ce que je peux payer par carte ? Pouvez-vous répéter, s'il vous plaît ?",
-          "Il faut + infinitive means you have to, for everyone in general. Il never changes: il faut réserver, il faut payer à la caisse. Devoir is for a specific person: je dois travailler samedi.",
-          "In the negative, ne… pas goes around the conjugated verb, not the infinitive: je ne peux pas venir. Il ne faut pas fumer means you must not smoke.",
+          "# Three irregular verbs\n{Vouloir} (to want), {pouvoir} (to be able to, can) and {devoir} (to have to, must) are irregular. They share a pattern: the {je} and {tu} forms end in {-x} or {-s}, the {il} form in {-t}, and {nous} and {vous} use another stem ({voul-}, {pouv-}, {dev-}).",
+          "# Then an infinitive\nThe verb that follows them stays in the infinitive, the dictionary form ending in {-er}, {-ir}, {-oir} or {-re}: {Je veux acheter un billet.} {Vous pouvez payer ici.} {Nous devons partir à 8 h.}",
+          "# Vouloir with a noun\n{Vouloir} can also take a noun: {Je veux un café.} In a shop, {je veux} sounds blunt; the polite {je voudrais} (I would like) comes in the next lesson.",
+          "# Pouvoir for requests\n{Pouvoir} asks for permission and makes requests: {Est-ce que je peux payer par carte ?} {Pouvez-vous répéter, s'il vous plaît ?}",
+          "# Il faut or devoir\n{Il faut} + infinitive means you have to, for everyone in general. {Il} never changes: {il faut réserver}, {il faut payer à la caisse}. {Devoir} is for a specific person: {je dois travailler samedi}.",
+          "# In the negative\nIn the negative, {ne… pas} goes around the conjugated verb, not the infinitive: {je ne peux pas venir}. {Il ne faut pas fumer} means you must not smoke.",
         ],
         table: {
           caption: "vouloir, pouvoir, devoir in the present",
@@ -523,10 +523,10 @@ export const A1_PART2: Unit[] = [
           { fr: "obligatoire", en: "mandatory, required" },
         ],
         tips: [
-          "Do not conjugate the second verb: « Je veux achète » is wrong; say « Je veux acheter ».",
-          "Il ne faut pas fumer and vous ne devez pas fumer mean you must not smoke. To say you don't have to, say ce n'est pas obligatoire (it's not mandatory).",
-          "When can means know how to (I can drive, I can swim), French uses savoir: je sais conduire. Pouvoir is about permission or possibility.",
-          "« Peux-je… ? » does not exist. Say Est-ce que je peux… ? or, formally, Puis-je… ?",
+          "Do not conjugate the second verb: « {!Je veux achète} » is wrong; say « {Je veux acheter} ».",
+          "{Il ne faut pas fumer} and {vous ne devez pas fumer} mean you must not smoke. To say you don't have to, say {ce n'est pas obligatoire} (it's not mandatory).",
+          "When can means know how to (I can drive, I can swim), French uses {savoir}: {je sais conduire}. {Pouvoir} is about permission or possibility.",
+          "« {!Peux-je… ?} » does not exist. Say {Est-ce que je peux… ?} or, formally, {Puis-je… ?}",
         ],
         practice: [
           {
@@ -589,11 +589,11 @@ export const A1_PART2: Unit[] = [
         summary:
           "Order with je voudrais + noun or infinitive (I would like, polite) or je vais prendre + noun (I'll have). Ask the price with C'est combien ? / Ça coûte combien ? and the bill with L'addition, s'il vous plaît (Québec also: la facture). Pay par carte or comptant (Québec; France: en espèces). In Canada, prices are written 4,99 $, sales tax is added at the till, and a restaurant tip of about 15 to 20 % is expected.",
         explanation: [
-          "Je voudrais (I would like) is the polite way to ask for something in a café, a shop or at a counter. It is a form of vouloir; learn it as a fixed phrase for now: Je voudrais un café, s'il vous plaît. Je voudrais payer.",
-          "In a restaurant you can also say Je vais prendre… (I'll have…): Je vais prendre la soupe. The server may ask Qu'est-ce que je vous sers ? (What can I get you?) or Sur place ou pour emporter ? (For here or to go?).",
-          "To ask the price, say C'est combien ? or Ça coûte combien ? The answer may be: C'est 4,99 $ (quatre dollars quatre-vingt-dix-neuf).",
-          "To ask for the bill, say L'addition, s'il vous plaît. In Québec, people also say la facture. You can pay par carte (by card: carte de débit or carte de crédit) or comptant (in cash, Québec; France says en espèces).",
-          "In Canada, the price on the shelf or menu usually does not include sales tax: it is added at the till. In restaurants and bars with table service, a tip (le pourboire) of about 15 to 20 % is expected, and the card machine often suggests amounts. In France, service is included and a tip is optional.",
+          "# Je voudrais: polite requests\n{Je voudrais} (I would like) is the polite way to ask for something in a café, a shop or at a counter. It is a form of {vouloir}; learn it as a fixed phrase for now: {Je voudrais un café, s'il vous plaît.} {Je voudrais payer.}",
+          "# Ordering in a restaurant\nIn a restaurant you can also say {Je vais prendre…} (I'll have…): {Je vais prendre la soupe.} The server may ask {Qu'est-ce que je vous sers ?} (What can I get you?) or {Sur place ou pour emporter ?} (For here or to go?).",
+          "# Asking the price\nTo ask the price, say {C'est combien ?} or {Ça coûte combien ?} The answer may be: {C'est 4,99 $} ({quatre dollars quatre-vingt-dix-neuf}).",
+          "# The bill and paying\nTo ask for the bill, say {L'addition, s'il vous plaît.} In Québec, people also say {la facture}. You can pay {par carte} (by card: {carte de débit} or {carte de crédit}) or {comptant} (in cash, Québec; France says {en espèces}).",
+          "# Tax and tips in Canada\nIn Canada, the price on the shelf or menu usually does not include sales tax: it is added at the till. In restaurants and bars with table service, a tip ({le pourboire}) of about 15 to 20 % is expected, and the card machine often suggests amounts. In France, service is included and a tip is optional.",
         ],
         table: {
           caption: "Useful phrases",
@@ -634,9 +634,9 @@ export const A1_PART2: Unit[] = [
           { fr: "pour emporter", en: "to go, takeout", note: "France: à emporter. For here: sur place." },
         ],
         tips: [
-          "« Je veux un café » is understood, but it sounds blunt to a server. Je voudrais is the polite choice.",
-          "In Canadian French, write the dollar sign after the number, with a comma for cents and a space before $: 4,99 $. Say quatre dollars quatre-vingt-dix-neuf.",
-          "Meals have different names in Québec: le déjeuner (breakfast), le dîner (lunch), le souper (supper). In France: le petit-déjeuner, le déjeuner (lunch), le dîner (supper).",
+          "« {Je veux un café} » is understood, but it sounds blunt to a server. {Je voudrais} is the polite choice.",
+          "In Canadian French, write the dollar sign after the number, with a comma for cents and a space before $: 4,99 $. Say {quatre dollars quatre-vingt-dix-neuf}.",
+          "Meals have different names in Québec: {le déjeuner} (breakfast), {le dîner} (lunch), {le souper} (supper). In France: {le petit-déjeuner}, {le déjeuner} (lunch), {le dîner} (supper).",
         ],
         practice: [
           {
@@ -698,11 +698,11 @@ export const A1_PART2: Unit[] = [
         category: "grammar",
         goal: "You can talk about food and quantities: some cheese, no milk, a bottle of water, a lot of vegetables.",
         explanation: [
-          "When you talk about an amount of something without counting it, French needs an article. English often uses nothing or \"some\": I drink coffee, I'd like some water. French says du café, de l'eau. This is the partitive article: an article for a part of something.",
-          "The form depends on the noun: du + a masculine noun (du pain, du lait), de la + a feminine noun (de la viande, de la soupe), de l' before a vowel or silent h (de l'eau), des + a plural noun (des légumes, des œufs).",
-          "Compare the three kinds of article. Le / la / les talk about a thing in general or a specific one: j'aime le café (I like coffee in general). Un / une count one item: un café (one cup of coffee). Du / de la is an unspecified amount: je bois du café (I drink coffee).",
-          "After a negation, du, de la, de l' and des all become de, or d' before a vowel: je n'ai pas de lait, il n'y a pas d'œufs. This is the same rule as un/une → de. The exception is être: ce n'est pas du sucre, c'est du sel.",
-          "After a word of quantity, use de / d' alone, with no article: un kilo de pommes, une bouteille d'eau, un litre de lait, beaucoup de légumes, un peu de sucre, combien de… ?",
+          "# The partitive article\nWhen you talk about an amount of something without counting it, French needs an article. English often uses nothing or \"some\": I drink coffee, I'd like some water. French says {du café}, {de l'eau}. This is the partitive article: an article for a part of something.",
+          "# Du, de la, de l', des\nThe form depends on the noun: {du} + a masculine noun ({du pain}, {du lait}), {de la} + a feminine noun ({de la viande}, {de la soupe}), {de l'} before a vowel or silent h ({de l'eau}), {des} + a plural noun ({des légumes}, {des œufs}).",
+          "# Three kinds of article\nCompare the three kinds of article. {Le} / {la} / {les} talk about a thing in general or a specific one: {j'aime le café} (I like coffee in general). {Un} / {une} count one item: {un café} (one cup of coffee). {Du} / {de la} is an unspecified amount: {je bois du café} (I drink coffee).",
+          "# After a negation: de\nAfter a negation, {du}, {de la}, {de l'} and {des} all become {de}, or {d'} before a vowel: {je n'ai pas de lait}, {il n'y a pas d'œufs}. This is the same rule as {un}/{une} → {de}. The exception is {être}: {ce n'est pas du sucre, c'est du sel}.",
+          "# After a quantity: de\nAfter a word of quantity, use {de} / {d'} alone, with no article: {un kilo de pommes}, {une bouteille d'eau}, {un litre de lait}, {beaucoup de légumes}, {un peu de sucre}, {combien de… ?}",
         ],
         table: {
           caption: "Partitive articles",
@@ -740,10 +740,10 @@ export const A1_PART2: Unit[] = [
           { fr: "boire", en: "to drink", note: "Irregular: je bois, tu bois, il boit, nous buvons, vous buvez, ils boivent." },
         ],
         tips: [
-          "English often drops the article (I buy bread); French needs one here: j'achète du pain. « J'achète pain » is wrong.",
-          "After aimer, adorer, détester and préférer, use le / la / les, not du: j'aime le fromage, but je mange du fromage.",
-          "Beaucoup de takes no article: beaucoup de légumes, not « beaucoup des légumes ».",
-          "In Canadian grocery stores, many prices are shown per pound (la livre, lb) as well as per kilo: 2,99 $/lb.",
+          "English often drops the article (I buy bread); French needs one here: {j'achète du pain}. « {!J'achète pain} » is wrong.",
+          "After {aimer}, {adorer}, {détester} and {préférer}, use {le} / {la} / {les}, not {du}: {j'aime le fromage}, but {je mange du fromage}.",
+          "{Beaucoup de} takes no article: {beaucoup de légumes}, not « {!beaucoup des légumes} ».",
+          "In Canadian grocery stores, many prices are shown per pound ({la livre}, lb) as well as per kilo: 2,99 $/lb.",
         ],
         practice: [
           {
@@ -807,11 +807,11 @@ export const A1_PART2: Unit[] = [
         summary:
           "Demonstrative adjectives agree with the noun: ce + masculine (ce manteau), cet + masculine before a vowel or silent h (cet article, cet hiver), cette + feminine (cette robe), ces + plural (ces bottes). They mean this or that; add -ci (here) or -là (there) to the noun to contrast: ce manteau-ci, ce manteau-là.",
         explanation: [
-          "Ce, cet, cette and ces point to something: this or that. French usually does not separate this from that: ce manteau means this coat or that coat, depending on the situation.",
-          "Like le and la, they agree with the noun: ce before a masculine noun (ce pantalon), cette before a feminine noun (cette chemise), ces before any plural noun (ces chaussures).",
-          "Before a masculine noun that starts with a vowel or a silent h, ce becomes cet, so the two vowels do not clash: cet article, cet hôtel, cet hiver. Cet and cette sound the same.",
-          "To contrast this one here with that one there, add -ci or -là to the noun, with a hyphen: Je préfère ce manteau-ci, pas ce manteau-là. In conversation you will often hear celui-ci (this one); that comes in a later lesson.",
-          "Ce also marks the present day or period: ce matin (this morning), ce soir (tonight), cette semaine (this week), cet été (this summer).",
+          "# This or that\n{Ce}, {cet}, {cette} and {ces} point to something: this or that. French usually does not separate this from that: {ce manteau} means this coat or that coat, depending on the situation.",
+          "# Agreeing with the noun\nLike {le} and {la}, they agree with the noun: {ce} before a masculine noun ({ce pantalon}), {cette} before a feminine noun ({cette chemise}), {ces} before any plural noun ({ces chaussures}).",
+          "# Cet before a vowel\nBefore a masculine noun that starts with a vowel or a silent h, {ce} becomes {cet}, so the two vowels do not clash: {cet article}, {cet hôtel}, {cet hiver}. {Cet} and {cette} sound the same.",
+          "# Contrast with -ci and -là\nTo contrast this one here with that one there, add {-ci} or {-là} to the noun, with a hyphen: {Je préfère ce manteau-ci, pas ce manteau-là.} In conversation you will often hear {celui-ci} (this one); that comes in a later lesson.",
+          "# Ce with times\n{Ce} also marks the present day or period: {ce matin} (this morning), {ce soir} (tonight), {cette semaine} (this week), {cet été} (this summer).",
         ],
         table: {
           caption: "Demonstrative adjectives",
@@ -849,9 +849,9 @@ export const A1_PART2: Unit[] = [
           { fr: "magasiner", en: "to shop", note: "Québec. In France: faire les magasins, faire du shopping." },
         ],
         tips: [
-          "Do not use ce before a vowel: « ce article » is wrong; say cet article. Feminine nouns always take cette, even before a vowel: cette école.",
-          "Ces (these, those) and ses (his, her, plural) sound the same. Ces points, ses owns: ces gants (these gloves), ses gants (his or her gloves).",
-          "In Québec, magasiner (to shop) and la fin de semaine (the weekend) are everyday words: Je magasine en fin de semaine (I shop on the weekend). In France, people say faire les magasins and le week-end.",
+          "Do not use {ce} before a vowel: « {!ce article} » is wrong; say {cet article}. Feminine nouns always take {cette}, even before a vowel: {cette école}.",
+          "{Ces} (these, those) and {ses} (his, her, plural) sound the same. {Ces} points, {ses} owns: {ces gants} (these gloves), {ses gants} (his or her gloves).",
+          "In Québec, {magasiner} (to shop) and {la fin de semaine} (the weekend) are everyday words: {Je magasine en fin de semaine} (I shop on the weekend). In France, people say {faire les magasins} and {le week-end}.",
         ],
         practice: [
           {
@@ -930,12 +930,12 @@ export const A1_PART2: Unit[] = [
         summary:
           "Pronominal (reflexive) verbs have an extra pronoun that matches the subject: je me lève, tu te lèves, il se lève, nous nous levons, vous vous levez, ils se lèvent. Me, te, se become m', t', s' before a vowel or silent h (je m'habille). In the negative, ne goes before the pronoun and pas after the verb: je ne me lève pas.",
         explanation: [
-          "Some verbs come with an extra small pronoun: se lever (to get up), se laver (to wash), s'habiller (to get dressed). Dictionaries list them with se. The action is done to yourself: je me lave = I wash (myself).",
-          "The pronoun matches the subject: je me, tu te, il / elle / on se, nous nous, vous vous, ils / elles se. The verb itself is conjugated as usual, and most of these are -er verbs: je me lave, nous nous lavons.",
-          "Before a vowel or a silent h, me, te and se drop their e: je m'habille, tu t'habilles, elle s'habille. You already know one of these verbs: je m'appelle (literally, I call myself).",
-          "Se lever adds a grave accent where the ending is silent: je me lève, ils se lèvent, but nous nous levons, vous vous levez. S'appeler doubles its l instead: je m'appelle, ils s'appellent, but nous nous appelons.",
-          "In the negative, ne goes before the pronoun and pas after the verb: je ne me lève pas tôt. The pronoun stays right in front of the verb.",
-          "After vouloir, devoir or pouvoir, the pronoun goes before the infinitive and still matches the subject: je dois me lever tôt, nous voulons nous reposer.",
+          "# Verbs with se\nSome verbs come with an extra small pronoun: {se lever} (to get up), {se laver} (to wash), {s'habiller} (to get dressed). Dictionaries list them with {se}. The action is done to yourself: {je me lave} = I wash (myself).",
+          "# Pronoun matches the subject\nThe pronoun matches the subject: {je me}, {tu te}, {il / elle / on se}, {nous nous}, {vous vous}, {ils / elles se}. The verb itself is conjugated as usual, and most of these are {-er} verbs: {je me lave}, {nous nous lavons}.",
+          "# M', t', s' before a vowel\nBefore a vowel or a silent h, {me}, {te} and {se} drop their e: {je m'habille}, {tu t'habilles}, {elle s'habille}. You already know one of these verbs: {je m'appelle} (literally, I call myself).",
+          "# Spelling changes\n{Se lever} adds a grave accent where the ending is silent: {je me lève}, {ils se lèvent}, but {nous nous levons}, {vous vous levez}. {S'appeler} doubles its l instead: {je m'appelle}, {ils s'appellent}, but {nous nous appelons}.",
+          "# In the negative\nIn the negative, {ne} goes before the pronoun and {pas} after the verb: {je ne me lève pas tôt}. The pronoun stays right in front of the verb.",
+          "# Before an infinitive\nAfter {vouloir}, {devoir} or {pouvoir}, the pronoun goes before the infinitive and still matches the subject: {je dois me lever tôt}, {nous voulons nous reposer}.",
         ],
         table: {
           caption: "se lever (to get up)",
@@ -974,10 +974,10 @@ export const A1_PART2: Unit[] = [
           { fr: "le matin / le soir", en: "the morning / the evening", note: "No preposition: je me douche le matin = I shower in the morning." },
         ],
         tips: [
-          "The pronoun changes the meaning: je lave la voiture (I wash the car), je me lave (I wash myself). Without it, « je lève à 7 h » is wrong; say « je me lève à 7 h ».",
-          "With body parts, French uses le / la / les, not a possessive: je me brosse les dents (not « mes dents »).",
-          "English (I get up) and Chinese (我起床) have no extra pronoun here, so it is easy to forget. Learn these verbs with their pronoun: se lever, s'habiller.",
-          "The pronoun goes inside the negation, next to the verb: je ne me couche pas, not « je me ne couche pas ».",
+          "The pronoun changes the meaning: {je lave la voiture} (I wash the car), {je me lave} (I wash myself). Without it, « {!je lève à 7 h} » is wrong; say « {je me lève à 7 h} ».",
+          "With body parts, French uses {le} / {la} / {les}, not a possessive: {je me brosse les dents} (not « {!mes dents} »).",
+          "English (I get up) and Chinese (我起床) have no extra pronoun here, so it is easy to forget. Learn these verbs with their pronoun: {se lever}, {s'habiller}.",
+          "The pronoun goes inside the negation, next to the verb: {je ne me couche pas}, not « {!je me ne couche pas} ».",
         ],
         practice: [
           {
@@ -1040,12 +1040,12 @@ export const A1_PART2: Unit[] = [
         summary:
           "Common verbs in the present: faire (fais, fais, fait, faisons, faites, font), prendre (prends, prends, prend, prenons, prenez, prennent; also apprendre, comprendre), mettre (mets, mets, met, mettons, mettez, mettent). Regular -ir verbs like finir and choisir add -iss- in the plural (nous finissons); -re verbs like attendre take -s, -s, -, -ons, -ez, -ent (j'attends, il attend).",
         explanation: [
-          "Many of the most used French verbs are irregular. There is no shortcut: learn them as you learned être and avoir. The good news is that the je, tu and il forms usually sound the same.",
-          "Faire means to do or to make. It appears in many expressions: faire les courses (to go grocery shopping), faire le ménage (to clean), faire la cuisine (to cook). Note vous faites, not « vous faisez », and nous faisons, which sounds like \"fuh-zon\".",
-          "Prendre means to take: je prends l'autobus. Apprendre (to learn) and comprendre (to understand) follow it exactly: j'apprends le français, vous comprenez ? Watch the double n in ils prennent.",
-          "Mettre means to put, or to put on clothes: je mets mon manteau. It has one t in the singular (je mets, il met) and two in the plural (nous mettons).",
-          "Finir (to finish) and choisir (to choose) are regular -ir verbs: remove -ir and add -is, -is, -it, -issons, -issez, -issent. Je finis à 17 h, nous finissons à 17 h.",
-          "Attendre (to wait for) is a regular -re verb: remove -re and add -s, -s, nothing, -ons, -ez, -ent: j'attends, il attend, nous attendons. It needs no word for \"for\": j'attends l'autobus (I'm waiting for the bus).",
+          "# Learn them by heart\nMany of the most used French verbs are irregular. There is no shortcut: learn them as you learned {être} and {avoir}. The good news is that the {je}, {tu} and {il} forms usually sound the same.",
+          "# Faire: to do, to make\n{Faire} means to do or to make. It appears in many expressions: {faire les courses} (to go grocery shopping), {faire le ménage} (to clean), {faire la cuisine} (to cook). Note {vous faites}, not « {!vous faisez} », and {nous faisons}, which sounds like \"fuh-zon\".",
+          "# Prendre and its family\n{Prendre} means to take: {je prends l'autobus}. {Apprendre} (to learn) and {comprendre} (to understand) follow it exactly: {j'apprends le français}, {vous comprenez ?} Watch the double n in {ils prennent}.",
+          "# Mettre: to put, to put on\n{Mettre} means to put, or to put on clothes: {je mets mon manteau}. It has one t in the singular ({je mets}, {il met}) and two in the plural ({nous mettons}).",
+          "# Regular -ir verbs\n{Finir} (to finish) and {choisir} (to choose) are regular {-ir} verbs: remove {-ir} and add {-is}, {-is}, {-it}, {-issons}, {-issez}, {-issent}. {Je finis à 17 h}, {nous finissons à 17 h}.",
+          "# Regular -re verbs\n{Attendre} (to wait for) is a regular {-re} verb: remove {-re} and add {-s}, {-s}, nothing, {-ons}, {-ez}, {-ent}: {j'attends}, {il attend}, {nous attendons}. It needs no word for \"for\": {j'attends l'autobus} (I'm waiting for the bus).",
         ],
         table: {
           caption: "Present tense",
@@ -1084,9 +1084,9 @@ export const A1_PART2: Unit[] = [
           { fr: "le rendez-vous", en: "appointment", note: "prendre rendez-vous = to make an appointment" },
         ],
         tips: [
-          "Vous faites, not « vous faisez ». Only three verbs end in -tes with vous: vous êtes, vous faites, vous dites (you say).",
-          "Attendre already means to wait for: « J'attends pour l'autobus » is wrong; say « J'attends l'autobus ».",
-          "Ils prennent (double n) sounds like \"prenn\", while il prend sounds like \"pran\". The same goes for comprennent and apprennent.",
+          "{Vous faites}, not « {!vous faisez} ». Only three verbs end in {-tes} with {vous}: {vous êtes}, {vous faites}, {vous dites} (you say).",
+          "{Attendre} already means to wait for: « {!J'attends pour l'autobus} » is wrong; say « {J'attends l'autobus} ».",
+          "{Ils prennent} (double n) sounds like \"prenn\", while {il prend} sounds like \"pran\". The same goes for {comprennent} and {apprennent}.",
         ],
         practice: [
           {
@@ -1149,12 +1149,12 @@ export const A1_PART2: Unit[] = [
         summary:
           "Weather uses il fait + adjective (il fait beau, mauvais, chaud, froid) or a temperature (il fait -20 °C), il pleut (it is raining), il neige (it is snowing), and il y a + partitive (il y a du vent, du soleil, des nuages). Seasons are masculine: en été, en automne, en hiver, but au printemps. For a person: j'ai froid / j'ai chaud (avoir).",
         explanation: [
-          "To ask about the weather, say Quel temps fait-il ? (What's the weather like?) or, in conversation, Il fait quel temps ? Here le temps means the weather.",
-          "Most weather sentences start with il fait: il fait beau (it's nice out), il fait mauvais (the weather is bad), il fait chaud (it's hot), il fait froid (it's cold), il fait doux (it's mild). Il means \"it\" here, as in the English \"it is cold\".",
-          "Temperatures also use il fait: il fait 25 degrés, il fait moins 20 (-20 °C). In Canada, temperatures are in Celsius.",
-          "Rain and snow have their own verbs: il pleut (it is raining) and il neige (it is snowing). They are only used with il.",
-          "Il y a + a partitive article describes the sky: il y a du vent (it's windy), il y a du soleil (it's sunny), il y a des nuages (it's cloudy). Il y a de la neige means there is snow on the ground.",
-          "The seasons are masculine: l'été, l'automne, l'hiver, le printemps. Say en été, en automne, en hiver, but au printemps, because printemps starts with a consonant.",
+          "# Asking about the weather\nTo ask about the weather, say {Quel temps fait-il ?} (What's the weather like?) or, in conversation, {Il fait quel temps ?} Here {le temps} means the weather.",
+          "# Il fait + adjective\nMost weather sentences start with {il fait}: {il fait beau} (it's nice out), {il fait mauvais} (the weather is bad), {il fait chaud} (it's hot), {il fait froid} (it's cold), {il fait doux} (it's mild). {Il} means \"it\" here, as in the English \"it is cold\".",
+          "# Temperatures\nTemperatures also use {il fait}: {il fait 25 degrés}, {il fait moins 20} (-20 °C). In Canada, temperatures are in Celsius.",
+          "# Rain and snow\nRain and snow have their own verbs: {il pleut} (it is raining) and {il neige} (it is snowing). They are only used with {il}.",
+          "# Il y a for the sky\n{Il y a} + a partitive article describes the sky: {il y a du vent} (it's windy), {il y a du soleil} (it's sunny), {il y a des nuages} (it's cloudy). {Il y a de la neige} means there is snow on the ground.",
+          "# The seasons\nThe seasons are masculine: {l'été}, {l'automne}, {l'hiver}, {le printemps}. Say {en été}, {en automne}, {en hiver}, but {au printemps}, because {printemps} starts with a consonant.",
         ],
         table: {
           caption: "Talking about the weather",
@@ -1196,9 +1196,9 @@ export const A1_PART2: Unit[] = [
           { fr: "le refroidissement éolien", en: "wind chill", note: "Used in Canadian weather forecasts." },
         ],
         tips: [
-          "Do not translate \"it is cold\" word for word: « il est froid » means he (or a thing) is cold to the touch. For the weather, say il fait froid. For how you feel, use avoir: j'ai froid, j'ai chaud (not « je suis froid »).",
-          "Il pleut and il neige are complete on their own: « il fait pleut » is wrong.",
-          "In Québec you will hear une bordée de neige (a big snowfall), de la poudrerie (blowing snow) and, informally, il fait frette (it's freezing cold).",
+          "Do not translate \"it is cold\" word for word: « {il est froid} » means he (or a thing) is cold to the touch. For the weather, say {il fait froid}. For how you feel, use {avoir}: {j'ai froid}, {j'ai chaud} (not « {!je suis froid} »).",
+          "{Il pleut} and {il neige} are complete on their own: « {!il fait pleut} » is wrong.",
+          "In Québec you will hear {une bordée de neige} (a big snowfall), {de la poudrerie} (blowing snow) and, informally, {il fait frette} (it's freezing cold).",
         ],
         practice: [
           {
@@ -1262,12 +1262,12 @@ export const A1_PART2: Unit[] = [
         summary:
           "Near future: aller in the present + infinitive (je vais travailler, nous allons partir). Recent past: venir de / d' in the present + infinitive (je viens de manger, il vient d'arriver). Only aller or venir is conjugated; in the negative, ne… pas goes around it (je ne vais pas sortir). Time words: demain, ce soir, la semaine prochaine, l'année prochaine.",
         explanation: [
-          "To talk about plans and what is about to happen, use aller + infinitive, like the English \"going to\": Je vais travailler demain (I'm going to work tomorrow). Only aller is conjugated.",
-          "This near future is the most common way to talk about the future in conversation, even for plans that are not very near: L'année prochaine, je vais passer le TCF.",
-          "To say that something has just happened, use venir de + infinitive: Je viens de manger (I have just eaten). De becomes d' before a vowel: il vient d'arriver.",
-          "The infinitive shows the meaning. Je vais au travail = I'm going to work (a place); je vais travailler = I'm going to work (a plan). Je viens de Montréal = I come from Montreal; je viens de rentrer = I've just come home.",
-          "In the negative, ne… pas goes around aller or venir: Je ne vais pas sortir ce soir. A pronominal verb keeps its pronoun before the infinitive: je vais me coucher.",
-          "Useful time words: demain (tomorrow), ce soir (tonight), bientôt (soon), la semaine prochaine (next week), le mois prochain (next month), l'année prochaine (next year).",
+          "# Aller + infinitive\nTo talk about plans and what is about to happen, use {aller} + infinitive, like the English \"going to\": {Je vais travailler demain} (I'm going to work tomorrow). Only {aller} is conjugated.",
+          "# The everyday future\nThis near future is the most common way to talk about the future in conversation, even for plans that are not very near: {L'année prochaine, je vais passer le TCF.}",
+          "# Venir de + infinitive\nTo say that something has just happened, use {venir de} + infinitive: {Je viens de manger} (I have just eaten). {De} becomes {d'} before a vowel: {il vient d'arriver}.",
+          "# A place or a plan\nThe infinitive shows the meaning. {Je vais au travail} = I'm going to work (a place); {je vais travailler} = I'm going to work (a plan). {Je viens de Montréal} = I come from Montreal; {je viens de rentrer} = I've just come home.",
+          "# Negatives and pronouns\nIn the negative, {ne… pas} goes around {aller} or {venir}: {Je ne vais pas sortir ce soir.} A pronominal verb keeps its pronoun before the infinitive: {je vais me coucher}.",
+          "# Time words\nUseful time words: {demain} (tomorrow), {ce soir} (tonight), {bientôt} (soon), {la semaine prochaine} (next week), {le mois prochain} (next month), {l'année prochaine} (next year).",
         ],
         table: {
           caption: "partir (to leave): I'm going to leave / I have just left",
@@ -1305,9 +1305,9 @@ export const A1_PART2: Unit[] = [
           { fr: "le projet", en: "plan, project" },
         ],
         tips: [
-          "Je viens de manger does not mean I come from eating: it means I have just eaten. It describes the past even though venir is in the present.",
-          "Do not conjugate the infinitive: « je vais travaille » is wrong; say « je vais travailler ».",
-          "Aller can be followed by its own infinitive: je vais aller à la banque (I'm going to go to the bank) is correct.",
+          "{Je viens de manger} does not mean I come from eating: it means I have just eaten. It describes the past even though {venir} is in the present.",
+          "Do not conjugate the infinitive: « {!je vais travaille} » is wrong; say « {je vais travailler} ».",
+          "{Aller} can be followed by its own infinitive: {je vais aller à la banque} (I'm going to go to the bank) is correct.",
         ],
         practice: [
           {
@@ -1384,12 +1384,12 @@ export const A1_PART2: Unit[] = [
         summary:
           "The passé composé tells what happened: avoir in the present + past participle (j'ai travaillé, nous avons fini). Participles: -er → -é (parlé), -ir → -i (fini), -re → -u (attendu); irregular: fait, pris, mis, eu, été, vu, bu, dit, écrit, lu. In the negative, ne… pas goes around avoir: je n'ai pas mangé.",
         explanation: [
-          "The passé composé is the everyday past tense: it says what happened or what you did. J'ai travaillé means I worked or I have worked; French uses one form for both.",
-          "It has two parts: avoir in the present (j'ai, tu as, il a, nous avons, vous avez, ils ont) + the past participle of the verb. Only avoir changes with the subject: j'ai mangé, nous avons mangé.",
-          "Regular participles: -er verbs end in -é (parler → parlé, travailler → travaillé), -ir verbs like finir end in -i (fini, choisi), and -re verbs like attendre end in -u (attendu). The -é of the participle sounds exactly like the -er of the infinitive: only the spelling differs.",
-          "Many common verbs have irregular participles. Learn them by heart: faire → fait, prendre → pris (appris, compris), mettre → mis, avoir → eu, être → été, voir → vu, boire → bu, dire → dit, écrire → écrit, lire → lu.",
-          "In the negative, ne… pas goes around avoir, and the participle comes after: je n'ai pas mangé, nous n'avons pas compris.",
-          "A small group of verbs, mostly verbs of movement such as aller, venir and arriver, use être instead of avoir (je suis allé). That is the first lesson of A2; this lesson uses only verbs that take avoir.",
+          "# The everyday past tense\nThe passé composé is the everyday past tense: it says what happened or what you did. {J'ai travaillé} means I worked or I have worked; French uses one form for both.",
+          "# Avoir + past participle\nIt has two parts: {avoir} in the present ({j'ai}, {tu as}, {il a}, {nous avons}, {vous avez}, {ils ont}) + the past participle of the verb. Only {avoir} changes with the subject: {j'ai mangé}, {nous avons mangé}.",
+          "# Regular participles\nRegular participles: {-er} verbs end in {-é} ({parler} → {parlé}, {travailler} → {travaillé}), {-ir} verbs like {finir} end in {-i} ({fini}, {choisi}), and {-re} verbs like {attendre} end in {-u} ({attendu}). The {-é} of the participle sounds exactly like the {-er} of the infinitive: only the spelling differs.",
+          "# Irregular participles\nMany common verbs have irregular participles. Learn them by heart: {faire} → {fait}, {prendre} → {pris} ({appris}, {compris}), {mettre} → {mis}, {avoir} → {eu}, {être} → {été}, {voir} → {vu}, {boire} → {bu}, {dire} → {dit}, {écrire} → {écrit}, {lire} → {lu}.",
+          "# In the negative\nIn the negative, {ne… pas} goes around {avoir}, and the participle comes after: {je n'ai pas mangé}, {nous n'avons pas compris}.",
+          "# Some verbs take être\nA small group of verbs, mostly verbs of movement such as {aller}, {venir} and {arriver}, use {être} instead of {avoir} ({je suis allé}). That is the first lesson of A2; this lesson uses only verbs that take {avoir}.",
         ],
         table: {
           caption: "Past participles",
@@ -1436,9 +1436,9 @@ export const A1_PART2: Unit[] = [
           { fr: "le patron / la patronne", en: "boss" },
         ],
         tips: [
-          "Do not forget avoir: « Hier, je mangé au restaurant » is wrong; say « Hier, j'ai mangé au restaurant ».",
-          "After avoir, write -é, not -er: j'ai mangé, not « j'ai manger ». To check, replace the verb with prendre: if pris fits (j'ai pris), write -é; if prendre fits (je vais prendre), write -er.",
-          "Mandarin can show the past with a time word alone (我昨天上班, I worked yesterday). French also needs the past form of the verb: Hier, j'ai travaillé, not « Hier, je travaille ».",
+          "Do not forget {avoir}: « {!Hier, je mangé au restaurant} » is wrong; say « {Hier, j'ai mangé au restaurant} ».",
+          "After {avoir}, write {-é}, not {-er}: {j'ai mangé}, not « {!j'ai manger} ». To check, replace the verb with {prendre}: if {pris} fits ({j'ai pris}), write {-é}; if {prendre} fits ({je vais prendre}), write {-er}.",
+          "Mandarin can show the past with a time word alone (我昨天上班, I worked yesterday). French also needs the past form of the verb: {Hier, j'ai travaillé}, not « {!Hier, je travaille} ».",
         ],
         practice: [
           {

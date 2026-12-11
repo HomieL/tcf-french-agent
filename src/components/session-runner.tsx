@@ -5,9 +5,21 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import type { PublicLesson } from "@/lib/services/curriculum";
 import type { SessionExerciseView, SessionReviewView, SessionView } from "@/lib/services/sessions";
-import { ExerciseCard } from "./exercise-card";
-import { ArrowRightIcon, BookIcon, CardsIcon, CheckIcon, CloseIcon } from "./icons";
-import { LessonContent, LessonExamples, LessonIntro, LessonTable, LessonTips, LessonVocabulary } from "./lesson-content";
+import { ExerciseCard, TYPE_LABEL } from "./exercise-card";
+import { ArrowRightIcon, BookIcon, CardsIcon, CheckIcon, CloseIcon, RepeatIcon } from "./icons";
+import {
+  LessonContent,
+  LessonExamples,
+  LessonIntro,
+  LessonOverview,
+  LessonTable,
+  LessonTips,
+  LessonVocabulary,
+  RuleCard,
+  learnPartTitle,
+  learnParts,
+  type LearnPart,
+} from "./lesson-content";
 import { ReportProblem } from "./report-problem";
 import { ReviewCard } from "./review-card";
 
@@ -21,75 +33,114 @@ const BLOCK_LABEL: Record<string, string> = {
   reflection: "Reflection",
 };
 
-const OUTLINE_LABEL: Record<string, string> = {
-  fill_blank: "Fill in the blank",
-  translation: "Translate",
-  sentence_correction: "Correct the sentence",
-  reading_mcq: "Reading",
-  multiple_choice: "Choose the answer",
-  listen_choice: "Listening",
-  dictation: "Dictation",
-  short_writing: "Writing",
-  reflection: "Reflection",
-};
-
-type LearnPart = { part: "intro" } | { part: "explain"; index: number } | { part: "table" } | { part: "examples" } | { part: "vocab" } | { part: "tips" };
 type Step =
   | ({ kind: "learn"; blockIndex: number; lesson: PublicLesson } & LearnPart)
   | { kind: "item"; blockIndex: number; id: string }
   | { kind: "summary" };
+type LearnStepT = Extract<Step, { kind: "learn" }>;
+type Item = SessionExerciseView | SessionReviewView;
 
-function lessonSteps(blockIndex: number, lesson: PublicLesson): Step[] {
-  const out: Step[] = [{ kind: "learn", blockIndex, lesson, part: "intro" }];
-  lesson.explanation.forEach((_, index) => out.push({ kind: "learn", blockIndex, lesson, part: "explain", index }));
-  if (lesson.table) out.push({ kind: "learn", blockIndex, lesson, part: "table" });
-  out.push({ kind: "learn", blockIndex, lesson, part: "examples" });
-  if (lesson.vocabulary.length) out.push({ kind: "learn", blockIndex, lesson, part: "vocab" });
-  if (lesson.tips.length) out.push({ kind: "learn", blockIndex, lesson, part: "tips" });
-  return out;
-}
-
-const itemDone = (it: SessionExerciseView | SessionReviewView) => (it.kind === "review" ? it.done : it.status === "completed");
+const itemDone = (it: Item) => (it.kind === "review" ? it.done : it.status === "completed");
 
 /** Steps are fixed when the session opens, so refreshing the view after each answer never reshuffles them. */
 function buildSteps(view: SessionView): Step[] {
   const steps: Step[] = [];
   for (const b of view.blocks) {
     // Teach the lesson only before its practice has started; afterwards it stays available as notes.
-    if (b.lesson && !b.items.some(itemDone)) steps.push(...lessonSteps(b.index, b.lesson));
+    if (b.lesson && !b.items.some(itemDone)) {
+      const lesson = b.lesson;
+      steps.push(...learnParts(lesson).map((p): Step => ({ kind: "learn", blockIndex: b.index, lesson, ...p })));
+    }
     for (const it of b.items) steps.push({ kind: "item", blockIndex: b.index, id: it.id });
   }
   steps.push({ kind: "summary" });
   return steps;
 }
 
-function LearnStep({ step, onContinue, total, position }: { step: Extract<Step, { kind: "learn" }>; onContinue: () => void; total: number; position: number }) {
+/** What a question is about, for the outline: its own prompt, not just its type. */
+function itemTitle(it: Item): string {
+  if (it.kind === "review") return it.prompt;
+  return it.content.prompt;
+}
+
+function itemKind(it: Item): string {
+  if (it.kind === "review") return `Past mistake${it.conceptTitle ? ` · ${it.conceptTitle}` : ""}`;
+  return TYPE_LABEL[it.type] ?? it.type;
+}
+
+function useArrowKeys(onNext: () => void, onBack: (() => void) | null) {
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement || e.altKey || e.metaKey || e.ctrlKey) return;
+      if (e.key === "ArrowRight") onNext();
+      if (e.key === "ArrowLeft" && onBack) onBack();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [onNext, onBack]);
+}
+
+/** Segmented bar: one segment per lesson card, so the learner sees how much of the lesson is left. */
+function LessonStepper({ steps, position }: { steps: LearnStepT[]; position: number }) {
+  return (
+    <div className="space-y-2">
+      <div className="flex items-baseline justify-between gap-4 text-sm">
+        <p className="truncate font-semibold text-accent" lang="fr">
+          {steps[0]?.lesson.title}
+        </p>
+        <p className="shrink-0 tabular-nums text-muted">
+          Card {position} of {steps.length}
+        </p>
+      </div>
+      <ol className="flex gap-1" aria-label="Lesson cards">
+        {steps.map((s, i) => (
+          <li
+            key={i}
+            className={`h-1.5 flex-1 rounded-full ${i < position ? "bg-accent" : "bg-line"}`}
+            title={learnPartTitle(s.lesson, s)}
+            aria-current={i === position - 1 ? "step" : undefined}
+          >
+            <span className="sr-only">{learnPartTitle(s.lesson, s)}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
+function LearnStep({ step, steps, position, onContinue, onBack }: { step: LearnStepT; steps: LearnStepT[]; position: number; onContinue: () => void; onBack: (() => void) | null }) {
   const ref = useRef<HTMLButtonElement>(null);
   useEffect(() => ref.current?.focus({ preventScroll: true }), [step]);
+  useArrowKeys(onContinue, onBack);
   const { lesson } = step;
+  const last = position === steps.length;
   return (
     <section className="space-y-8 animate-rise" data-testid="lesson-step" data-part={step.part}>
-      {step.part !== "intro" && (
-        <p className="text-sm font-semibold text-accent">
-          {lesson.title} · {position}/{total}
-        </p>
-      )}
+      {step.part !== "intro" && <LessonStepper steps={steps} position={position} />}
       {step.part === "intro" && (
-        <div className="space-y-4">
-          <LessonIntro lesson={lesson} />
-          <p className="text-muted">
-            A short lesson in {total} cards, then {lesson.practiceCount} questions. Each answer is explained.
-          </p>
+        <div className="space-y-8">
+          <LessonIntro lesson={lesson} as="h2" />
+          <LessonOverview lesson={lesson} />
         </div>
       )}
-      {step.part === "explain" && <p className="text-xl leading-relaxed sm:text-2xl sm:leading-relaxed">{lesson.explanation[step.index]}</p>}
+      {step.part === "explain" && <RuleCard lesson={lesson} index={step.index} size="lg" as="h2" />}
       {step.part === "table" && <LessonTable lesson={lesson} />}
       {step.part === "examples" && <LessonExamples lesson={lesson} />}
       {step.part === "vocab" && <LessonVocabulary lesson={lesson} />}
       {step.part === "tips" && <LessonTips lesson={lesson} />}
-      <button ref={ref} className="btn-primary btn-lg w-full sm:w-auto" onClick={onContinue} data-testid="continue">
-        {step.part === "tips" || position === total ? "Start practice" : "Continue"} <ArrowRightIcon className="h-5 w-5" />
-      </button>
+      <div className="flex flex-wrap items-center gap-3">
+        {onBack && (
+          <button className="btn-ghost btn-lg" onClick={onBack}>
+            Back
+          </button>
+        )}
+        <button ref={ref} className="btn-primary btn-lg flex-1 sm:flex-none" onClick={onContinue} data-testid="continue">
+          {step.part === "intro" ? "Start the lesson" : last ? "Start practice" : "Continue"} <ArrowRightIcon className="h-5 w-5" />
+        </button>
+        <p className="hidden text-sm text-muted sm:block">
+          <span className="kbd">Enter</span> or <span className="kbd">→</span>
+        </p>
+      </div>
     </section>
   );
 }
@@ -98,20 +149,21 @@ function Summary({ view }: { view: SessionView }) {
   const exercises = view.blocks.flatMap((b) => b.items).filter((i): i is SessionExerciseView => i.kind === "exercise");
   const graded = exercises.filter((e) => e.lastAttempt?.isCorrect !== null && e.lastAttempt?.isCorrect !== undefined && e.type !== "reflection");
   const correct = graded.filter((e) => e.lastAttempt?.isCorrect).length;
+  const missed = graded.filter((e) => !e.lastAttempt?.isCorrect);
   const lesson = view.blocks.find((b) => b.lesson)?.lesson ?? null;
   const pct = graded.length ? Math.round((correct / graded.length) * 100) : null;
   return (
-    <section className="space-y-6 text-center animate-rise" data-testid="session-summary">
-      <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-good-soft text-good">
-        <CheckIcon className="h-9 w-9" />
-      </span>
-      <div className="space-y-1">
-        <h1 className="text-3xl font-semibold">{view.status === "abandoned" ? "Session ended" : "Session complete"}</h1>
+    <section className="space-y-8 animate-rise" data-testid="session-summary">
+      <div className="space-y-3 text-center">
+        <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-good-soft text-good">
+          <CheckIcon className="h-9 w-9" />
+        </span>
+        <h2 className="text-3xl font-semibold">{view.status === "abandoned" ? "Session ended" : "Session complete"}</h2>
         <p className="text-muted" data-testid={view.status === "completed" ? "session-complete" : undefined}>
           {view.status === "abandoned" ? "This session was ended early." : "Bien joué ! Your mistakes are scheduled for review."}
         </p>
       </div>
-      <dl className="mx-auto grid max-w-md grid-cols-2 gap-3 text-left">
+      <dl className="grid grid-cols-2 gap-3">
         <div className="card p-4">
           <dt className="text-sm text-muted">Correct</dt>
           <dd className="text-2xl font-semibold tabular-nums">
@@ -121,10 +173,27 @@ function Summary({ view }: { view: SessionView }) {
         </div>
         <div className="card p-4">
           <dt className="text-sm text-muted">{lesson ? "Lesson" : "Answered"}</dt>
-          <dd className="truncate text-lg font-semibold">{lesson ? lesson.title : `${view.progress.done} items`}</dd>
+          <dd lang={lesson ? "fr" : undefined} className="truncate text-lg font-semibold">
+            {lesson ? lesson.title : `${view.progress.done} items`}
+          </dd>
         </div>
       </dl>
-      <div className="flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
+      {missed.length > 0 && (
+        <section className="card space-y-3">
+          <h3 className="flex items-center gap-2 font-semibold">
+            <RepeatIcon className="h-5 w-5 text-accent" /> Coming back for review
+          </h3>
+          <ul className="space-y-2 text-sm">
+            {missed.map((e) => (
+              <li key={e.id} className="rounded-xl bg-surface-2 px-3 py-2">
+                <span className="text-muted">{TYPE_LABEL[e.type] ?? e.type} · </span>
+                {e.content.prompt}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+      <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:justify-center">
         {lesson && lesson.vocabulary.length > 0 && (
           <Link href="/words" className="btn-primary btn-lg">
             <CardsIcon className="h-5 w-5" /> Review this lesson&apos;s {lesson.vocabulary.length} words
@@ -135,6 +204,90 @@ function Summary({ view }: { view: SessionView }) {
         </Link>
       </div>
     </section>
+  );
+}
+
+function StatusDot({ state, n }: { state: "done" | "wrong" | "current" | "todo"; n: number | null }) {
+  const cls = {
+    done: "bg-good-soft text-good",
+    wrong: "bg-bad-soft text-bad",
+    current: "bg-accent text-on-accent",
+    todo: "bg-surface-2 text-muted",
+  }[state];
+  return (
+    <span className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[0.65rem] font-bold ${cls}`}>
+      {state === "done" ? <CheckIcon className="h-3 w-3" /> : state === "wrong" ? <CloseIcon className="h-3 w-3" /> : n}
+    </span>
+  );
+}
+
+function Outline({ view, steps, index, go }: { view: SessionView; steps: Step[]; index: number; go: (i: number) => void }) {
+  const current = steps[index];
+  return (
+    <nav aria-label="Session outline" className="space-y-6" data-testid="session-outline">
+      {view.blocks.map((b) => {
+        const learn = steps.map((s, i) => [s, i] as const).filter(([s]) => s.kind === "learn" && s.blockIndex === b.index) as [LearnStepT, number][];
+        return (
+          <section key={b.index} className="space-y-2">
+            <h3 className="eyebrow">{BLOCK_LABEL[b.type] ?? b.type}</h3>
+            {learn.length > 0 && (
+              <div className="space-y-1">
+                <p className="flex items-center gap-2 px-2 text-sm font-semibold">
+                  <BookIcon className="h-4 w-4 text-accent" /> Learn
+                </p>
+                <ol className="ml-4 space-y-0.5 border-l border-line pl-2">
+                  {learn.map(([s, at], n) => {
+                    const here = at === index;
+                    return (
+                      <li key={at}>
+                        <button
+                          onClick={() => go(at)}
+                          aria-current={here ? "step" : undefined}
+                          className={`flex w-full items-start gap-2 rounded-lg px-2 py-1.5 text-left text-sm ${here ? "bg-accent-soft font-semibold text-accent" : "text-text hover:bg-surface-2"}`}
+                        >
+                          <StatusDot state={at < index ? "done" : here ? "current" : "todo"} n={n + 1} />
+                          <span className="line-clamp-2">{learnPartTitle(s.lesson, s)}</span>
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ol>
+              </div>
+            )}
+            <div className="space-y-1">
+              {b.lesson && (
+                <p className="flex items-center gap-2 px-2 text-sm font-semibold">
+                  <CheckIcon className="h-4 w-4 text-accent" /> Practice
+                </p>
+              )}
+              <ol className={b.lesson ? "ml-4 space-y-0.5 border-l border-line pl-2" : "space-y-0.5"}>
+                {b.items.map((it, n) => {
+                  const at = steps.findIndex((s) => s.kind === "item" && s.id === it.id);
+                  const here = current.kind === "item" && current.id === it.id;
+                  const ok = itemDone(it);
+                  const wrong = it.kind === "exercise" && it.lastAttempt?.isCorrect === false;
+                  return (
+                    <li key={it.id}>
+                      <button
+                        onClick={() => go(at)}
+                        aria-current={here ? "step" : undefined}
+                        className={`flex w-full items-start gap-2 rounded-lg px-2 py-1.5 text-left text-sm ${here ? "bg-accent-soft text-accent" : "hover:bg-surface-2"}`}
+                      >
+                        <StatusDot state={ok ? (wrong ? "wrong" : "done") : here ? "current" : "todo"} n={n + 1} />
+                        <span className="min-w-0">
+                          <span className={`line-clamp-1 ${here ? "font-semibold" : ""}`}>{itemTitle(it)}</span>
+                          <span className="block text-xs text-muted">{itemKind(it)}</span>
+                        </span>
+                      </button>
+                    </li>
+                  );
+                })}
+              </ol>
+            </div>
+          </section>
+        );
+      })}
+    </nav>
   );
 }
 
@@ -160,13 +313,19 @@ export function SessionRunner({ initial }: { initial: SessionView }) {
   const items = new Map(view.blocks.flatMap((b) => b.items).map((it) => [it.id, it]));
   const step = steps[Math.min(index, steps.length - 1)];
   const lesson = view.blocks.find((b) => b.lesson)?.lesson ?? null;
-  const pct = view.progress.total ? Math.round((view.progress.done / view.progress.total) * 100) : 0;
-  const learnSteps = step.kind === "learn" ? steps.filter((s) => s.kind === "learn" && s.blockIndex === step.blockIndex) : [];
+  const learnSteps = step.kind === "learn" ? (steps.filter((s) => s.kind === "learn" && s.blockIndex === step.blockIndex) as LearnStepT[]) : [];
   const block = step.kind === "summary" ? null : view.blocks[step.blockIndex];
-  const next = () => {
-    setIndex((i) => Math.min(i + 1, steps.length - 1));
+  // The bar counts lesson cards read and questions answered, so reading moves it too.
+  const cardsRead = steps.slice(0, index).filter((s) => s.kind === "learn").length;
+  const cardsTotal = steps.filter((s) => s.kind === "learn").length;
+  const pct = cardsTotal + view.progress.total ? Math.round(((cardsRead + view.progress.done) / (cardsTotal + view.progress.total)) * 100) : 0;
+
+  const go = useCallback((i: number) => {
+    setIndex(Math.max(0, Math.min(i, steps.length - 1)));
     window.scrollTo({ top: 0 });
-  };
+  }, [steps.length]);
+  const next = useCallback(() => go(index + 1), [go, index]);
+  const back = useMemo(() => (step.kind === "learn" && index > 0 && steps[index - 1].kind === "learn" ? () => go(index - 1) : null), [step, index, steps, go]);
 
   async function finish() {
     setEnding(true);
@@ -176,14 +335,20 @@ export function SessionRunner({ initial }: { initial: SessionView }) {
     setIndex(steps.length - 1);
   }
 
+  let header: string | null = null;
+  if (block && step.kind === "item") {
+    const n = block.items.findIndex((it) => it.id === step.id) + 1;
+    header = `${block.type === "lesson" ? "Practice" : (BLOCK_LABEL[block.type] ?? block.type)} · Question ${n} of ${block.items.length}`;
+  }
+
   return (
     <div className="min-h-dvh">
       <div className="sticky top-0 z-20 border-b border-line bg-surface/95 backdrop-blur">
-        <div className="mx-auto flex h-16 max-w-7xl items-center gap-4 px-4 lg:px-8">
+        <div className="mx-auto flex h-16 max-w-[76rem] items-center gap-4 px-4 lg:px-8">
           <Link href="/" className="-ml-2 flex h-10 w-10 items-center justify-center rounded-lg text-muted hover:bg-surface-2 hover:text-text" aria-label="Save and exit">
             <CloseIcon className="h-6 w-6" />
           </Link>
-          <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-surface-2" aria-hidden="true">
+          <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-surface-2" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label="Session progress">
             <div className="h-full rounded-full bg-good transition-[width] duration-500" style={{ width: `${pct}%` }} />
           </div>
           <span className="text-sm font-semibold tabular-nums text-muted" data-testid="progress">
@@ -197,145 +362,97 @@ export function SessionRunner({ initial }: { initial: SessionView }) {
         </div>
       </div>
 
-      <div className="mx-auto max-w-7xl px-4 lg:grid lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-10 lg:px-8">
-      <div className="mx-auto w-full max-w-2xl py-8 sm:py-12">
-        <h1 className="sr-only">{view.plannedMinutes}-minute session</h1>
-        {block && step.kind !== "summary" && (
-          <p className="mb-4 text-xs font-semibold uppercase tracking-wide text-muted" data-testid="block" data-block={block.type}>
-            {block.type === "lesson" && step.kind === "item" ? "Lesson practice" : (BLOCK_LABEL[block.type] ?? block.type)}
-          </p>
-        )}
-
-        {step.kind === "learn" && (
-          <LearnStep key={index} step={step} onContinue={next} total={learnSteps.length} position={learnSteps.indexOf(step) + 1} />
-        )}
-
-        {step.kind === "item" &&
-          (() => {
-            const it = items.get(step.id)!;
-            if (it.kind === "review") {
-              const finished = it.done || reviewed.has(it.id);
-              return (
-                <div className="space-y-4">
-                  <ReviewCard
-                    key={it.id}
-                    id={it.id}
-                    exerciseType={it.exerciseType}
-                    instructions={it.instructions}
-                    prompt={it.prompt}
-                    conceptTitle={it.conceptTitle}
-                    sessionId={view.id}
-                    done={it.done}
-                    onDone={() => {
-                      setReviewed((s) => new Set(s).add(it.id));
-                      void refresh();
-                    }}
-                  />
-                  {finished && (
-                    <button className="btn-primary btn-lg w-full sm:w-auto" onClick={next} data-testid="continue" autoFocus>
-                      Continue <ArrowRightIcon className="h-5 w-5" />
-                    </button>
-                  )}
-                </div>
-              );
-            }
-            return <ExerciseCard key={it.id} item={it} index={0} onChanged={() => void refresh()} onContinue={next} />;
-          })()}
-
-        {step.kind === "summary" && (view.status === "completed" || view.status === "abandoned" || view.progress.done === view.progress.total) && (
-          <Summary view={view} />
-        )}
-        {step.kind === "summary" && view.status !== "completed" && view.status !== "abandoned" && view.progress.done < view.progress.total && (
-          <section className="space-y-4 text-center">
-            <p>Some items are still open.</p>
-            <button className="btn-primary" onClick={() => setIndex(firstOpen)}>
-              Go back to them
-            </button>
-          </section>
-        )}
-
-        <div className="mt-12 space-y-3 border-t border-line pt-4 text-center text-sm text-muted">
-          {step.kind !== "summary" && view.status !== "completed" && (
-            <button className="underline-offset-2 hover:underline" onClick={() => void finish()} disabled={ending}>
-              End session early
-            </button>
+      <div className="mx-auto max-w-[76rem] px-4 lg:grid lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-12 lg:px-8 xl:grid-cols-[minmax(0,1fr)_22rem]">
+        <div className="mx-auto w-full max-w-[42rem] py-8 sm:py-12">
+          <h1 className="sr-only">{view.plannedMinutes}-minute session</h1>
+          {block && step.kind === "item" && (
+            <p className="eyebrow mb-5" data-testid="block" data-block={block.type}>
+              {header}
+            </p>
           )}
-          <div className="text-left">
-            <ReportProblem />
-          </div>
-        </div>
-      </div>
 
-      {/* Desktop side panel: where you are in the session, and the lesson one click away. */}
-      <aside className="hidden py-8 lg:block" aria-label="Session panel">
-        <div className="card sticky top-24 max-h-[calc(100dvh-8rem)] space-y-4 overflow-y-auto p-5">
-          <div className="flex rounded-xl bg-surface-2 p-1 text-sm font-semibold" role="tablist">
-            {(["outline", ...(lesson ? (["notes"] as const) : [])] as const).map((t) => (
-              <button
-                key={t}
-                role="tab"
-                aria-selected={sideTab === t}
-                onClick={() => setSideTab(t)}
-                className={`flex-1 rounded-lg px-3 py-1.5 ${sideTab === t ? "bg-surface text-accent shadow-sm" : "text-muted hover:text-text"}`}
-                data-testid={t === "notes" ? "side-notes-tab" : "side-outline-tab"}
-              >
-                {t === "outline" ? "Outline" : "Lesson notes"}
-              </button>
-            ))}
-          </div>
-          {sideTab === "notes" && lesson ? (
-            <div data-testid="lesson-notes" className="text-[0.95rem]">
-              <LessonContent lesson={lesson} />
-            </div>
-          ) : (
-            <ol className="space-y-4" data-testid="session-outline">
-              {view.blocks.map((b) => {
-                const firstLearn = steps.findIndex((s) => s.kind === "learn" && s.blockIndex === b.index);
+          {step.kind === "learn" && <LearnStep key={index} step={step} steps={learnSteps} position={learnSteps.indexOf(step) + 1} onContinue={next} onBack={back} />}
+
+          {step.kind === "item" &&
+            (() => {
+              const it = items.get(step.id)!;
+              if (it.kind === "review") {
+                const finished = it.done || reviewed.has(it.id);
                 return (
-                  <li key={b.index} className="space-y-1.5">
-                    <p className="text-xs font-semibold uppercase tracking-wide text-muted">{BLOCK_LABEL[b.type] ?? b.type}</p>
-                    <ul className="space-y-1">
-                      {firstLearn >= 0 && (
-                        <li>
-                          <button
-                            onClick={() => setIndex(firstLearn)}
-                            className={`flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left text-sm ${step.kind === "learn" && step.blockIndex === b.index ? "bg-accent-soft font-semibold text-accent" : "hover:bg-surface-2"}`}
-                          >
-                            <BookIcon className="h-4 w-4 shrink-0" /> Read: {b.lesson?.title}
-                          </button>
-                        </li>
-                      )}
-                      {b.items.map((it, n) => {
-                        const at = steps.findIndex((s) => s.kind === "item" && s.id === it.id);
-                        const current = step.kind === "item" && step.id === it.id;
-                        const ok = itemDone(it);
-                        const correct = it.kind === "exercise" ? it.lastAttempt?.isCorrect : null;
-                        return (
-                          <li key={it.id}>
-                            <button
-                              onClick={() => setIndex(at)}
-                              className={`flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left text-sm ${current ? "bg-accent-soft font-semibold text-accent" : "hover:bg-surface-2"}`}
-                            >
-                              <span
-                                className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[0.65rem] font-bold ${
-                                  ok ? (correct === false ? "bg-bad-soft text-bad" : "bg-good-soft text-good") : current ? "bg-accent text-on-accent" : "bg-surface-2 text-muted"
-                                }`}
-                              >
-                                {ok ? (correct === false ? <CloseIcon className="h-3 w-3" /> : <CheckIcon className="h-3 w-3" />) : n + 1}
-                              </span>
-                              <span className="truncate">{it.kind === "review" ? "Past mistake" : (OUTLINE_LABEL[it.type] ?? it.type)}</span>
-                            </button>
-                          </li>
-                        );
-                      })}
-                    </ul>
-                  </li>
+                  <div className="space-y-4">
+                    <ReviewCard
+                      key={it.id}
+                      id={it.id}
+                      exerciseType={it.exerciseType}
+                      instructions={it.instructions}
+                      prompt={it.prompt}
+                      conceptTitle={it.conceptTitle}
+                      sessionId={view.id}
+                      done={it.done}
+                      onDone={() => {
+                        setReviewed((s) => new Set(s).add(it.id));
+                        void refresh();
+                      }}
+                    />
+                    {finished && (
+                      <button className="btn-primary btn-lg w-full sm:w-auto" onClick={next} data-testid="continue" autoFocus>
+                        Continue <ArrowRightIcon className="h-5 w-5" />
+                      </button>
+                    )}
+                  </div>
                 );
-              })}
-            </ol>
+              }
+              return <ExerciseCard key={it.id} item={it} index={0} onChanged={() => void refresh()} onContinue={next} showConcept={block?.type !== "lesson"} />;
+            })()}
+
+          {step.kind === "summary" && (view.status === "completed" || view.status === "abandoned" || view.progress.done === view.progress.total) && <Summary view={view} />}
+          {step.kind === "summary" && view.status !== "completed" && view.status !== "abandoned" && view.progress.done < view.progress.total && (
+            <section className="space-y-4 text-center">
+              <p>Some items are still open.</p>
+              <button className="btn-primary" onClick={() => setIndex(firstOpen)}>
+                Go back to them
+              </button>
+            </section>
           )}
+
+          <div className="mt-16 flex flex-wrap items-start justify-between gap-3 border-t border-line pt-4 text-sm text-muted">
+            <ReportProblem />
+            {step.kind !== "summary" && view.status !== "completed" && (
+              <button className="text-xs underline-offset-2 hover:text-text hover:underline" onClick={() => void finish()} disabled={ending}>
+                End session early
+              </button>
+            )}
+          </div>
         </div>
-      </aside>
+
+        {/* Desktop side panel: where you are in the session, and the lesson one click away. */}
+        <aside className="hidden py-8 sm:py-12 lg:block" aria-label="Session panel">
+          <div className="card sticky top-24 max-h-[calc(100dvh-8rem)] space-y-5 overflow-y-auto p-4">
+            {lesson && (
+              <div className="flex rounded-xl bg-surface-2 p-1 text-sm font-semibold" role="tablist">
+                {(["outline", "notes"] as const).map((t) => (
+                  <button
+                    key={t}
+                    role="tab"
+                    aria-selected={sideTab === t}
+                    onClick={() => setSideTab(t)}
+                    className={`flex-1 rounded-lg px-3 py-1.5 ${sideTab === t ? "bg-surface text-accent shadow-sm" : "text-muted hover:text-text"}`}
+                    data-testid={t === "notes" ? "side-notes-tab" : "side-outline-tab"}
+                  >
+                    {t === "outline" ? "Outline" : "Lesson notes"}
+                  </button>
+                ))}
+              </div>
+            )}
+            {sideTab === "notes" && lesson ? (
+              <div data-testid="lesson-notes">
+                <LessonContent lesson={lesson} compact />
+              </div>
+            ) : (
+              <Outline view={view} steps={steps} index={index} go={go} />
+            )}
+          </div>
+        </aside>
       </div>
 
       {notesOpen && lesson && (
@@ -353,7 +470,7 @@ export function SessionRunner({ initial }: { initial: SessionView }) {
                 <CloseIcon className="h-4 w-4" /> Close
               </button>
             </div>
-            <LessonContent lesson={lesson} />
+            <LessonContent lesson={lesson} compact />
           </div>
         </div>
       )}

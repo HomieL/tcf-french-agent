@@ -389,18 +389,33 @@ test.describe("learning path for a complete beginner", () => {
     await expect(page.getByTestId("path-lesson").filter({ hasText: "Les sons et l'écriture" })).toHaveAttribute("data-status", "next");
     await page.getByRole("link", { name: "Preview" }).click();
     await expect(page.getByRole("heading", { name: "Les sons et l'écriture", level: 1 })).toBeVisible();
-    await expect(page.getByText("Common letter groups")).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Common letter groups" })).toBeVisible();
+    await expect(page.getByRole("navigation", { name: "On this page" })).toContainText("Silent final letters");
 
     await page.goto("/");
     await page.getByRole("radio", { name: "15 min" }).click();
     await page.getByTestId("start-session").click();
     await expect(page.getByTestId("lesson-step")).toHaveAttribute("data-part", "intro");
+    // The overview lists the rules by title before the first card.
+    await expect(page.getByTestId("lesson-overview")).toContainText("Silent final letters");
     await page.getByTestId("continue").click();
     await expect(page.getByTestId("lesson-step")).toHaveAttribute("data-part", "explain");
+    // Each rule is a card with its own heading; French in it is marked as French.
+    await expect(page.getByTestId("rule").getByRole("heading", { level: 2 })).toHaveText("Spelling is predictable");
+    await page.getByTestId("continue").click();
+    await expect(page.getByTestId("rule").locator('[lang="fr"]').first()).toBeVisible();
+    // Back returns to the previous card; the outline names questions by their prompt, not their type.
+    await page.getByRole("button", { name: "Back" }).click();
+    await expect(page.getByTestId("rule").getByRole("heading", { level: 2 })).toHaveText("Spelling is predictable");
+    await expect(page.getByTestId("session-outline")).toContainText("which letter is silent?");
 
     const answered = await runSession(page, async (card) => {
       await answerCard(card, await rightAnswer(page, card));
       await expect(card.getByTestId("verdict")).toHaveText("Correct");
+      if ((await card.getAttribute("data-type"))?.includes("choice")) {
+        // Choice items keep their options on screen, the right one marked.
+        await expect(card.getByTestId("answered-options")).toBeVisible();
+      }
       await expect(card.getByTestId("explanation")).toBeVisible();
       // The lesson stays one click away while practising (side panel tab on desktop).
       if (!(await page.getByTestId("lesson-notes").isVisible())) {

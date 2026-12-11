@@ -6,6 +6,8 @@ import { SpeakButton } from "./speak-button";
 
 /** Exercise types whose expected answer is French (worth hearing). */
 const FRENCH_ANSWER = new Set(["fill_blank", "translation", "sentence_correction", "dictation"]);
+/** Choice items show the right option marked in the list itself. */
+const CHOICE = new Set(["multiple_choice", "listen_choice", "reading_mcq"]);
 
 export function FeedbackPanel({ fb, exerciseType }: { fb: AttemptFeedback; exerciseType?: string }) {
   if (fb.status === "rejected") {
@@ -64,7 +66,7 @@ export function FeedbackPanel({ fb, exerciseType }: { fb: AttemptFeedback; exerc
       {fb.message && <p className="text-muted">{fb.message}</p>}
       {fb.feedbackSummary && fb.evaluationSource === "llm" && <p>{fb.feedbackSummary}</p>}
 
-      {fb.expectedAnswers && !fb.isCorrect && (
+      {fb.expectedAnswers && !fb.isCorrect && !CHOICE.has(exerciseType ?? "") && (
         <p className="text-lg">
           <span className="text-muted">Expected: </span>
           <span className="font-semibold">{fb.expectedAnswers.join(" / ")}</span>
