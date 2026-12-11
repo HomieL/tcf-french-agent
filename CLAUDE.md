@@ -33,7 +33,8 @@ Fixed feedback eval set: `evals/feedback/cases.v1.json` (57 synthetic cases: 46 
 (`lib/eval/runner.ts`; reports committed in `evals/feedback/reports/`; paid providers need `--allow-spend`). Never claim teacher agreement until cases are `teacher_reviewed`.
 Grading (`docs/grading.md`, milestone Grading): closed text items that miss the key go first to the offline analyzer (`lib/grading/`: word alignment +
 a Lexique 3.83 form table in `content/morph/`, CC BY-SA), which explains provable form errors (auxiliary, person, agreement, determiners, elision,
-negation, accents, misspellings) with no model call; anything else is "unsure" and goes to the model.
+negation, accents, misspellings, homophones via Lexique pronunciations, hyphens) with no model call; anything else is "unsure" and goes to the model.
+Dictation ignores punctuation and capitals.
 Learning path (zero → B2, `docs/curriculum.md`): 63 lessons in `content/curriculum/` (one knowledge point each; order from the
 Eaquals/CIEP CEFR inventory + MIFI programme-cadre; original text, not teacher-reviewed), learner placement on the profile
 (`starting_level`), `lesson_progress` (learner data), decisions in `domain/curriculum.ts` (resume / new / consolidate, gated on

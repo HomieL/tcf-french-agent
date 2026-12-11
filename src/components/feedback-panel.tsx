@@ -150,7 +150,8 @@ export function FeedbackPanel({ fb, exerciseType, compact = false }: { fb: Attem
 
       {fb.explanation && (
         <p className="rounded-xl bg-surface p-3" data-testid="explanation">
-          <span className="font-semibold">Why: </span>
+          {/* Listening items explain what was heard or meant, not why: no "Why:" label there. */}
+          {!(exerciseType === "dictation" || exerciseType === "listen_choice") && <span className="font-semibold">Why: </span>}
           {fb.explanation}
         </p>
       )}

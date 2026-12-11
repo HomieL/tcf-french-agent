@@ -10,7 +10,8 @@
 import { stripAccents } from "@/lib/domain/text";
 import type { ERROR_CATEGORIES, RawEvaluation } from "@/lib/llm/schemas";
 
-import { analyses, isKnownForm, type Analysis } from "./morphology";
+import { senseOf } from "./homophones";
+import { analyses, isKnownForm, soundAlike, type Analysis } from "./morphology";
 
 export const OFFLINE_GRADER = "offline:v1";
 
@@ -24,6 +25,8 @@ export type EditClass =
   | "contraction"
   | "elision"
   | "negation"
+  | "homophone"
+  | "hyphen"
   | "accent"
   | "misspelling"
   | "other";
@@ -39,6 +42,8 @@ const PRIORITY: EditClass[] = [
   "contraction",
   "elision",
   "negation",
+  "homophone",
+  "hyphen",
   "accent",
   "misspelling",
   "other",
@@ -164,6 +169,9 @@ const ELIDABLE: Record<string, string> = { le: "l'", la: "l'", de: "d'", je: "j'
 
 const VOWEL_START = /^[aeiouyhàâäéèêëîïôöùûü]/i;
 
+/** Pronouns that follow a verb with a hyphen: inversion (allez-vous, est-ce) and imperatives (donne-moi, allons-y). */
+const PRONOUNS = new Set(["je", "tu", "il", "elle", "on", "nous", "vous", "ils", "elles", "ce", "moi", "toi", "lui", "leur", "le", "la", "les", "y", "en"]);
+
 const PERSON: Record<string, string> = {
   "1s": "je",
   "2s": "tu",
@@ -207,7 +215,8 @@ function finite(a: Analysis): Map<string, Set<string>> {
 }
 const isVerb = (a: Analysis) => a.pos === "VER" || a.pos === "AUX";
 const participle = (a: Analysis) => a.verb.find((f) => f.startsWith("par:pas"));
-const infinitive = (a: Analysis) => a.verb.includes("inf");
+/** The infinitive is the lemma itself (Lexique also tags some other forms "inf"). */
+const infinitive = (a: Analysis, form: string) => form === a.lemma && a.verb.includes("inf");
 
 function levenshtein(a: string, b: string): number {
   const d = Array.from({ length: b.length + 1 }, (_, j) => j);
@@ -244,7 +253,25 @@ function nounGender(words: string[]): { noun: string; gender: string } | null {
   return null;
 }
 
+function homophone(x: string, y: string): PairResult {
+  const sx = senseOf(x);
+  const sy = senseOf(y);
+  return {
+    cls: "homophone",
+    concept: "other",
+    explanation: `${q(y)}${sy ? ` (${sy})` : ""} and ${q(x)}${sx ? ` (${sx})` : ""} sound the same. Here it is ${q(y)}.`,
+  };
+}
+
+/** Same-word mistakes that cannot be heard get a note: in dictation they are the whole difficulty. */
+const HEARD_THE_SAME: EditClass[] = ["person", "participle", "infinitive", "agreement"];
+
 function classifyPair(x: string, y: string, ctx: PairContext): PairResult {
+  const r = classifyPairInner(x, y, ctx);
+  return HEARD_THE_SAME.includes(r.cls) && soundAlike(x, y) ? { ...r, explanation: `${r.explanation} ${q(x)} and ${q(y)} sound the same.` } : r;
+}
+
+function classifyPairInner(x: string, y: string, ctx: PairContext): PairResult {
   // Elision (je → j'), which a longer edit can contain: « Je suis allé » for « J'ai allé ».
   if (ELIDABLE[x] === y) return { cls: "elision", concept: "other", explanation: `Before a vowel sound, ${q(x)} becomes ${q(y)}.` };
   if (ELIDABLE[y] === x) return { cls: "elision", concept: "other", explanation: `${q(y)} only shortens to ${q(x)} before a vowel sound.` };
@@ -254,6 +281,7 @@ function classifyPair(x: string, y: string, ctx: PairContext): PairResult {
     const xa = analyses(x);
     const ya = analyses(y);
     const different = xa.length > 0 && ya.length > 0 && !xa.some((a) => ya.some((b) => a.lemma === b.lemma));
+    if (different && soundAlike(x, y)) return homophone(x, y);
     return {
       cls: "accent",
       concept: "orthographe_accents",
@@ -331,14 +359,23 @@ function classifyPair(x: string, y: string, ctx: PairContext): PairResult {
             explanation: `The past participle agrees here: ${q(y)}${what ? ` (${what})` : ""}.`,
           };
         }
-        if (pb && infinitive(a)) {
+        if (pb && infinitive(a, x)) {
           return {
             cls: "participle",
             concept: "other",
-            explanation: `After ${q(ctx.prevKey ?? "the auxiliary")}, use the past participle ${q(y)}, not the infinitive ${q(x)}. They sound the same.`,
+            explanation: `After ${q(ctx.prevKey ?? "the auxiliary")}, use the past participle ${q(y)}, not the infinitive ${q(x)}.`,
           };
         }
-        if (infinitive(b) && (pa || finite(a).size > 0)) {
+        if (infinitive(a, x) && !pb && finite(b).size > 0) {
+          const [tense, persons] = [...finite(b)].sort(([s], [t]) => tenseRank(s) - tenseRank(t))[0];
+          const who = [...persons].map((p) => PERSON[p]).filter(Boolean).join(" / ");
+          return {
+            cls: "person",
+            concept: "other",
+            explanation: `Here the verb is conjugated: ${q(y)} is the form of ${q(b.lemma)} that goes with ${who}${TENSE[tense] ? ` (${TENSE[tense]})` : ""}.`,
+          };
+        }
+        if (infinitive(b, y) && (pa || finite(a).size > 0)) {
           return {
             cls: "infinitive",
             concept: "other",
@@ -376,6 +413,10 @@ function classifyPair(x: string, y: string, ctx: PairContext): PairResult {
     }
   }
 
+  // Two different words that sound the same (et / est, son / sont, ces / ses).
+  // Forms of the same word (mangerai / mangerais) are a tense or mood choice, left to the model.
+  if (xa.length > 0 && ya.length > 0 && !xa.some((a) => ya.some((b) => a.lemma === b.lemma)) && soundAlike(x, y)) return homophone(x, y);
+
   // A word that is not French, close to the key's word.
   if (!isKnownForm(x) && y.length >= 4 && levenshtein(stripAccents(x), stripAccents(y)) <= 2) {
     return { cls: "misspelling", concept: "other", explanation: `Check the spelling: ${q(y)}.` };
@@ -393,6 +434,8 @@ const HINT: Record<EditClass, string> = {
   contraction: "Some words merge in French.",
   elision: "Look at the words before a vowel.",
   negation: "Check the negation.",
+  homophone: "Two words sound alike here: which one is it?",
+  hyphen: "Check the hyphens.",
   accent: "Look at the accents.",
   misspelling: "Check the spelling.",
   other: "Compare with the expected answer.",
@@ -408,6 +451,8 @@ const CATEGORY: Record<EditClass, OfflineEdit["category"]> = {
   contraction: "grammar",
   elision: "spelling",
   negation: "grammar",
+  homophone: "spelling",
+  hyphen: "spelling",
   accent: "spelling",
   misspelling: "spelling",
   other: "grammar",
@@ -423,6 +468,20 @@ function classifyEdit(e: RawEdit, keyTokens: Token[]): PairResult {
     return { cls: "negation", concept: "other", explanation: `French negation has two parts: ${q("ne … pas")}. Add ${q(bk[0])} before the verb.` };
   }
   if (ak.length === 0 || bk.length === 0) return { cls: "other", concept: "other", explanation: "" };
+
+  const flat = (ws: string[]) => ws.join(" ").replace(/[-‑]/g, " ");
+  if (flat(ak) === flat(bk)) {
+    const hyphenated = bk.find((w) => /[-‑]/.test(w));
+    if (!hyphenated) return { cls: "hyphen", concept: "other", explanation: `No hyphen here: ${q(bk.join(" "))}.` };
+    const last = hyphenated.split(/[-‑]/).at(-1)!;
+    return {
+      cls: "hyphen",
+      concept: "other",
+      explanation: PRONOUNS.has(last)
+        ? `The verb and the pronoun after it are joined with a hyphen: ${q(hyphenated)}.`
+        : `This is written with a hyphen: ${q(hyphenated)}.`,
+    };
+  }
 
   const joined = ak.join(" ");
   if (bk.length === 1 && CONTRACTIONS[joined] === bk[0]) {
@@ -446,11 +505,19 @@ function classifyEdit(e: RawEdit, keyTokens: Token[]): PairResult {
   return best ?? { cls: "other", concept: "other", explanation: "" };
 }
 
+/** Share of words in common, counting the parts of hyphenated words (« donne moi » and « donne-moi » are close). */
+function similarityOf(a: Token[], b: Token[]): number {
+  const parts = (ts: Token[]) => ts.flatMap((t) => t.key.split(/[-‑]/)).map((key) => ({ key, start: 0, end: 0 }));
+  const pa = parts(a);
+  const pb = parts(b);
+  return pa.length + pb.length === 0 ? 1 : (2 * align(pa, pb).common) / (pa.length + pb.length);
+}
+
 function analyzeOne(response: string, target: string): OfflineResult {
   const a = tokenize(response);
   const b = tokenize(target);
-  const { ops, common } = align(a, b);
-  const similarity = a.length + b.length === 0 ? 1 : (2 * common) / (a.length + b.length);
+  const { ops } = align(a, b);
+  const similarity = similarityOf(a, b);
   const edits: OfflineEdit[] = groupEdits(ops).map((e) => {
     const r = classifyEdit(e, b);
     // Anchor an insertion to the next (or previous) shared word so the quoted fragment is the learner's own.

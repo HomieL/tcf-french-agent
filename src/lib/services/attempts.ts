@@ -123,14 +123,17 @@ export async function submitExerciseAttempt(
     pipeline.transition("matched", "mcq");
   } else if (content.type === "dictation") {
     // Dictation is about hearing the exact words: an answer key is the right judge, never the model.
+    // Punctuation and capitals cannot be heard, so the same words count as correct.
     const match = matchAcceptedAnswer(content, response);
+    const offline = match === "exact" ? null : gradeOffline(content, response);
+    const right = match === "exact" || offline?.result.isCorrect === true;
     evaluation = deterministicEvaluation(
-      match === "exact",
-      match === "exact" ? "Correct." : match === "accent_only" ? "Almost: you heard the words, only the accents differ." : `You heard: « ${content.audioText} »`,
+      right,
+      right ? "Correct." : match === "accent_only" ? "Almost: you heard the words, only the accents differ." : `You heard: « ${content.audioText} »`,
     );
-    // The offline analyzer names the differences it can prove (agreement, accents...); the verdict stays the key's.
-    if (match !== "exact") evaluation = { ...evaluation, errors: gradeOffline(content, response)?.evaluation.errors ?? [] };
-    pipeline.transition("matched", `dictation_${match}`);
+    // The offline analyzer names the differences it can prove (homophones, agreement, hyphens...).
+    if (!right && offline?.evaluation.errors.length) evaluation = { ...evaluation, provider: offline.evaluation.provider, errors: offline.evaluation.errors };
+    pipeline.transition("matched", `dictation_${right && match !== "exact" ? "same_words" : match}`);
   } else if (hasAcceptedAnswers(content) && matchAcceptedAnswer(content, response) === "exact") {
     evaluation = deterministicEvaluation(true, "Correct.");
     pipeline.transition("matched", "exact_match");

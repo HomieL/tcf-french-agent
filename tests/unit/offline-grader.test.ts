@@ -61,10 +61,52 @@ describe("offline grader: provable mistakes", () => {
     expect(classes("Je mange pas de viande.", "Je ne mange pas de viande.")).toEqual(["negation"]);
     expect(one("Je mange pas de viande.", "Je ne mange pas de viande.").edits[0]).toMatchObject({ original: "mange", correction: "ne mange" });
     expect(classes("Je vais à l'hopital.", "Je vais à l'hôpital.")).toEqual(["accent"]);
-    expect(one("Il a un chien.", "Il à un chien.").edits[0].explanation).toContain("different words");
+    expect(one("Il va a Paris.", "Il va à Paris.").edits[0].explanation).toContain("sound the same");
     expect(classes("Demain, je pourai venir.", "Demain, je pourrai venir.")).toEqual(["misspelling"]);
     expect(classes("J'ai manger une pomme.", "J'ai mangé une pomme.")).toEqual(["participle"]);
     expect(classes("Je vais mangé.", "Je vais manger.")).toEqual(["infinitive"]);
+  });
+});
+
+describe("offline grader: dictation-style mistakes", () => {
+  it("explains a missing hyphen, and ignores capitals and punctuation", () => {
+    const r = one("bonjour madame, comment allez vous", "Bonjour, madame. Comment allez-vous ?");
+    expect(r).toMatchObject({ confident: true, isCorrect: false });
+    expect(r.edits).toEqual([
+      expect.objectContaining({
+        cls: "hyphen",
+        original: "allez vous",
+        correction: "allez-vous",
+        explanation: "The verb and the pronoun after it are joined with a hyphen: “allez-vous”.",
+      }),
+    ]);
+    expect(one("Donne moi le pain.", "Donne-moi le pain.").confident).toBe(true);
+    expect(one("C'est peut être vrai.", "C'est peut-être vrai.").edits[0].explanation).toBe("This is written with a hyphen: “peut-être”.");
+    expect(one("Vous êtes bien-venu.", "Vous êtes bienvenu.").edits).toHaveLength(1);
+  });
+
+  it("tells homophones apart with their meanings", () => {
+    expect(one("Il et grand.", "Il est grand.").edits[0]).toMatchObject({
+      cls: "homophone",
+      explanation: "“est” (is, from être) and “et” (and) sound the same. Here it is “est”.",
+    });
+    expect(classes("Ils son partis.", "Ils sont partis.")).toEqual(["homophone"]);
+    expect(classes("Il va a Paris.", "Il va à Paris.")).toEqual(["homophone"]);
+    expect(one("Ils ont un verre.", "Ils ont un vert.").edits[0].explanation).toBe("“vert” (green) and “verre” (glass) sound the same. Here it is “vert”.");
+  });
+
+  it("says when two forms of the same verb sound the same", () => {
+    expect(one("Tu as manger ?", "Tu as mangé ?").edits[0].explanation).toBe(
+      "After “as”, use the past participle “mangé”, not the infinitive “manger”. “manger” and “mangé” sound the same.",
+    );
+    expect(one("Vous manger ici.", "Vous mangez ici.").edits[0]).toMatchObject({
+      cls: "person",
+      explanation: "Here the verb is conjugated: “mangez” is the form of “manger” that goes with vous (present). “manger” and “mangez” sound the same.",
+    });
+  });
+
+  it("leaves a tense that sounds alike to the model", () => {
+    expect(one("Je mangerais demain.", "Je mangerai demain.").confident).toBe(false);
   });
 });
 

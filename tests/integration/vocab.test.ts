@@ -12,7 +12,7 @@ import { submitExerciseAttempt } from "@/lib/services/attempts";
 import { upsertProfile } from "@/lib/services/profile";
 import { planSession } from "@/lib/services/sessions";
 import { dueWords, getWordsOverview, learnNewWords, reviewWord } from "@/lib/services/vocab";
-import { PROFILE, ScriptedProvider, T0, USER, days, freshDb } from "./helpers";
+import { PROFILE, ScriptedProvider, T0, USER, days, freshDb, insertExercises } from "./helpers";
 
 let db: Db;
 let provider: ScriptedProvider;
@@ -114,6 +114,26 @@ describe("listening", () => {
     const fb = await submitExerciseAttempt(db, provider, USER, { exerciseId: item.id, response: noAccents === text ? "zzz" : noAccents }, T0);
     expect(fb).toMatchObject({ status: "applied", isCorrect: false, evaluationSource: "deterministic" });
     expect(fb.message).toBeTruthy();
+    expect(provider.analyzeCalls).toBe(0);
+  });
+
+  it("dictation: the same words count as correct whatever the punctuation; a missing hyphen is explained", async () => {
+    await beginner();
+    const view = await planSession(db, provider, USER, { minutes: 30 }, T0);
+    const items = view.blocks.flatMap((b) => b.items).filter((i) => i.kind === "exercise");
+    const [first] = items.filter((i) => i.type === "dictation");
+    const [ex] = await db.select().from(exercises).where(eq(exercises.id, first.id));
+    if (ex.content.type !== "dictation") throw new Error("not a dictation");
+    const loose = ex.content.audioText.replace(/[.,!?;:«»]/g, " ").toLowerCase();
+    const fb = await submitExerciseAttempt(db, provider, USER, { exerciseId: first.id, response: loose }, T0);
+    expect(fb).toMatchObject({ isCorrect: true, errors: [] });
+
+    const { ids } = await insertExercises(db, [
+      { content: { type: "dictation", instructions: "", prompt: "Write the sentence you hear.", audioText: "Comment allez-vous ?", acceptedAnswers: ["Comment allez-vous ?"], hint: null } },
+    ]);
+    const hyphen = await submitExerciseAttempt(db, provider, USER, { exerciseId: ids[0], response: "comment allez vous" }, T0);
+    expect(hyphen).toMatchObject({ isCorrect: false, grader: "dictionary" });
+    expect(hyphen.errors[0].explanation).toContain("joined with a hyphen");
     expect(provider.analyzeCalls).toBe(0);
   });
 

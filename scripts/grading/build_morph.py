@@ -8,9 +8,10 @@ build reads. Standard library only; reads data, never code.
 Kept: every form of the lemmas in the app's word list (src/lib/content/vocab/words.json), of every grammar word
 (articles, pronouns, determiners, prepositions, conjunctions, auxiliaries), and of every other lemma at least
 MIN_FREQ times per million words in books. Output: one line per (lemma, part of speech):
-    lemma <TAB> POS <TAB> form=features|form=features|...
+    lemma <TAB> POS <TAB> form=features#pronunciation|form=features#pronunciation|...
 Features are gender+number for nominal words ("fs", "mp", "s", ""), and for verbs Lexique's infover entries
-joined by "," (e.g. "ind:pre:1s,ind:pre:3s"), with ":<gender><number>" added to past participles.
+joined by "," (e.g. "ind:pre:1s,ind:pre:3s"), with ":<gender><number>" added to past participles. The
+pronunciation is Lexique's phonological code (et, est: "e"), used to recognise homophones.
 """
 
 import csv
@@ -24,12 +25,12 @@ GRAMMAR = {
     "ADJ:pos", "ADJ:dem", "ADJ:int", "ADJ:ind", "ADJ:num", "AUX",
 }
 SKIP = {"", "ONO", "LIA"}
-SEPARATORS = ("\t", "|", "=")
+SEPARATORS = ("\t", "|", "=", "#")
 
 
 def features(r):
     if r["cgram"] in ("VER", "AUX"):
-        parts = [p for p in r["infover"].split(";") if p]
+        parts = list(dict.fromkeys(p for p in r["infover"].split(";") if p))
         parts = [p + ":" + r["genre"] + r["nombre"] if p == "par:pas" else p for p in parts]
         return ",".join(parts)
     return r["genre"] + r["nombre"]
@@ -57,6 +58,7 @@ def main():
             r["genre"] = next(iter(noun_genders[r["lemme"]]))
 
     entries = defaultdict(dict)
+    phons = {}
     for r in rows:
         cg, lemma, form = r["cgram"], r["lemme"], r["ortho"]
         if cg in SKIP or any(s in form or s in lemma for s in SEPARATORS):
@@ -67,9 +69,10 @@ def main():
         f = features(r)
         prev = feats.get(form)
         feats[form] = f if prev is None or prev == f else ",".join(sorted(set(prev.split(",")) | set(f.split(","))))
+        phons.setdefault((lemma, cg, form), r["phon"])
 
     lines = sorted(
-        f"{lemma}\t{cg}\t" + "|".join(f"{form}={feats[form]}" for form in sorted(feats))
+        f"{lemma}\t{cg}\t" + "|".join(f"{form}={feats[form]}#{phons[(lemma, cg, form)]}" for form in sorted(feats))
         for (lemma, cg), feats in entries.items()
     )
     out = {

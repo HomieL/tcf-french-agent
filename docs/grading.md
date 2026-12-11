@@ -40,7 +40,7 @@ the key does not list.
 | Item | Grader | Model call |
 | --- | --- | --- |
 | Choice (MCQ, reading, listening) | Answer key | Never |
-| Dictation | Answer key; the offline analyzer adds the explanations it can prove | Never |
+| Dictation | Answer key, ignoring punctuation and capitals (they cannot be heard); the offline analyzer adds the explanations it can prove | Never |
 | Closed text item, exact match | Answer key | Never |
 | Closed text item, offline analyzer **confident** | Offline analyzer | Never |
 | Closed text item, offline analyzer **unsure** | Model, when available | Yes |
@@ -69,19 +69,27 @@ blank filled in). Output: a proposal in the same shape as a model evaluation, pl
 | Class | Test | Category | Example explanation |
 | --- | --- | --- | --- |
 | Auxiliary | A form of *avoir* where the key has *être* (or the reverse), followed by a past participle | grammar | "“aller” forms the passé composé with “être”, not “avoir”: “sommes allés”." |
-| Person | Same verb and tense; another person | grammar | "“allons” is the form of “aller” that goes with nous (present)." |
+| Person | Same verb and tense, another person; or the infinitive where the key conjugates | grammar | "“allons” is the form of “aller” that goes with nous (present)." |
 | Participle / infinitive | Same verb; infinitive where the key has the past participle after an auxiliary, or the reverse | grammar | "After “ai”, use the past participle “mangé”, not the infinitive “manger”." |
 | Agreement | Same adjective, participle or noun; only gender and/or number differ | grammar | "The adjective agrees with the noun: “grande” (feminine singular)." |
 | Determiner | Same kind of determiner (definite, indefinite, possessive, demonstrative) in another gender/number, or the form before a vowel | grammar | "“maison” is feminine, so it takes “la”." / "Before a vowel sound, “ma” becomes “mon”: “mon amie”." |
 | Contraction | *à le*, *à les*, *de le*, *de les* for *au*, *aux*, *du*, *des* | grammar | "“à le” always merges into “au”." |
 | Elision | *je*, *le*, *de*… not shortened before a vowel, or shortened where they should not be | spelling | "Before a vowel sound, “je” becomes “j'”." |
 | Negation | Missing *ne* / *n'* | grammar | "French negation has two parts: “ne … pas”." |
+| Homophone | Two different words with the same pronunciation in Lexique (not forms of one word) | spelling | "“est” (is, from être) and “et” (and) sound the same. Here it is “est”." |
+| Hyphen | The same words with or without hyphens | spelling | "The verb and the pronoun after it are joined with a hyphen: “allez-vous”." |
 | Accent | Same letters once accents are removed | spelling | "Watch the accents: “hôpital”." (or, for *a/à*, *ou/où*: different words) |
 | Misspelling | Learner word is not in the lexicon and is within 2 edits of the key word | spelling | "Check the spelling: “pourrai”." |
 | Other | Different word, tense or mood, word order, missing or extra word | none | (unsure) |
 
+When two forms of one word sound the same (*manger* / *mangé* / *mangez*), the explanation says so: in
+dictation that is the whole difficulty. Meanings for homophones come from a short curated list of the grammar
+words learners confuse most (`grading/homophones.ts`: *a/à*, *et/est*, *son/sont*, *ces/ses*…), then from the
+English gloss in the app's word list. Forms of the same word that sound alike but differ in tense or mood
+(*mangerai* / *mangerais*) stay *unsure*.
+
 4. **Decide confidence.** The result is **confident** when every edit has a class other than *Other*, there
-   are at most 3 edits, and at least 60% of the words match. Different lemmas, a different tense, a
+   are at most 3 edits, and at least 60% of the words match (hyphenated words counted by their parts). Different lemmas, a different tense, a
    different word order or a missing content word stay *unsure*, because a learner can write a correct
    translation that the key does not list (*dans le parc* for *au parc*).
 5. **Write the proposal:** one error per classified edit (`original` = the learner's words, `correction` =
@@ -100,8 +108,9 @@ the grammar term where possible.
 `src/lib/content/morph/forms.json` is a form table derived from **Lexique 3.83** (New, Pallier et al.,
 http://www.lexique.org, CC BY-SA 4.0): every form of the lemmas in the app's word list, of every grammar word,
 and of every other lemma seen at least once per million words in books. That is 19,735 lemma entries and
-82,560 forms, about 2 MB (390 KB gzipped). Each form has its lemma, part of speech, gender, number and verb
-features; a noun form whose gender Lexique leaves blank takes it from the lemma's other forms. Built by
+82,560 forms, about 2.8 MB (570 KB gzipped). Each form has its lemma, part of speech, gender, number and verb
+features and Lexique's pronunciation code (for homophones); a noun form whose gender Lexique leaves blank takes
+it from the lemma's other forms. Built by
 `scripts/grading/build_morph.py` from the same file the vocabulary build downloads; its licence notice is in
 the folder's README, and it is credited on `/credits`. Only the server loads it, on first use.
 
@@ -163,9 +172,12 @@ false correction. The other 25 go to the model in production: they are mostly te
 deliberately concentrates on; beginner items lean towards the form errors the analyzer covers, but no learner
 data measures that yet.
 
-Two limits of the set as it stands: every correct response in it matches its key exactly, so it does not yet
-test whether a grader marks an unlisted correct paraphrase wrong; and a paid run (`model`, `routed`) has not
-been made.
+Limits of the set as it stands:
+- Every correct response in it matches its key exactly, so it does not yet test whether a grader marks an
+  unlisted correct paraphrase wrong.
+- It has no dictation cases, so homophones and hyphens are covered by unit and integration tests
+  only.
+- A paid run (`model`, `routed`) has not been made.
 
 ## Small models and training our own
 

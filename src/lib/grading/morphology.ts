@@ -13,6 +13,8 @@ export interface Analysis {
   number: string;
   /** Verbs: Lexique infover entries, e.g. "ind:pre:1p", "par:pas:fs". */
   verb: string[];
+  /** Lexique's phonological code: forms that share it sound the same (et, est: "e"). */
+  phon: string;
 }
 
 let index: Map<string, Analysis[]> | null = null;
@@ -24,11 +26,20 @@ function build(): Map<string, Analysis[]> {
     const isVerb = pos === "VER" || pos === "AUX";
     for (const item of forms.split("|")) {
       const eq = item.indexOf("=");
+      const hash = item.indexOf("#", eq);
       const form = item.slice(0, eq);
-      const feats = item.slice(eq + 1);
+      const feats = item.slice(eq + 1, hash);
+      const phon = item.slice(hash + 1);
       const a: Analysis = isVerb
-        ? { lemma, pos, gender: "", number: "", verb: feats ? feats.split(",") : [] }
-        : { lemma, pos, gender: feats.includes("m") ? "m" : feats.includes("f") ? "f" : "", number: feats.includes("p") ? "p" : feats.includes("s") ? "s" : "", verb: [] };
+        ? { lemma, pos, gender: "", number: "", verb: feats ? feats.split(",") : [], phon }
+        : {
+            lemma,
+            pos,
+            gender: feats.includes("m") ? "m" : feats.includes("f") ? "f" : "",
+            number: feats.includes("p") ? "p" : feats.includes("s") ? "s" : "",
+            verb: [],
+            phon,
+          };
       const list = map.get(form);
       if (list) list.push(a);
       else map.set(form, [a]);
@@ -45,4 +56,10 @@ export function analyses(form: string): Analysis[] {
 
 export function isKnownForm(form: string): boolean {
   return analyses(form).length > 0;
+}
+
+/** True when the two forms can be pronounced the same (any reading of each). */
+export function soundAlike(a: string, b: string): boolean {
+  const pa = new Set(analyses(a).map((x) => x.phon));
+  return analyses(b).some((x) => pa.has(x.phon));
 }
