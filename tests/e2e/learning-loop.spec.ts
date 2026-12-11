@@ -407,17 +407,22 @@ test.describe("learning path for a complete beginner", () => {
     await expect(page.getByTestId("rule").locator('[lang="fr"]').first()).toBeVisible();
     await expect(page.getByTestId("rule-list").first()).toBeVisible();
     // The outline names questions by their prompt; the quick check is still in the quiz list.
-    await expect(page.getByTestId("session-outline")).toContainText("which letter is silent?");
-    // A quick check opens on the rule card and is graded there.
+    await expect(page.getByTestId("session-outline")).toContainText("is the last letter pronounced?");
+    // A quick check opens under the rule, is graded there, and can be collapsed again.
     await page.getByTestId("open-check").click();
     const check = page.getByTestId("quick-check").getByTestId("exercise");
+    await expect(check.getByText("Choose the answer")).toBeHidden();
     await answerCard(check, await rightAnswer(page, check));
     await expect(check.getByTestId("verdict")).toHaveText("Correct");
-    await expect(page.getByTestId("session-outline")).not.toContainText("which letter is silent?");
+    await expect(page.getByTestId("session-outline")).not.toContainText("is the last letter pronounced?");
+    await page.getByTestId("open-check").click();
+    await expect(check).toBeHidden();
+    await expect(page.getByTestId("open-check")).toHaveAttribute("aria-expanded", "false");
     // Back returns to the previous card; coming back, the answered check is still shown.
     await page.getByRole("button", { name: "Back", exact: true }).click();
     await expect(page.getByTestId("rule").getByRole("heading", { level: 2 })).toHaveText("Is French spelling predictable?");
     await page.getByTestId("continue").click();
+    await page.getByTestId("open-check").click();
     await expect(page.getByTestId("quick-check").getByTestId("verdict")).toHaveText("Correct");
 
     // Read to the end of the lesson and answer the first quiz question.

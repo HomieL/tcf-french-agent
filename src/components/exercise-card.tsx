@@ -173,7 +173,7 @@ export function ExerciseCard({
   return (
     <article className="space-y-6" data-testid="exercise" data-id={item.id} data-type={c.type} data-status={locked ? "done" : "open"}>
       <div className="space-y-4">
-        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
+        <div className={`flex flex-wrap items-center gap-x-2 gap-y-1 text-sm ${inline ? "hidden" : ""}`}>
           <span className="font-semibold text-accent">
             {onContinue || inline ? "" : `${index + 1}. `}
             {TYPE_LABEL[c.type] ?? c.type}
@@ -332,7 +332,7 @@ export function ExerciseCard({
       )}
       {feedback && (
         <div className={`space-y-4 rounded-2xl border p-4 sm:p-5 ${tone || "border-line"} animate-rise`}>
-          <FeedbackPanel fb={feedback} exerciseType={c.type} />
+          <FeedbackPanel fb={feedback} exerciseType={c.type} compact={inline} />
           {locked && onContinue && (
             <button ref={continueRef} className="btn-primary btn-lg w-full sm:w-auto" onClick={onContinue} data-testid="continue">
               Continue <ArrowRightIcon className="h-5 w-5" />

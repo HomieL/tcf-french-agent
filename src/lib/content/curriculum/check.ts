@@ -52,6 +52,10 @@ export function checkCurriculum(units: Unit[]): string[] {
       }
 
       if (l.practice.length < 5) problems.push(`${lat}: at least 5 practice items`);
+      const checks = l.practice.filter((p) => p.check);
+      const maxChecks = l.explanation.length >= 6 ? 3 : 2;
+      if (checks.length > maxChecks) problems.push(`${lat}: at most ${maxChecks} quick checks`);
+      if (new Set(checks.map((p) => p.rule)).size !== checks.length) problems.push(`${lat}: one quick check per rule`);
       if (new Set(l.practice.map((p) => p.kind)).size < 2) problems.push(`${lat}: practice needs at least 2 kinds of item`);
       const prompts = new Set<string>();
       l.practice.forEach((p, i) => {
@@ -66,8 +70,10 @@ export function checkCurriculum(units: Unit[]): string[] {
         } catch (e) {
           problems.push(`${pat}: ${(e as Error).message}`);
         }
+        if (p.check && p.rule === undefined) problems.push(`${pat}: a quick check must name its rule`);
         if (p.kind === "choice") {
           if (p.options.length < 2 || p.options.length > 4) problems.push(`${pat}: 2-4 options`);
+          if (new Set(p.options.map(normalizeAnswer)).size !== p.options.length) problems.push(`${pat}: duplicate options`);
         } else {
           const answers = p.answers.map(normalizeAnswer);
           if (answers.some((a) => a === "")) problems.push(`${pat}: empty answer`);

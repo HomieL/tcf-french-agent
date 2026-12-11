@@ -9,7 +9,8 @@ const FRENCH_ANSWER = new Set(["fill_blank", "translation", "sentence_correction
 /** Choice items show the right option marked in the list itself. */
 const CHOICE = new Set(["multiple_choice", "listen_choice", "reading_mcq"]);
 
-export function FeedbackPanel({ fb, exerciseType }: { fb: AttemptFeedback; exerciseType?: string }) {
+/** `compact`: inside a quick check, without the grading-source chip. */
+export function FeedbackPanel({ fb, exerciseType, compact = false }: { fb: AttemptFeedback; exerciseType?: string; compact?: boolean }) {
   if (fb.status === "rejected") {
     return (
       <div className="rounded-xl bg-warn-soft p-3 text-warn" role="alert">
@@ -52,7 +53,7 @@ export function FeedbackPanel({ fb, exerciseType }: { fb: AttemptFeedback; exerc
         <span className={`text-xl font-semibold ${toneText}`} data-testid="verdict">
           {verdict.text}
         </span>
-        <span className="chip ml-auto">
+        <span className={`chip ml-auto ${compact ? "hidden" : ""}`}>
           {fb.evaluationSource !== "deterministic" ? "AI feedback" : fb.confidence !== null && fb.confidence < 1 ? "Answer key only" : "Checked exactly"}
         </span>
         {fb.isRevision && <span className="chip">Revision</span>}

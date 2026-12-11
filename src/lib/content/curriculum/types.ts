@@ -44,8 +44,12 @@ export interface LessonTable {
  * Practice items are written in an authoring-friendly shape and converted to exercise content.
  * Every item carries an explanation that is shown after the learner answers.
  */
-/** Every practice item may name the rule it checks: the 0-based index of a paragraph in `explanation`. */
-export type PracticeItem = PracticeItemBody & { rule?: number };
+/**
+ * Every practice item may name the rule it checks (`rule`: 0-based index of a paragraph in `explanation`).
+ * `check: true` offers it as the optional quick check on that rule's card: only where checking right after
+ * reading helps (a key point or a common confusion), at most 2 per lesson (3 when it has 6+ rules).
+ */
+export type PracticeItem = PracticeItemBody & { rule?: number; check?: boolean };
 
 type PracticeItemBody =
   | {

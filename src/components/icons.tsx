@@ -136,3 +136,9 @@ export const TableIcon = (p: IconProps) => (
     <path d="M3 10h18M10 4v16" />
   </Svg>
 );
+
+export const ChevronIcon = (p: IconProps) => (
+  <Svg {...p}>
+    <path d="m6 9 6 6 6-6" />
+  </Svg>
+);

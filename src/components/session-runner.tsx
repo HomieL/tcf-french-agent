@@ -6,7 +6,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { PublicLesson } from "@/lib/services/curriculum";
 import type { SessionExerciseView, SessionReviewView, SessionView } from "@/lib/services/sessions";
 import { ExerciseCard, TYPE_LABEL } from "./exercise-card";
-import { ArrowRightIcon, BookIcon, CardsIcon, CheckIcon, CloseIcon, PencilIcon, RepeatIcon } from "./icons";
+import { ArrowRightIcon, BookIcon, CardsIcon, CheckIcon, ChevronIcon, CloseIcon, PencilIcon, RepeatIcon } from "./icons";
 import {
   LessonContent,
   LessonExamples,
@@ -47,15 +47,15 @@ const MIN_QUIZ = 4;
 const checkKey = (blockIndex: number, rule: number) => `${blockIndex}:${rule}`;
 
 /**
- * One quick check per rule, chosen when the session opens: the lesson's first item that names the rule.
- * At most (items − MIN_QUIZ) checks, in rule order, so the final quiz still tests the lesson.
+ * The quick checks, chosen when the session opens: the items the lesson marks as checks (a few key rules,
+ * not every card). At most one per rule and (items − MIN_QUIZ) in all, so the final quiz still tests the lesson.
  */
 function chooseChecks(view: SessionView): Map<string, string> {
   const checks = new Map<string, string>();
   for (const b of view.blocks) {
     if (!b.lesson) continue;
     const budget = Math.max(0, b.items.length - MIN_QUIZ);
-    const tagged = b.items.filter((it): it is SessionExerciseView => it.kind === "exercise" && it.ruleIndex !== null).sort((a, c) => a.ruleIndex! - c.ruleIndex!);
+    const tagged = b.items.filter((it): it is SessionExerciseView => it.kind === "exercise" && it.isCheck && it.ruleIndex !== null).sort((a, c) => a.ruleIndex! - c.ruleIndex!);
     for (const it of tagged) {
       const k = checkKey(b.index, it.ruleIndex!);
       if (checks.size >= budget) break;
@@ -87,24 +87,33 @@ function buildSteps(view: SessionView, checkIds: Set<string>): Step[] {
   return steps;
 }
 
-/** A rule's quick check: one question on the same card, opened on demand. */
+/** A rule's quick check: one question under the rule, opened and closed on demand. */
 function QuickCheck({ item, onAnswered }: { item: SessionExerciseView; onAnswered: () => void }) {
-  const [open, setOpen] = useState(item.status === "completed");
-  if (!open) {
-    return (
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-2xl border border-dashed border-accent/50 bg-accent-soft/50 px-4 py-3" data-testid="quick-check">
-        <button className="btn-secondary border border-accent/30 bg-surface" onClick={() => setOpen(true)} data-testid="open-check">
-          <PencilIcon className="h-4 w-4" /> Check yourself
-        </button>
-        <p className="text-sm text-muted">One question on this rule. If you skip it, it comes back in the final quiz.</p>
-      </div>
-    );
-  }
+  const [open, setOpen] = useState(false);
+  // Mounted once opened, so closing and reopening keeps an unfinished answer.
+  const [mounted, setMounted] = useState(false);
+  const result = item.status !== "completed" ? null : item.lastAttempt?.isCorrect === false ? "wrong" : "right";
   return (
-    <section className="space-y-4 rounded-2xl border border-accent/30 bg-surface p-5 animate-rise" data-testid="quick-check" aria-label="Check yourself">
-      <p className="eyebrow text-accent">Check yourself</p>
-      <ExerciseCard item={item} index={0} onChanged={onAnswered} showConcept={false} inline />
-    </section>
+    <div className="space-y-3" data-testid="quick-check">
+      <button
+        className={`btn min-h-10 border px-3.5 text-sm ${open ? "border-accent bg-accent-soft text-accent" : "border-line bg-surface text-text hover:bg-surface-2"}`}
+        onClick={() => {
+          setOpen((o) => !o);
+          setMounted(true);
+        }}
+        aria-expanded={open}
+        data-testid="open-check"
+      >
+        {result === "right" ? <CheckIcon className="h-4 w-4 text-good" /> : result === "wrong" ? <CloseIcon className="h-4 w-4 text-bad" /> : <PencilIcon className="h-4 w-4" />}
+        Check yourself
+        <ChevronIcon className={`h-4 w-4 transition-transform ${open ? "rotate-180" : ""}`} />
+      </button>
+      {mounted && (
+        <div className={open ? "rounded-2xl border border-line bg-surface p-5 animate-rise" : "hidden"}>
+          <ExerciseCard item={item} index={0} onChanged={onAnswered} showConcept={false} inline />
+        </div>
+      )}
+    </div>
   );
 }
 

@@ -3,7 +3,7 @@ import { z } from "zod";
 
 import type { Db } from "@/lib/db/client";
 import { attempts, exercises, knowledgePoints, lessonSessions, reviewItems } from "@/lib/db/schema";
-import { CURRICULUM_BANK, lessonItemCount, pathLesson, practiceRule } from "@/lib/content/curriculum";
+import { CURRICULUM_BANK, lessonItemCount, pathLesson, practiceMeta } from "@/lib/content/curriculum";
 import { reflectionContent, WRITING_BANK } from "@/lib/content/exercise-bank";
 import type { StartingLevel } from "@/lib/domain/curriculum";
 import { assertSessionTransition } from "@/lib/domain/attempt-pipeline";
@@ -212,6 +212,8 @@ export interface SessionExerciseView {
   lastAttempt: AttemptFeedback | null;
   /** Lesson practice: the rule (explanation paragraph index) this item checks, if the lesson names one. */
   ruleIndex: number | null;
+  /** Offered as the optional quick check on its rule's card. */
+  isCheck: boolean;
 }
 
 export interface SessionReviewView {
@@ -298,7 +300,7 @@ export async function getSessionView(db: Db, userId: string, sessionId: string):
         conceptTitle: e.conceptKey ? (kps.get(e.conceptKey) ?? null) : null,
         sourceType: e.sourceType,
         content: toPublicContent(e.content),
-        ruleIndex: b.type === "lesson" ? practiceRule(e.bankId) : null,
+        ...(b.type === "lesson" ? (({ rule, check }) => ({ ruleIndex: rule, isCheck: check }))(practiceMeta(e.bankId)) : { ruleIndex: null, isCheck: false }),
         lastAttempt: a
           ? buildFeedback(a, e.content, { reveal: !isWritingAwaitingRevision, canRevise: Boolean(isWritingAwaitingRevision) && a.status === "applied" })
           : null,
