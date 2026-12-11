@@ -193,6 +193,12 @@ export function ExerciseCard({
         <p className={`font-semibold leading-snug text-balance ${inline ? "text-xl" : "text-2xl sm:text-[1.75rem]"}`} data-testid="prompt">
           {c.prompt}
         </p>
+        {"promptEn" in c && c.promptEn && (
+          <p className="text-muted" data-testid="prompt-en">
+            <span className="font-semibold">In English: </span>
+            {c.promptEn}
+          </p>
+        )}
         {c.type === "short_writing" && (
           <div className="text-sm text-muted">
             <p>
@@ -246,7 +252,7 @@ export function ExerciseCard({
                 touch();
                 setResponse(e.target.value);
               }}
-              placeholder={c.type === "dictation" ? "Ce que vous entendez" : "Missing word(s)"}
+              placeholder={c.type === "dictation" ? "Type what you hear" : "Missing word(s)"}
               autoComplete="off"
               autoCapitalize="off"
               spellCheck={false}
@@ -272,7 +278,7 @@ export function ExerciseCard({
               }}
               spellCheck={false}
               lang="fr"
-              placeholder={c.type === "translation" ? "Votre traduction" : awaitingRevision ? "Revise your text" : "Votre réponse"}
+              placeholder={c.type === "translation" ? "Your French translation" : awaitingRevision ? "Revise your text" : c.type === "short_writing" ? "Write in French" : "Your answer"}
             />
           )}
 

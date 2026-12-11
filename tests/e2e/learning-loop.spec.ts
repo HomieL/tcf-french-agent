@@ -420,6 +420,19 @@ test.describe("learning path for a complete beginner", () => {
     await page.getByTestId("continue").click();
     await expect(page.getByTestId("quick-check").getByTestId("verdict")).toHaveText("Correct");
 
+    // Read to the end of the lesson and answer the first quiz question.
+    while (await page.getByTestId("lesson-step").isVisible()) await page.getByTestId("continue").click();
+    const first = page.getByTestId("exercise");
+    await expect(page.getByTestId("block")).toContainText("Final quiz");
+    await answerCard(first, await rightAnswer(page, first));
+    // Reopening mid-quiz resumes on the next question, and the lesson's cards are still there to look back at.
+    await page.reload();
+    await expect(page.getByTestId("exercise")).toHaveAttribute("data-status", "open");
+    await expect(page.getByTestId("session-outline")).toContainText("Is French spelling predictable?");
+    await page.getByTestId("session-outline").getByRole("button", { name: /Is French spelling predictable/ }).click();
+    await expect(page.getByTestId("rule").getByRole("heading", { level: 2 })).toHaveText("Is French spelling predictable?");
+    await page.getByTestId("session-outline").getByRole("button", { name: /Words and phrases/ }).click();
+
     const answered = await runSession(page, async (card) => {
       await answerCard(card, await rightAnswer(page, card));
       await expect(card.getByTestId("verdict")).toHaveText("Correct");
@@ -438,7 +451,7 @@ test.describe("learning path for a complete beginner", () => {
     // The quick check answered on its card is not asked again: the quiz holds the other questions.
     expect(answered).toBeGreaterThanOrEqual(5);
     await expect(page.getByTestId("session-complete")).toBeVisible();
-    await expect(page.getByTestId("session-summary")).toContainText(`${answered + 1}/${answered + 1}`);
+    await expect(page.getByTestId("session-summary")).toContainText(`${answered + 2}/${answered + 2}`);
 
     await page.goto("/learn");
     await expect(page.getByTestId("path-lesson").filter({ hasText: "Les sons et l'écriture" })).toHaveAttribute("data-status", "completed");

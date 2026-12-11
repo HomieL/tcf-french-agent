@@ -65,13 +65,17 @@ function chooseChecks(view: SessionView): Map<string, string> {
   return checks;
 }
 
-/** Steps are fixed when the session opens, so refreshing the view after each answer never reshuffles them. */
+/** The final quiz of a block has started once a question other than a quick check is answered. */
+const quizStarted = (b: SessionView["blocks"][number], checkIds: Set<string>) => b.items.some((it) => itemDone(it) && !checkIds.has(it.id));
+
+/**
+ * Steps are fixed when the session opens, so refreshing the view after each answer never reshuffles them.
+ * The lesson's cards always stay in the session (to look back at); resuming skips past them once the quiz has started.
+ */
 function buildSteps(view: SessionView, checkIds: Set<string>): Step[] {
   const steps: Step[] = [];
   for (const b of view.blocks) {
-    // Teach the lesson until its final quiz has started (quick checks don't count); afterwards it stays as notes.
-    const quizStarted = b.items.some((it) => itemDone(it) && !checkIds.has(it.id));
-    if (b.lesson && !quizStarted) {
+    if (b.lesson) {
       const lesson = b.lesson;
       steps.push(...learnParts(lesson).map((p): Step => ({ kind: "learn", blockIndex: b.index, lesson, ...p })));
     }
@@ -393,19 +397,32 @@ export function SessionRunner({ initial }: { initial: SessionView }) {
   const steps = useMemo(() => buildSteps(initial, checkIds), [initial, checkIds]);
   const firstOpen = useMemo(() => {
     const items = new Map(initial.blocks.flatMap((b) => b.items).map((it) => [it.id, it]));
+    const started = new Set(initial.blocks.filter((b) => quizStarted(b, checkIds)).map((b) => b.index));
     // Still reading the lesson: resume on the card of the last quick check answered.
     let resume = -1;
     steps.forEach((s, i) => {
-      if (s.kind !== "learn" || s.part !== "explain") return;
+      if (s.kind !== "learn" || s.part !== "explain" || started.has(s.blockIndex)) return;
       const id = checks.get(checkKey(s.blockIndex, s.index));
       if (id && itemDone(items.get(id)!)) resume = i;
     });
     if (resume >= 0) return resume;
-    const i = steps.findIndex((s) => s.kind === "learn" || (s.kind === "item" && !itemDone(items.get(s.id)!)));
+    // Otherwise the first card of a lesson not yet in its quiz, or the first open question.
+    const i = steps.findIndex((s) => (s.kind === "learn" && !started.has(s.blockIndex)) || (s.kind === "item" && !itemDone(items.get(s.id)!)));
     return i < 0 ? steps.length - 1 : i;
-  }, [initial, steps, checks]);
+  }, [initial, steps, checks, checkIds]);
   // Quick checks opened on a rule card. Once answered there, they leave the final quiz.
-  const [touched, setTouched] = useState<Set<string>>(() => new Set(initial.blocks.flatMap((b) => b.items).filter((it) => checkIds.has(it.id) && itemDone(it)).map((it) => it.id)));
+  // When the session reopens mid-lesson, checks already answered count as answered on their cards; once the
+  // quiz has started they stay in the quiz, where they may have been answered.
+  const [touched, setTouched] = useState<Set<string>>(
+    () =>
+      new Set(
+        initial.blocks
+          .filter((b) => !quizStarted(b, checkIds))
+          .flatMap((b) => b.items)
+          .filter((it) => checkIds.has(it.id) && itemDone(it))
+          .map((it) => it.id),
+      ),
+  );
   const [index, setIndex] = useState(initial.status === "abandoned" ? steps.length - 1 : firstOpen);
   const [notesOpen, setNotesOpen] = useState(false);
   const [sideTab, setSideTab] = useState<"outline" | "notes">("outline");

@@ -25,6 +25,8 @@ const base = {
   hint: z.string().nullable().optional(),
   /** Curated "why" shown after the learner answers (never before: it can give the answer away). */
   explanation: z.string().nullable().optional(),
+  /** English version of a French task statement, for learners below B1 (writing tasks, reflection). */
+  promptEn: z.string().nullable().optional(),
 };
 
 export const ExerciseContentSchema = z.discriminatedUnion("type", [
@@ -151,13 +153,14 @@ export function toPublicContent(c: ExerciseContent) {
         type: c.type,
         instructions: c.instructions,
         prompt: c.prompt,
+        promptEn: c.promptEn ?? null,
         hint: c.hint ?? null,
         minWords: c.minWords,
         maxWords: c.maxWords,
         requiredElements: c.requiredElements,
       };
     case "reflection":
-      return { type: c.type, instructions: c.instructions, prompt: c.prompt, hint: c.hint ?? null };
+      return { type: c.type, instructions: c.instructions, prompt: c.prompt, promptEn: c.promptEn ?? null, hint: c.hint ?? null };
   }
 }
 export type PublicExerciseContent = ReturnType<typeof toPublicContent>;

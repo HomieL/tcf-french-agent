@@ -4,7 +4,8 @@ import { CURRICULUM, CURRICULUM_BANK, PATH, PATH_LEVELS } from "@/lib/content/cu
 import { checkCurriculum } from "@/lib/content/curriculum/check";
 import { ALL_KNOWLEDGE_POINTS } from "@/lib/content/knowledge";
 import { KNOWLEDGE_POINTS } from "@/lib/content/knowledge-points";
-import { WRITING_BANK } from "@/lib/content/exercise-bank";
+import { WRITING_BANK, reflectionContent } from "@/lib/content/exercise-bank";
+import { toPublicContent } from "@/lib/domain/exercise";
 import {
   GATE,
   decideLesson,
@@ -184,5 +185,28 @@ describe("source hygiene", () => {
     };
     for (const d of ["src", "scripts", "docs", "tests"]) walk(d);
     expect(bad).toEqual([]);
+  });
+});
+
+describe("text a beginner has to read", () => {
+  it("asks the reflection in English below B1, and in French with an English line from B1", () => {
+    const a1 = reflectionContent("A1");
+    expect(a1.prompt).toMatch(/what did you learn today/);
+    expect(a1.instructions).toBe("Reflection");
+    const b1 = reflectionContent("B1");
+    expect(b1.prompt).toMatch(/qu'avez-vous appris/);
+    expect(toPublicContent(b1)).toMatchObject({ promptEn: expect.stringMatching(/what did you learn/) });
+  });
+
+  it("gives every A1–A2 writing task an English statement and an English checklist", () => {
+    const early = WRITING_BANK.filter((w) => w.cefrLevel === "A1" || w.cefrLevel === "A2");
+    expect(early.length).toBeGreaterThan(0);
+    for (const w of early) {
+      const c = toPublicContent(w.content);
+      expect(c.instructions).toBe("Write a short text in French.");
+      expect("promptEn" in c && c.promptEn).toBeTruthy();
+      // The checklist is English: no French-only words such as "votre", "au moins", "des".
+      expect(c.type === "short_writing" && c.requiredElements.join(" ")).not.toMatch(/\b(votre|au moins|une formule|des heures)\b/);
+    }
   });
 });

@@ -4,7 +4,7 @@ import { z } from "zod";
 import type { Db } from "@/lib/db/client";
 import { attempts, exercises, knowledgePoints, lessonSessions, reviewItems } from "@/lib/db/schema";
 import { CURRICULUM_BANK, lessonItemCount, pathLesson, practiceRule } from "@/lib/content/curriculum";
-import { REFLECTION_CONTENT, WRITING_BANK } from "@/lib/content/exercise-bank";
+import { reflectionContent, WRITING_BANK } from "@/lib/content/exercise-bank";
 import type { StartingLevel } from "@/lib/domain/curriculum";
 import { assertSessionTransition } from "@/lib/domain/attempt-pipeline";
 import { isListening, toPublicContent, type ExerciseType, type PublicExerciseContent } from "@/lib/domain/exercise";
@@ -76,6 +76,8 @@ export async function planSession(db: Db, provider: LlmProvider, userId: string,
   const path = await loadPathState(db, userId, profile.startingLevel as StartingLevel);
   const allConcepts = await loadConceptStates(db, userId);
   const decision = decideForState(path, allConcepts);
+  // The level the learner works at now: the path lesson's level, or B2 once the path is done.
+  const workingLevel = (decision.kind !== "complete" ? pathLesson(decision.key)?.level : null) ?? "B2";
   let lesson: PlannedLesson | null = null;
   if (decision.kind === "new" || decision.kind === "resume") {
     const l = pathLesson(decision.key);
@@ -171,9 +173,9 @@ export async function planSession(db: Db, provider: LlmProvider, userId: string,
         type: "reflection",
         skill: "writing",
         conceptKey: null,
-        cefrLevel: "A2",
+        cefrLevel: workingLevel,
         difficulty: 0,
-        content: REFLECTION_CONTENT,
+        content: reflectionContent(workingLevel),
         sourceType: "fixed",
         createdAt: now,
       });
